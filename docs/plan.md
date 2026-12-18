@@ -1,6 +1,6 @@
 # Implementation plan, Phase 1 (Move Hub)
 
-Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented. IDs such as A6 or C1 refer to `spec-issues.md`.
+Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented; M2 is implemented but not yet tested on hardware (HW 1). IDs such as A6 or C1 refer to `spec-issues.md`.
 
 ## What shapes the order
 
