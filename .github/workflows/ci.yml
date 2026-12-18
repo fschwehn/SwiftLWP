@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift --version
+      - run: swift build --build-tests
+      - run: swift test --skip-build
+
+  ios:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      # BoostKit pulls in the other two libraries. Built only, never run (see docs/plan.md, D1).
+      - run: xcodebuild build -scheme BoostKit -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO

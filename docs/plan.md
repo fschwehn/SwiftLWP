@@ -1,10 +1,10 @@
 # Implementation plan, Phase 1 (Move Hub)
 
-Status: proposal. IDs such as A6 or C1 refer to `spec-issues.md`.
+Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented. IDs such as A6 or C1 refer to `spec-issues.md`.
 
 ## What shapes the order
 
-1. **The spec leaves 21 questions only hardware can answer.** So the transport and `boostctl raw` come
+1. **The spec leaves 22 questions only hardware can answer.** So the transport and `boostctl raw` come
    before most of the codec, and the first hardware session happens early.
 2. **The spec has two complete example frames (C1).** Tests need other sources, labelled by how far we trust them.
 3. **Feedback describes port state, not commands (A6).** `await motor.run(degrees:)` depends on a small state
@@ -21,7 +21,7 @@ boostctl ──► BoostKit ──► LWPTransport ──► CoreBluetooth
 ### LWPCodec
 - `enum Message` with one payload struct per type, plus `.unknown(type:payload:)`. Both directions encode *and*
   decode, so `raw` logs and round-trip tests cover everything.
-- `Message(decoding: Data) throws(DecodingError)` and `message.encoded() -> Data`.
+- `Message(decoding: Data) throws(LWPDecodingError)` and `message.encoded() -> Data`.
 - Unknown enum values are kept (`.unknown(UInt8)`), never an error: the hub's firmware and the spec differ in age.
 - Port values stay raw bytes in 0x45/0x46, because decoding them needs the port's current format. A separate pure
   function takes bytes plus `ValueFormat`.
@@ -46,7 +46,7 @@ boostctl ──► BoostKit ──► LWPTransport ──► CoreBluetooth
 
 ### boostctl
 `scan`, `info`, `motor`, `led`, `sensor-stream`, `raw`, all with `--log <file>` writing a timestamped JSONL transcript
-of every frame. I suggest one addition: `decode <hex>`, which works offline.
+of every frame. In addition `decode <hex>`, which works offline.
 
 ## Test vectors
 
@@ -73,7 +73,7 @@ Header and length encoding, version numbers, Hub Properties, Hub Actions, Hub Al
 ### M2 – Transport and `scan`, `raw`
 Scan by service UUID and system type 0x40, connect, subscribe, send, stream, `--log`. No reconnect yet.
 **HW 1 – Evidence:** startup burst, mode dump of every device by raw frames, properties, probes for newer commands, idle behaviour.
-*Settles* A1, A3, A4, A8–A11, A16–A20.
+*Settles* A1, A3, A4, A8–A11, A16–A20, A22.
 
 ### M3 – Port information and input
 0x21, 0x22, 0x41–0x48, value decoding, `HubSession`, `info` with complete mode tables.
@@ -105,9 +105,9 @@ M1 and M2 can overlap, since `raw` needs only the header. M3 to M5 depend on HW 
 | Your hub runs firmware 1.x with other port numbers (A9) | Ports are discovered, and the version is logged at connect |
 | Captures contain the hub's MAC address and name | `--log` redacts both by default |
 
-## Decisions for you
+## Decisions
 
-| # | Question | My recommendation |
+| # | Question | Decision |
 |---|---|---|
 | D1 | Minimum OS | macOS 15 and iOS 18, for modern concurrency primitives. iOS is built in CI but not tested on hardware |
 | D2 | What cancelling the task of a running motor command does | Brakes the motor. Otherwise it keeps turning with nobody waiting for it |
