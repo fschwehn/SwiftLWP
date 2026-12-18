@@ -1,0 +1,79 @@
+# LWP spec: ambiguities, contradictions and gaps
+
+Checked against `docs/lwp` at commit `309677c` (LWP 3.1.00, 2026-12-08), sections as numbered there.
+The previous public revision (`59bb5db`, 2019) was compared where the Move Hub's firmware may follow it.
+
+References consulted (secondary, never authoritative): BoostBLEKit `5140015`, node-poweredup `589eebe`,
+pylgbst `482923d`. "Refs" below says what they do, which is evidence, not proof.
+
+**Status:** `open` = needs hardware evidence · `decided` = spec is contradictory but one reading is clearly
+right · `confirmed` = settled by a capture (link it). Code that relies on an entry cites its ID, e.g. `// SPEC-A3`.
+
+## A. Needs hardware evidence
+
+| ID | Where | Problem | Refs | Working assumption | How we settle it |
+|---|---|---|---|---|---|
+| A1 | whole spec | Byte order of multi-byte fields is never stated in general. Only version numbers (little), MAC (big) and capability bits (big) are specified. | Little-endian throughout, except A2 | Little-endian | Attached I/O type, 0x43 mode masks, 0x47 delta |
+| A2 | 3.27.1 | Byte order of the 16-bit mode/dataset pointer in Port Value (Combined) 0x46. | pylgbst reads it **big**-endian, but the same field in 0x48 little-endian | Big for 0x46, little for 0x48 | Combined setup with 2–3 entries on tilt sensor or motor |
+| A3 | 3.26.2 | Value Format gives 8/16/32-bit/float but **not signedness**. | Hardcoded per device | Signed if the mode's RAW minimum is negative, otherwise unsigned | Mode dump of every device, then motor position and tilt with negative values |
+| A4 | 3.32.1 | StartPower(Power) has sub-command "N/A", encoded as WriteDirectModeData mode 0. | BoostBLEKit: 0x51 mode 0. pylgbst: sub-command 0x01, which the spec does not document | 0x51 mode 0 | Send both, compare |
+| A5 | 3.32.2 | StartPower(P1, P2) has sub-command 0x02 **and** says "Encoded through WriteDirectModeData". | pylgbst: plain 0x02 | Plain 0x02 | Send on AB |
+| A6 | 3.38, 4 | Feedback reports a port's buffer state, not a command. Nothing says what is sent when a motor stalls before reaching its target, or whether StartSpeed (endless) "completes" at once. | pylgbst treats a bare "discarded" on the only running command as a stall | Discarded with nothing taking over = failed, not completed | Block a motor by hand during 0x0B; also 0x07 alone |
+| A7 | 4.1 | Effect of commands on A or B while AB runs, and vice versa: described only as "Interrupt". One 0x82 frame can carry several ports. | pylgbst has the frame `07 00 82 10 0C 00 01` (AB discarded and idle, A in progress) | As in that frame | Overlap AB and A |
+| A8 | 3.7, 3.30 | Virtual Port Setup: the spec itself says current firmware announces AB implicitly and returns an **error** to 0x61. | AB is port 0x10 from the start; pylgbst says the Move Hub rejects 0x61 | Never send 0x61 on a Move Hub; use the announced virtual port | Send 0x61 once, record the error |
+| A9 | 3.7.2 | Port numbers of AB and internal sensors are not listed. 0x10 lies in the "Hub connector" range; diagram 6.7.3 uses 100. | 0x00–0x03, 0x10, 0x32, 0x3A, 0x3B, 0x3C. Firmware 1.x used 0x37–0x39 for A, B, AB and 0x01/0x02 for C, D | Discover from 0x04; do not hardcode | Startup capture |
+| A10 | 3.7, 6.6.2 | No end marker for the initial burst of Attached I/O messages, so "ready" is undefined. | pylgbst waits for a fixed set of ports, 10 s limit | Ready when A, B, AB, LED, tilt, current and voltage have been announced, with a timeout | Startup capture with timestamps |
+| A11 | – | Nothing on idle behaviour or connection timeouts. | pylgbst: the hub drops a fresh connection unless something is written | Always send a property request right after subscribing | Connect and stay silent; connect and write once |
+| A12 | 3.8 | Generic Error carries only the command type: no port, no sub-command. When ACK (0x01) is sent is not stated. | pylgbst assigns it to the oldest unanswered command of that type | Same, and serialise requests of one type | Provoke errors with two requests outstanding |
+| A13 | 3.23 | Which reply each 0x42 sub-command triggers. Text: 0x48. Diagram 6.7.2: 0x48 after Set Mode/DataSet, none after lock. 3.29.1: 0x48 with pointer 0 after reset. | pylgbst: lock and reset → 0x47, set → nothing, unlock → 0x48 | pylgbst's version | Full combined setup capture |
+| A14 | 3.23.1 | Whether modes must follow the combination's order, and what happens if they do not. | pylgbst: the hub rejects other orders | Send ascending modes | Try both |
+| A15 | 3.23, 3.27 | Combined mode on the Color & Distance Sensor. | pylgbst: Move Hub firmware sends **garbled** values here; only colour is right | Codec supports it; BoostKit does not offer it for this sensor until proven | Combined colour + distance at known distances |
+| A16 | 3.1 | Are messages ever split over several notifications? A 0x43 with 8 combinations is 21 bytes, a 0x42 with 16 entries 22, while the default ATT payload is 20. | node-poweredup reassembles; pylgbst asserts one frame per notification | One frame per notification; reassemble by length if short, and log it | Log the negotiated write length and all sizes |
+| A17 | 3.25.1 | NAME and SYMBOL are "NOT ASCIIZ", yet the stated sizes (17 and 11 bytes) are fixed maxima, implying padding. | pylgbst cuts at the first NUL | Strip from the first NUL, tolerate none | Mode dump |
+| A18 | 3.32.15, 3.37 | InvertMotorDirection 0x15, SetSpeedPIDs 0x52, SetPositionPIDs 0x53 and StallEnableDisable 0x54 are new in 3.1.00. Move Hub support is unknown. | None implement them | Codec yes; BoostKit hides them until confirmed | Send harmless values (e.g. direction 0), look for error 0x05/0x06 |
+| A19 | 3.5.2, 3.6.2 | Same for actions Reboot 0x07 and Reset 0x08, upstream 0x34/0x35, alerts 0x05–0x07 and properties 0x10–0x19. | pylgbst has none of them | Codec yes; API no | Request each property, expect errors |
+| A20 | 3.4.4 | Does Enable Updates send the current value immediately? | pylgbst: yes for the button, and it discards that first value | Treat the first update as state, not as an event | Enable button updates, do not press |
+| A21 | 3.28, 3.22 | Values sent before a mode change takes effect look like values of the new mode: 0x45 has no mode field. | node-poweredup guesses from message length | Interpret values with the mode of the last 0x47 | Switch modes quickly under load |
+
+## B. Contradictions where one reading is clearly right
+
+| ID | Where | Problem | Decision |
+|---|---|---|---|
+| B1 | 3.6 | Hub Alerts sizes are swapped: "upstream 5, downstream 6 including payload", but 3.6.4 puts the payload upstream. | Downstream 5, upstream 6. pylgbst's `06 00 03 01 04 FF` agrees |
+| B2 | 4.2 | Busy/Full → "Busy/Empty + completed" concludes "1 command **discarded**". | 1 command completed, as in 4.1 |
+| B3 | 6.7 diagrams | Port Information shown as 0x42, Port Mode Information Request as 0x21, and an `Info=NAME` on 0x21 that does not exist. | Use the tables: 0x43, 0x22, and NAME only via 0x22 |
+| B4 | 3.23.1 | Combinations come from "sub command 0x03" of Port Information Request. | Information type 0x02 (3.20.2) |
+| B5 | 3.29.1 | Control byte bits written as `0x1000 ????`. | Binary: bit 7 = multi-update, bits 0–3 = combination index |
+| B6 | 3.32.5 ff. | UseProfile is "0 = do not use, 1 = use" and also two separate bits. | Bit 0 = acceleration, bit 1 = deceleration. BoostBLEKit and node-poweredup agree |
+| B7 | 3.31.2 | Startup/Completion shown as bit patterns, with rows 0010 and 0011 left blank. | High nibble 0 = buffer, 1 = immediate; low nibble 0 = none, 1 = feedback. Other values are preserved, not interpreted. pylgbst has the two names swapped, which only shows when buffering |
+| B8 | 3.32.18 | BumpHoldoff is "10th of ms", but the range 1…127 is given as 10 ms…1.27 s. | Unit is 10 ms |
+| B9 | 3.32.12 | Parameter list repeats "Speed, MaxPower". | One of each, 18 bytes in total |
+| B10 | 3.32.11 | GotoPosition: "relative to the current position" against "GOTO the position Pos". | Target is absolute in encoder coordinates, which PresetEncoder can shift. Confirm in passing |
+| B11 | 3.4.2, 3.5.1, 3.24.1 | Maxima are out of date: property 0x12 (list goes to 0x19), action 0x34 (0x35), combination mask 15 (it is a 16-bit mask). | Ignore these maxima; unknown values decode as `.unknown` |
+| B12 | 3.4.1, 3.4.5 | H/W Network ID allows Enable but not Disable Updates. Network ID and Family allow Set, but the payload is "Upstream". | Encode what is asked; no validation |
+| B13 | 3.8.2 | Error 0x02 was "MACK" until 2019 and is now "NACK". | `nack`. Older firmware may have meant something else, so log it |
+| B14 | 3.2 | The length covers the whole message, so a canonical encoder never produces 128: 126 content bytes give 127, and 127 give 129. The spec still shows 128. | Encode the shortest form, accept 128 when decoding |
+| B15 | 3.4.5 | Battery temperature is "milli degC" in an Int16 with range 0…40. | Expose the raw value. Not expected on a Move Hub |
+| B16 | 3.32.14 | PresetEncoder(L, R) leaves the virtual encoder alone, while PresetEncoder(Position) on AB sets all three. | Offer them as separate calls |
+
+## C. Information the spec does not contain
+
+| ID | Missing | Consequence |
+|---|---|---|
+| C1 | **Byte examples.** Only two complete frames exist (6.6.2: Attached I/O for the LED, StartPower). The rest are fragments: LED RGB payload, zero-set with checksum, version 1.7.37.1510, length encoding, tacho maths. | "Full test coverage using byte examples from the spec" is not achievable as written. See the test vector tiers in `plan.md` |
+| C2 | Modes of any device: numbers, names, meaning of datasets. | Structure is queried, but *meaning* (mode 8 of the Color & Distance Sensor packs colour, distance and partial distance) has to live in BoostKit, keyed by mode name |
+| C3 | Meaning of enumerated values: colour numbers 0–10, tilt orientation values reported by the sensor. | From refs and hardware |
+| C4 | RAW→SI conversion formula; only a percent example is given. | Linear interpolation; check voltage with a multimeter. Refs disagree slightly (9.6 V and 9.615 V full scale) |
+| C5 | Capability bits ("see separate doc") and which half of MAPPING comes first on the wire. | Keep capability bits raw; assume input byte first |
+| C6 | MAX_PROFILES, and how a motor command chooses a profile: SetAccTime takes a number, UseProfile only has on/off bits. | Use profile 0 only |
+| C7 | Values for PIDs, stall thresholds, and why StallEnableDisable repeats the port ID in its payload. | Send the same port in both places |
+| C8 | Any timing: reply latency, maximum command rate, feedback delay. | Configurable timeouts, write-without-response with CoreBluetooth back-pressure |
+| C9 | What the hub keeps after a disconnect (input formats, encoder positions, running motors). | Assume nothing is kept; set everything up again |
+| C10 | Mode information type 0x06 ("used internally" in 2019, now gone) and WriteDirect header bytes such as 0x44. | Zero-set only, as given in 6.2.1 |
+
+## D. Noted, outside Phase 1
+
+- 2.2: Duplo Train 2018 and 2024 share one ID; SSS 100 and 101 are both "Technic". The Boost Hub is `0x40`, unambiguous.
+- 3.7.4: LED Light 0x0008 was in the 2019 list and is missing now. The list is declared incomplete, so unknown types must never fail decoding.
+- 3.17: HUB command 0x18 has no defined payload.
+- 3.9 H/W network commands and chapter 5 (boot loader) are not implemented. We never send Go Into Boot Mode (0x10).
