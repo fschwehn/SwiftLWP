@@ -75,7 +75,7 @@ public actor HubConnection {
     /// - Parameters:
     ///   - id: The hub to connect to, or nil for the first Move Hub.
     ///   - timeout: For the whole process, including the search.
-    ///   - greeting: Sent at once, because the hub is said to drop connections on which it receives nothing. SPEC-A11
+    ///   - greeting: Sent at once, because the hub switches itself off after about 9 s without any message. SPEC-A11
     public func connect(
         to id: UUID? = nil, timeout: Duration = .seconds(30),
         greeting: Message? = .hubProperties(.requestUpdate(.advertisingName))

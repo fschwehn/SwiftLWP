@@ -1,5 +1,7 @@
 # HW-1: Evidence
 
+**Done on 2026-12-19.** Results are in `docs/spec-issues.md`, "Results of HW-1".
+
 **Purpose:** find out how the real hub behaves where the spec is unclear, before we build on assumptions.
 Settles A1, A3, A4, A8–A11 and A16–A20 in `docs/spec-issues.md`, plus A22 if you do the optional step 7.
 
@@ -41,7 +43,13 @@ It asks you to press the green button **briefly** three times. A long press turn
 
     swift run boostctl raw --script docs/hardware/hw1/3-modes.txt --log Tests/Fixtures/captures/hw1-3-modes.jsonl
 
-Takes about a minute. Nothing to do.
+Takes about a minute. Nothing to do. **Many `genericError` lines are normal:** the hub does not know information types
+0x07 and 0x08, and the script also asks for modes that do not exist. It is done when "disconnected" appears.
+
+    swift run boostctl raw --script docs/hardware/hw1/3b-modes-rest.txt --log Tests/Fixtures/captures/hw1-3b-modes-rest.jsonl
+
+Added during the session on 2026-12-19, when the first run was stopped at port 0x32. It covers the remaining ports and
+port 0x46, which we had not expected.
 
 ### 5. Probes (A3, A4, A8, A18) – MOTOR A MOVES
 
@@ -62,8 +70,12 @@ Two minutes each; do not touch the hub. Does it stay on, and does the first run 
 
 ### 7. Optional: name with an umlaut (A22) – CHANGES THE HUB
 
-This sets the hub's name to "Hüb" and then resets it to the default. **Skip it if you have given your hub a name of its
-own**, because that name would be lost. If the step is interrupted, run it again to restore the default.
+This sets the hub's name to "Hüb" and then resets it. **The old name is lost.** This turned out to be true even for an
+unchanged hub: ours was called "LEGO Move Hub" before and "Move Hub" after the reset. To get the old name back:
+
+    swift run boostctl raw "12 00 01 01 01 4C 45 47 4F 20 4D 6F 76 65 20 48 75 62" "05 00 01 01 05"
+
+The reply should end with `advertisingName("LEGO Move Hub")`.
 
     swift run boostctl raw --no-greeting --show-identity --script docs/hardware/hw1/5-name.txt --log Tests/Fixtures/captures/hw1-7-name.jsonl
 

@@ -25,7 +25,15 @@ private let attachedIOVectors: [Vector] = [
     Vector(
         [0x09, 0x00, 0x04, 0x10, 0x02, 0x27, 0x00, 0x00, 0x01],
         .hubAttachedIO(.attachedVirtual(port: 0x10, type: .internalMotorWithTacho, portA: 0x00, portB: 0x01)),
-        .thirdparty("pylgbst")),
+        .capture("hw1-1-startup")),
+    // Not in the spec's list. SPEC-A25
+    Vector(
+        [0x0F, 0x00, 0x04, 0x46, 0x01, 0x42, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10],
+        .hubAttachedIO(
+            .attached(
+                port: 0x46, type: .unknown(0x42), hardwareRevision: VersionNumber(rawValue: 1),
+                softwareRevision: versionOne)),
+        .capture("hw1-1-startup")),
     // Both bytes of the type and the order of hardware and software revision
     Vector(
         [0x0F, 0x00, 0x04, 0x03, 0x01, 0x34, 0x12, 0x10, 0x15, 0x37, 0x17, 0x17, 0x00, 0x00, 0x20],
@@ -65,25 +73,33 @@ private let propertyVectors: [Vector] = [
 
     Vector(
         [0x12, 0x00, 0x01, 0x01, 0x06] + Array("LEGO Move Hub".utf8),
-        .hubProperties(.update(.advertisingName("LEGO Move Hub"))), .thirdparty("pylgbst"), isOpenEnded: true),
-    Vector([0x06, 0x00, 0x01, 0x02, 0x06, 0x01], .hubProperties(.update(.button(.pressed))), .thirdparty("pylgbst")),
-    Vector([0x06, 0x00, 0x01, 0x02, 0x06, 0x00], .hubProperties(.update(.button(.released))), .thirdparty("pylgbst")),
+        .hubProperties(.update(.advertisingName("LEGO Move Hub"))), .capture("hw1-1-startup"), isOpenEnded: true),
+    Vector(
+        [0x09, 0x00, 0x01, 0x01, 0x01, 0x48, 0xC3, 0xBC, 0x62],
+        .hubProperties(.set(.advertisingName("H\u{FC}b"))), .capture("hw1-7-name"), isOpenEnded: true),
+    update(0x01, [0x48, 0xC3, 0xBC, 0x62], .advertisingName("H\u{FC}b"), .capture("hw1-7-name"), isOpenEnded: true),
+    update(0x02, [0x01], .button(.pressed), .capture("hw1-2-properties")),
+    update(0x02, [0x00], .button(.released), .capture("hw1-2-properties")),
     Vector(
         [0x0B, 0x00, 0x01, 0x0D, 0x06, 0x00, 0x16, 0x53, 0xA0, 0xD1, 0xD4],
         .hubProperties(.update(.primaryMACAddress(MACAddress(bytes: [0x00, 0x16, 0x53, 0xA0, 0xD1, 0xD4])!))),
         .thirdparty("pylgbst")),
 
-    update(0x02, [0x02], .button(.unknown(2))),
+    update(0x02, [0x02], .button(.unknown(2)), .capture("hw1-2-properties")),
+    update(
+        0x03, [0x17, 0x00, 0x00, 0x20], .firmwareVersion(VersionNumber(rawValue: 0x2000_0017)),
+        .capture("hw1-2-properties")),
     // The four version bytes are the spec's own example
     update(0x03, [0x10, 0x15, 0x37, 0x17], .firmwareVersion(VersionNumber(rawValue: 0x1737_1510)), .derived("3.4.6")),
     update(0x04, [0x00, 0x00, 0x00, 0x10], .hardwareVersion(versionOne)),
     update(0x05, [0xC4], .rssi(-60)),
-    update(0x06, [0x64], .batteryVoltage(percent: 100)),
+    update(0x06, [0x64], .batteryVoltage(percent: 100), .capture("hw1-2-properties")),
     update(0x07, [0x00], .batteryType(.normal)),
     update(0x07, [0x01], .batteryType(.rechargeable)),
     update(0x08, Array("LEGO System A/S".utf8), .manufacturerName("LEGO System A/S"), isOpenEnded: true),
-    update(0x09, Array("7.1e".utf8), .radioFirmwareVersion("7.1e"), isOpenEnded: true),
-    update(0x0A, [0x00, 0x03], .lwpVersion(LWPVersion(rawValue: 0x0300)), .derived("3.4.7")),
+    update(
+        0x09, Array("7.2c".utf8), .radioFirmwareVersion("7.2c"), .capture("hw1-2-properties"), isOpenEnded: true),
+    update(0x0A, [0x00, 0x03], .lwpVersion(LWPVersion(rawValue: 0x0300)), .capture("hw1-2-properties")),
     update(0x0B, [0x40], .systemTypeID(.boostMoveHub)),
     update(0x0C, [0xFB], .hardwareNetworkID(251)),
     update(0x0E, [1, 2, 3, 4, 5, 6], .secondaryMACAddress(MACAddress(bytes: [1, 2, 3, 4, 5, 6])!)),
@@ -105,7 +121,8 @@ private let propertyVectors: [Vector] = [
 private let actionAndAlertVectors: [Vector] = [
     Vector([0x04, 0x00, 0x02, 0x01], .hubAction(.switchOffHub), .derived("3.5.2")),
     Vector([0x04, 0x00, 0x02, 0x02], .hubAction(.disconnect), .derived("3.5.2")),
-    Vector([0x04, 0x00, 0x02, 0x31], .hubAction(.hubWillDisconnect), .derived("3.5.2")),
+    Vector([0x04, 0x00, 0x02, 0x30], .hubAction(.hubWillSwitchOff), .capture("hw1-5-silent")),
+    Vector([0x04, 0x00, 0x02, 0x31], .hubAction(.hubWillDisconnect), .capture("hw1-5-silent")),
     Vector([0x04, 0x00, 0x02, 0x2F], .hubAction(.unknown(0x2F)), .derived("3.5.2")),
 
     Vector([0x05, 0x00, 0x03, 0x01, 0x01], .hubAlert(.enableUpdates(.lowVoltage)), .derived("3.6.1")),
@@ -119,6 +136,10 @@ private let actionAndAlertVectors: [Vector] = [
 ]
 
 private let errorVectors: [Vector] = [
+    Vector(
+        [0x05, 0x00, 0x05, 0x61, 0x05],
+        .genericError(GenericError(command: .virtualPortSetup, code: .commandNotRecognized)),
+        .capture("hw1-4-probes")),
     Vector(
         [0x05, 0x00, 0x05, 0x81, 0x06],
         .genericError(GenericError(command: .portOutputCommand, code: .invalidUse)), .derived("3.8.1")),

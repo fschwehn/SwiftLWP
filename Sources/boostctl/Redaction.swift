@@ -1,6 +1,9 @@
 import Foundation
 import LWPCodec
 
+/// The second is what a hub with firmware 2.0.00.0017 calls itself after its name is reset. SPEC-A22
+private let defaultNames = ["LEGO Move Hub", "Move Hub"]
+
 /// Removes what identifies the user's hub from a frame: its MAC addresses, and its name unless that is the default.
 ///
 /// Lengths and NUL bytes stay, because open questions about the spec depend on them. Works on the bytes, so that
@@ -16,7 +19,8 @@ func redact(_ frame: Data) -> Data {
     let placeholder: UInt8
     switch HubProperty(rawValue: bytes[typeIndex + 1]) {
     case .advertisingName:
-        if payload.prefix(while: { $0 != 0 }).elementsEqual("LEGO Move Hub".utf8) { return frame }
+        let name = payload.prefix(while: { $0 != 0 })
+        if defaultNames.contains(where: { name.elementsEqual($0.utf8) }) { return frame }
         placeholder = UInt8(ascii: "X")
     case .primaryMACAddress, .secondaryMACAddress:
         placeholder = 0xEE
