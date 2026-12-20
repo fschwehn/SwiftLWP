@@ -34,6 +34,7 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A19 | 3.5.2, 3.6.2 | Same for actions Reboot 0x07 and Reset 0x08, upstream 0x34/0x35, alerts 0x05–0x07 and properties 0x10–0x19. | pylgbst has none of them | Codec yes; API no | Request each property, expect errors |
 | A20 | 3.4.4 | Does Enable Updates send the current value immediately? | pylgbst: yes for the button, and it discards that first value | Treat the first update as state, not as an event | Enable button updates, do not press |
 | A21 | 3.28, 3.22 | Values sent before a mode change takes effect look like values of the new mode: 0x45 has no mode field. | node-poweredup guesses from message length | Interpret values with the mode of the last 0x47 | Switch modes quickly under load |
+| A22 | 3.4.5 | Character encoding and padding of the advertising name are not stated. MAX_NAME_SIZE is 14 "chars". | node-poweredup allows 14 ASCII characters | UTF-8, limit counted in bytes. When decoding, stop at the first NUL and replace invalid bytes | Read the name; set one with an umlaut, then restore it |
 
 ## B. Contradictions where one reading is clearly right
 
