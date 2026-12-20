@@ -1,0 +1,8 @@
+# Name with an umlaut (A22)
+09 00 01 01 01 48 C3 BC 62   # set "Hüb"
+wait 1
+05 00 01 01 05
+# Back to the default name
+05 00 01 01 04
+wait 1
+05 00 01 01 05

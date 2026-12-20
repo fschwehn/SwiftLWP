@@ -8,6 +8,8 @@ enum Source: Sendable {
     case spec(String)
     /// Built by hand from the field table in this section.
     case derived(String)
+    /// Recorded from a real hub, in this file of `Tests/Fixtures/captures`.
+    case capture(String)
     /// Found in this project's tests.
     case thirdparty(String)
 }

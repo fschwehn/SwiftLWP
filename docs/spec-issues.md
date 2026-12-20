@@ -35,6 +35,32 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A20 | 3.4.4 | Does Enable Updates send the current value immediately? | pylgbst: yes for the button, and it discards that first value | Treat the first update as state, not as an event | Enable button updates, do not press |
 | A21 | 3.28, 3.22 | Values sent before a mode change takes effect look like values of the new mode: 0x45 has no mode field. | node-poweredup guesses from message length | Interpret values with the mode of the last 0x47 | Switch modes quickly under load |
 | A22 | 3.4.5 | Character encoding and padding of the advertising name are not stated. MAX_NAME_SIZE is 14 "chars". | node-poweredup allows 14 ASCII characters | UTF-8, limit counted in bytes. When decoding, stop at the first NUL and replace invalid bytes | Read the name; set one with an umlaut, then restore it |
+| A23 | 3.4.5 | The button is TRUE/FALSE (0x01/0x00), but the hub also sends **0x02**, up to 32 ms after each 0x01 (HW-1). Meaning unknown. | Not checked for this value | Everything except 0x00 means held down; decodes as `.unknown(2)` | Hold the button for a second, compare the timing |
+| A24 | 3.33 | The hub answered SetSpeedPIDs (0x52) and SetPositionPIDs (0x53) **without any parameters** with feedback 0x0A, the same as for valid commands (HW-1). Feedback therefore does not prove that a sub-command is supported. | – | Judge support by what the motor does, never by feedback alone | Send a sub-command that does not exist (e.g. 0x7F) and compare; then test each new one by its effect |
+| A25 | 3.7.4 | The hub announces port **0x46** with type **0x0042**, which is not in the spec. Modes `TRIGGER`, `CANVAS`, `VAR`, neither input nor output (HW-1). Purpose unknown. | Not known to them | Report as `.unknown(0x42)`, never write to it | Not needed for Phase 1 |
+
+### Results of HW-1
+
+2026-12-19, firmware 2.0.00.0017, hardware 0.4.00.0000, LWP version 3.00, radio 7.2c. Files are in
+`Tests/Fixtures/captures/`. Entries not listed here are still open.
+
+| ID | Status | Evidence |
+|---|---|---|
+| A1 | confirmed | Little-endian in type IDs, mode masks, float ranges, the 0x47 delta and 32-bit positions (`hw1-3`, `hw1-4`) |
+| A3 | confirmed | Motor position (RAW minimum −360) counts −1, 4, 9 …: signed. Tilt (minimum −90) passes through 0 with FE, FA, F5: signed (`hw1-4`) |
+| A4 | confirmed, one oddity | 0x51 mode 0 works, and so does the undocumented 0x01. We use 0x51. The only start through 0x01 came 0.93 s late; all other motor commands were answered within 62 ms. Cause unknown, repeat in HW 3 (`hw1-4`) |
+| A8 | confirmed | 0x61 → error 0x05, command not recognized (`hw1-4`) |
+| A9 | confirmed | 0x00–0x03, 0x10, 0x32, 0x3A, 0x3B, 0x3C, plus 0x46 (A25) (`hw1-1`) |
+| A10 | confirmed, better rule | All ten ports within 0.1 s of connecting. In all six sessions with a greeting, its reply came **after** the last port. So "ready" = reply to the greeting, with a timeout. Not tested: devices plugged in right before or after connecting |
+| A11 | confirmed | Silent: after 9 s the hub announced switch-off, disconnected and turned off (`hw1-5`). After one message it stayed for the full 128 s (`hw1-6`) |
+| A12 | open | Error 0x05 for unknown types and information, 0x06 for ports or modes that do not exist. Assignment with two requests outstanding is still untested (`hw1-2`) |
+| A16 | open for long messages | One frame per notification throughout, but none was longer than 20 bytes, which is also the write limit |
+| A17 | confirmed | NAME is always padded with NUL to 11 bytes, SYMBOL to 4 (`hw1-3`, `hw1-3b`) |
+| A18 | open | 0x15, 0x52, 0x53 and 0x54 were all answered with 0x0A, which proves nothing because of A24 (`hw1-4`) |
+| A19 | confirmed, except actions | Properties 0x01–0x0E and alerts 0x01–0x04 work. Properties 0x0F–0x19, alerts 0x05–0x07 and mode information 0x07 and 0x08 → error 0x05. Reboot and Reset were not tried. RSSI read once as 0 (`hw1-2`, `hw1-3`) |
+| A20 | confirmed | Enabling button updates sends the current state at once (`hw1-2`) |
+| A22 | confirmed, except the limit | UTF-8 comes back unchanged and without padding. **Reset gives "Move Hub", although this hub was called "LEGO Move Hub" before** (`hw1-7`) |
+| C4 | partly | The voltage sensor states 0…3893 raw = 0…9600 mV, so full scale is 9.6 V (`hw1-3b`) |
 
 ## B. Contradictions where one reading is clearly right
 

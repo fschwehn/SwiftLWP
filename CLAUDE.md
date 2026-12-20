@@ -22,7 +22,7 @@ hold the motor command parameters. Check the HTML itself when a parameter list l
 | Target | Contents | May import |
 |---|---|---|
 | `LWPCodec` | Messages, encode and decode. Pure, no I/O | Foundation |
-| `LWPTransport` | CoreBluetooth: scan, connect, send, streams, reconnect | LWPCodec, CoreBluetooth |
+| `LWPTransport` | CoreBluetooth: scan, connect, send, streams, reconnect. Logic belongs in `HubConnection`, which is tested with a fake `BluetoothDriver` | LWPCodec, CoreBluetooth |
 | `BoostKit` | `MoveHub`, `Motor`, sensors, request matching | LWPCodec, LWPTransport |
 | `boostctl` | macOS CLI for hardware tests | all, ArgumentParser |
 
@@ -50,6 +50,8 @@ hold the motor command parameters. Check the HTML itself when a parameter list l
 - Never invent a frame and label it `spec` or `capture`.
 - Each message needs a known-bytes test, a round trip, and truncated input.
 - Timing is tested with an injected clock, not with real sleeps.
+- The thread sanitizer reports false races between actor jobs and callbacks on the same `DispatchSerialQueue`
+  (`HubConnection`, `HubScanner`), because it does not see how Swift enqueues actor jobs. Reports of any other shape are real.
 
 ## Hardware tests
 

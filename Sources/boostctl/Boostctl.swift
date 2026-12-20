@@ -5,6 +5,6 @@ struct Boostctl: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "boostctl",
         abstract: "Talk to a LEGO BOOST Move Hub, for testing SwiftLWP against real hardware.",
-        subcommands: [Decode.self]
+        subcommands: [Scan.self, Raw.self, Decode.self]
     )
 }

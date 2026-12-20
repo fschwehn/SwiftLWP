@@ -1,0 +1,103 @@
+{"kind":"start","text":"boostctl transcript, 2026-12-19T20:32:39Z","time":0}
+{"kind":"state","text":"scanning","time":0.035}
+{"kind":"state","text":"connecting, -58 dBm","time":4.411}
+{"kind":"state","text":"connected, writes up to 20 bytes","time":5.175}
+{"hex":"0F 00 04 00 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x00, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.176}
+{"kind":"note","text":"Properties (A1, A19, A22): read all 25. The later ones will probably cause errors.","time":5.177}
+{"hex":"0F 00 04 01 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x01, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.176}
+{"hex":"05 00 01 01 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.advertisingName))","time":5.176}
+{"hex":"05 00 01 01 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.advertisingName))","time":5.178}
+{"hex":"0F 00 04 02 01 26 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x02, type: IOType.externalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.207}
+{"hex":"0F 00 04 03 01 25 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x03, type: IOType.visionSensor, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.207}
+{"hex":"09 00 04 10 02 27 00 00 01","kind":"received","text":"hubAttachedIO(HubAttachedIO.attachedVirtual(port: 0x10, type: IOType.internalMotorWithTacho, portA: 0x00, portB: 0x01))","time":5.207}
+{"hex":"0F 00 04 32 01 17 00 00 00 00 01 06 00 00 20","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x32, type: IOType.rgbLight, hardwareRevision: 0.1.00.0000, softwareRevision: 2.0.00.0006))","time":5.207}
+{"hex":"0F 00 04 3A 01 28 00 00 00 00 10 00 00 01 02","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3A, type: IOType.internalTilt, hardwareRevision: 1.0.00.0000, softwareRevision: 0.2.01.0000))","time":5.236}
+{"hex":"0F 00 04 3B 01 15 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3B, type: IOType.current, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":5.237}
+{"hex":"0F 00 04 3C 01 14 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3C, type: IOType.voltage, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":5.237}
+{"hex":"0F 00 04 46 01 42 00 01 00 00 00 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x46, type: IOType.unknown(66), hardwareRevision: 0.0.00.0001, softwareRevision: 1.0.00.0000))","time":5.237}
+{"hex":"12 00 01 01 06 4C 45 47 4F 20 4D 6F 76 65 20 48 75 62","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.advertisingName(\"LEGO Move Hub\")))","time":5.237}
+{"hex":"12 00 01 01 06 4C 45 47 4F 20 4D 6F 76 65 20 48 75 62","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.advertisingName(\"LEGO Move Hub\")))","time":5.237}
+{"hex":"05 00 01 02 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.button))","time":5.33}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":5.384}
+{"hex":"05 00 01 03 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.firmwareVersion))","time":5.49}
+{"hex":"09 00 01 03 06 17 00 00 20","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.firmwareVersion(2.0.00.0017)))","time":5.535}
+{"hex":"05 00 01 04 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.hardwareVersion))","time":5.65}
+{"hex":"09 00 01 04 06 00 00 00 04","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.hardwareVersion(0.4.00.0000)))","time":5.685}
+{"hex":"05 00 01 05 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.rssi))","time":5.806}
+{"hex":"06 00 01 05 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.rssi(0)))","time":5.865}
+{"hex":"05 00 01 06 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.batteryVoltage))","time":5.967}
+{"hex":"06 00 01 06 06 64","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.batteryVoltage(percent: 100)))","time":6.015}
+{"hex":"05 00 01 07 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.batteryType))","time":6.127}
+{"hex":"06 00 01 07 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.batteryType(BatteryType.normal)))","time":6.164}
+{"hex":"05 00 01 08 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.manufacturerName))","time":6.288}
+{"hex":"14 00 01 08 06 4C 45 47 4F 20 53 79 73 74 65 6D 20 41 2F 53","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.manufacturerName(\"LEGO System A/S\")))","time":6.346}
+{"hex":"05 00 01 09 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.radioFirmwareVersion))","time":6.445}
+{"hex":"09 00 01 09 06 37 2E 32 63","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.radioFirmwareVersion(\"7.2c\")))","time":6.495}
+{"hex":"05 00 01 0A 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.lwpVersion))","time":6.599}
+{"hex":"07 00 01 0A 06 00 03","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.lwpVersion(3.00)))","time":6.645}
+{"hex":"05 00 01 0B 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.systemTypeID))","time":6.759}
+{"hex":"06 00 01 0B 06 40","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.systemTypeID(0x40)))","time":6.795}
+{"hex":"05 00 01 0C 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.hardwareNetworkID))","time":6.915}
+{"hex":"06 00 01 0C 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.hardwareNetworkID(0)))","time":6.975}
+{"hex":"05 00 01 0D 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.primaryMACAddress))","time":7.07}
+{"hex":"0B 00 01 0D 06 EE EE EE EE EE EE","kind":"received","redacted":true,"text":"hubProperties(HubProperties.update(HubPropertyValue.primaryMACAddress(EE:EE:EE:EE:EE:EE)))","time":7.125}
+{"hex":"05 00 01 0E 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.secondaryMACAddress))","time":7.228}
+{"hex":"0B 00 01 0E 06 EE EE EE EE EE EE","kind":"received","redacted":true,"text":"hubProperties(HubProperties.update(HubPropertyValue.secondaryMACAddress(EE:EE:EE:EE:EE:EE)))","time":7.275}
+{"hex":"05 00 01 0F 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.hardwareNetworkFamily))","time":7.388}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":7.425}
+{"hex":"05 00 01 10 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.batteryChargingStatus))","time":7.541}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":7.604}
+{"hex":"05 00 01 11 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.batteryChargeVoltagePresent))","time":7.702}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":7.756}
+{"hex":"05 00 01 12 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.speakerVolume))","time":7.853}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":7.905}
+{"hex":"05 00 01 13 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.bimVersion))","time":8.013}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":8.055}
+{"hex":"05 00 01 14 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.remainingChargeTime))","time":8.164}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":8.205}
+{"hex":"05 00 01 15 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.batteryTemperature))","time":8.324}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":8.385}
+{"hex":"05 00 01 16 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.chargerMaxCurrent))","time":8.479}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":8.535}
+{"hex":"05 00 01 17 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.variantID))","time":8.632}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":8.686}
+{"hex":"05 00 01 18 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.batteryMillivolts))","time":8.788}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":8.835}
+{"hex":"05 00 01 19 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.batteryMilliamps))","time":8.944}
+{"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":8.985}
+{"kind":"note","text":"Alerts (A19): read all 7","time":9.097}
+{"hex":"05 00 03 01 03","kind":"sent","text":"hubAlert(HubAlert.requestUpdate(AlertType.lowVoltage))","time":9.097}
+{"hex":"06 00 03 01 04 00","kind":"received","text":"hubAlert(HubAlert.update(AlertType.lowVoltage, AlertStatus.ok))","time":9.136}
+{"hex":"05 00 03 02 03","kind":"sent","text":"hubAlert(HubAlert.requestUpdate(AlertType.highCurrent))","time":9.25}
+{"hex":"06 00 03 02 04 00","kind":"received","text":"hubAlert(HubAlert.update(AlertType.highCurrent, AlertStatus.ok))","time":9.285}
+{"hex":"05 00 03 03 03","kind":"sent","text":"hubAlert(HubAlert.requestUpdate(AlertType.lowSignalStrength))","time":9.409}
+{"hex":"06 00 03 03 04 00","kind":"received","text":"hubAlert(HubAlert.update(AlertType.lowSignalStrength, AlertStatus.ok))","time":9.465}
+{"hex":"05 00 03 04 03","kind":"sent","text":"hubAlert(HubAlert.requestUpdate(AlertType.overPowerCondition))","time":9.57}
+{"hex":"06 00 03 04 04 00","kind":"received","text":"hubAlert(HubAlert.update(AlertType.overPowerCondition, AlertStatus.ok))","time":9.614}
+{"hex":"05 00 03 05 03","kind":"sent","text":"hubAlert(HubAlert.requestUpdate(AlertType.gyroBusy))","time":9.727}
+{"hex":"05 00 05 03 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubAlerts, code: ErrorCode.commandNotRecognized))","time":9.765}
+{"hex":"05 00 03 06 03","kind":"sent","text":"hubAlert(HubAlert.requestUpdate(AlertType.badRechargeableBattery))","time":9.888}
+{"hex":"05 00 05 03 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubAlerts, code: ErrorCode.commandNotRecognized))","time":9.945}
+{"hex":"05 00 03 07 03","kind":"sent","text":"hubAlert(HubAlert.requestUpdate(AlertType.highTemperature))","time":10.041}
+{"hex":"05 00 05 03 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubAlerts, code: ErrorCode.commandNotRecognized))","time":10.095}
+{"kind":"note","text":"Button (A20): does switching updates on send the state at once? Do not press it yet.","time":10.198}
+{"hex":"05 00 01 02 02","kind":"sent","text":"hubProperties(HubProperties.enableUpdates(HubProperty.button))","time":10.198}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":10.246}
+{"kind":"note","text":"Press Return here first, then press the green button briefly three times within 8 seconds  [press Return]","time":12.388}
+{"kind":"note","text":"continued","time":31.455}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":32.267}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":32.268}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":32.476}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":32.926}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":32.958}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":33.166}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":33.677}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":33.678}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":33.857}
+{"hex":"05 00 01 02 03","kind":"sent","text":"hubProperties(HubProperties.disableUpdates(HubProperty.button))","time":39.896}
+{"kind":"note","text":"Errors (A12): an unknown message type, then a port that does not exist","time":40.057}
+{"hex":"03 00 77","kind":"sent","text":"unknown(119): ","time":40.057}
+{"hex":"05 00 05 77 05","kind":"received","text":"genericError(GenericError(command: MessageType.unknown(119), code: ErrorCode.commandNotRecognized))","time":40.097}
+{"hex":"05 00 21 09 01","kind":"sent","text":"portInformationRequest: 09 01","time":40.21}
+{"hex":"05 00 05 21 06","kind":"received","text":"genericError(GenericError(command: MessageType.portInformationRequest, code: ErrorCode.invalidUse))","time":40.247}
+{"kind":"state","text":"disconnected: closed","time":42.389}
