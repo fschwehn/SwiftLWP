@@ -22,19 +22,27 @@ import Testing
             let message = try Message(decoding: data)
             #expect(message.type != .goIntoBootMode)
             #expect(data.count <= 20, "Would not fit into the smallest Bluetooth packet")
-            if case .unknown(.portOutputCommand, let payload) = message { try checkPower(payload) }
+            // By message type, not by case: this must keep working once Port Output Command has its own case.
+            if message.type == .portOutputCommand { checkPower(of: data) }
         }
     }
 
-    /// CLAUDE.md allows at most 50 % power. Extend this when scripts use further motor commands.
-    private func checkPower(_ payload: Data) throws {
-        let bytes = [UInt8](payload)
-        switch bytes[2] {
-        case 0x01, 0x51:
-            let power = Int8(bitPattern: try #require(bytes.last))
-            #expect(abs(Int(power)) <= 50 || power == 127)
-        case 0x15, 0x52, 0x53, 0x54: break
-        default: Issue.record("Unchecked motor command: \(hexString(payload))")
+    /// CLAUDE.md allows at most 50 % power. Reads the frame itself (length, hub ID, 0x81, port, startup and
+    /// completion, sub-command, ...), and refuses to pass a command whose layout it does not know.
+    /// Extend this when scripts use further motor commands.
+    private func checkPower(of frame: Data) {
+        let bytes = [UInt8](frame)
+        guard bytes.count >= 6 else {
+            Issue.record("Too short for a motor command: \(hexString(frame))")
+            return
+        }
+        // StartPower(Power), and WriteDirectModeData in mode 0, which for these motors is the power.
+        let isOnePower = (bytes[5] == 0x01 && bytes.count == 7) || (bytes[5] == 0x51 && bytes.count == 8 && bytes[6] == 0)
+        if isOnePower {
+            let power = Int8(bitPattern: bytes[bytes.count - 1])
+            #expect(abs(Int(power)) <= 50 || power == 127, "Above 50 % power: \(hexString(frame))")
+        } else if ![0x15, 0x52, 0x53, 0x54].contains(bytes[5]) {
+            Issue.record("Unchecked motor command: \(hexString(frame))")
         }
     }
 }

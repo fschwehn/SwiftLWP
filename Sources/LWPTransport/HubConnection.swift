@@ -98,7 +98,15 @@ public actor HubConnection {
         } onCancel: {
             Task { await self.cancelConnecting() }
         }
-        if let greeting { try await send(greeting) }
+        if let greeting {
+            do {
+                try await send(greeting)
+            } catch {
+                // The link is open by now, and a caller whose `connect` threw has no reason to close it.
+                close(error as? HubConnectionError ?? .closed)
+                throw error
+            }
+        }
     }
 
     /// Returns once the connection is closed. The hub then advertises itself again for a while.

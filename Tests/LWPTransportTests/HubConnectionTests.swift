@@ -125,6 +125,23 @@ import Testing
         #expect(driver.calls.contains(.stopScanning))
     }
 
+    @Test func closesTheLinkWhenTheGreetingIsCancelled() async throws {
+        let connection = makeConnection()
+        let task = Task { try await connection.connect() }
+        let driver = await bluetooth.driver()
+        driver.setCanWrite(false)
+        await driver.emit(.available)
+        await driver.emit(.discovered(moveHub))
+        await driver.emit(.ready(maxWriteLength: 20))
+        // `connect` is now past the connection and waits to send its greeting.
+        while await connection.pendingWriteCount < 1 { await Task.yield() }
+        task.cancel()
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(driver.calls.contains(.cancelConnection))
+        #expect(driver.writes == [])
+        await #expect(throws: HubConnectionError.notConnected) { try await connection.send(Data([4, 0, 2, 1])) }
+    }
+
     @Test func canBeUsedOnlyOnce() async throws {
         let connection = makeConnection()
         await connection.disconnect()

@@ -75,11 +75,14 @@ struct Raw: AsyncParsableCommand {
                 try await readKeyboard(connection, transcript)
             }
             try await Task.sleep(for: .seconds(listen))
-        } catch let error as HubConnectionError {
+        } catch {
+            // Whatever went wrong, the hub must not be left connected, possibly with a motor still running.
             await connection.disconnect()
-            // The events end with the connection, so this waits until everything is on file.
-            try await recorder.value
-            throw CommandFailure(error)
+            // The events end with the connection, so this waits until everything is on file. A failure of the
+            // recorder must not hide the error that got us here.
+            _ = try? await recorder.value
+            if let error = error as? HubConnectionError { throw CommandFailure(error) }
+            throw error
         }
         await connection.disconnect()
         try await recorder.value
