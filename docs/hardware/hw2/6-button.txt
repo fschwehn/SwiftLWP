@@ -1,0 +1,5 @@
+# Meaning of button value 2 (A23)
+05 00 01 02 02
+pause Press Return here first. Then press the green button briefly, and once more for about ONE second, not longer
+wait 8
+05 00 01 02 03

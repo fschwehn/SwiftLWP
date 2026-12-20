@@ -1,0 +1,63 @@
+# COLOR and PROX together (A15)
+05 00 42 03 02   # lock
+0A 00 41 03 00 01 00 00 00 01
+0A 00 41 03 01 01 00 00 00 01
+08 00 42 03 01 00 00 10   # data sets 0.0, 1.0
+05 00 42 03 03   # unlock, multi update on
+wait 0.5
+pause Color & Distance Sensor: nothing in front of it, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+pause Color & Distance Sensor: a RED brick about 10 cm away, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+pause Color & Distance Sensor: the RED brick about 5 cm away, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+pause Color & Distance Sensor: the RED brick about 2 cm away, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+pause Color & Distance Sensor: the RED brick touching it, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+pause Color & Distance Sensor: a BLUE brick about 2 cm away, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+05 00 42 03 06   # reset
+wait 0.5
+0A 00 41 03 00 01 00 00 00 00
+
+# The same positions in mode 8, which carries both by itself
+0A 00 41 03 08 01 00 00 00 01
+wait 0.5
+pause Color & Distance Sensor: nothing in front of it, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+pause Color & Distance Sensor: a RED brick about 10 cm away, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+pause Color & Distance Sensor: the RED brick about 5 cm away, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+pause Color & Distance Sensor: the RED brick about 2 cm away, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+pause Color & Distance Sensor: the RED brick touching it, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+pause Color & Distance Sensor: a BLUE brick about 2 cm away, hold still, then press Return
+05 00 21 03 00
+wait 0.5
+05 00 21 03 00
+0A 00 41 03 00 01 00 00 00 00

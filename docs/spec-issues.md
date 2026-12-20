@@ -38,6 +38,7 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A23 | 3.4.5 | The button is TRUE/FALSE (0x01/0x00), but the hub also sends **0x02**, up to 32 ms after each 0x01 (HW-1). Meaning unknown. | Not checked for this value | Everything except 0x00 means held down; decodes as `.unknown(2)` | Hold the button for a second, compare the timing |
 | A24 | 3.33 | The hub answered SetSpeedPIDs (0x52) and SetPositionPIDs (0x53) **without any parameters** with feedback 0x0A, the same as for valid commands (HW-1). Feedback therefore does not prove that a sub-command is supported. | – | Judge support by what the motor does, never by feedback alone | Send a sub-command that does not exist (e.g. 0x7F) and compare; then test each new one by its effect |
 | A25 | 3.7.4 | The hub announces port **0x46** with type **0x0042**, which is not in the spec. Modes `TRIGGER`, `CANVAS`, `VAR`, neither input nor output (HW-1). Purpose unknown. | Not known to them | Report as `.unknown(0x42)`, never write to it | Not needed for Phase 1 |
+| A26 | 3.26 | One Port Value (Single) message may carry several ports, but the sizes needed to split it depend on their modes. | Not checked for this | Treat everything after the port ID as the value of that port; a wrong size then fails when reading it | Never seen in HW-1. Look for it whenever several ports report at once |
 
 ### Results of HW-1
 
@@ -61,6 +62,7 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A20 | confirmed | Enabling button updates sends the current state at once (`hw1-2`) |
 | A22 | confirmed, except the limit | UTF-8 comes back unchanged and without padding. **Reset gives "Move Hub", although this hub was called "LEGO Move Hub" before** (`hw1-7`) |
 | C4 | partly | The voltage sensor states 0…3893 raw = 0…9600 mV, so full scale is 9.6 V (`hw1-3b`) |
+| C5 | partly | MAPPING: input byte first. Output-only modes such as POWER and the LED fill only the second byte (`hw1-3`) |
 
 ## B. Contradictions where one reading is clearly right
 

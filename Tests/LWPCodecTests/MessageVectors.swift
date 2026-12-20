@@ -4,7 +4,7 @@ import LWPCodec
 private let versionOne = VersionNumber(rawValue: 0x1000_0000)
 
 let messageVectors: [Vector] =
-    attachedIOVectors + propertyVectors + actionAndAlertVectors + errorVectors + unknownVectors
+    attachedIOVectors + propertyVectors + actionAndAlertVectors + errorVectors + portVectors + unknownVectors
 
 private let attachedIOVectors: [Vector] = [
     Vector(

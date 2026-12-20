@@ -1,0 +1,54 @@
+# Run with --gap 0, so that messages follow each other without a pause. Nothing moves.
+# Two requests of the same type at once (A12): the first fails, the second works, then the other way round
+05 00 21 09 01
+05 00 21 00 01
+wait 1
+05 00 21 00 01
+05 00 21 09 01
+wait 1
+# Two modes of the tilt sensor in quick succession (A21): mode 0 sends two bytes, mode 1 sends one
+pause Press Return, then keep tilting the hub in all directions for 10 seconds
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.5
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.5
+# And without any pause
+0A 00 41 3A 00 01 00 00 00 01
+0A 00 41 3A 01 01 00 00 00 01
+0A 00 41 3A 00 01 00 00 00 01
+0A 00 41 3A 01 01 00 00 00 01
+0A 00 41 3A 00 01 00 00 00 01
+0A 00 41 3A 01 01 00 00 00 01
+0A 00 41 3A 00 01 00 00 00 01
+0A 00 41 3A 01 01 00 00 00 01
+wait 1
+0A 00 41 3A 00 01 00 00 00 00
+wait 1

@@ -1,6 +1,6 @@
 # Implementation plan, Phase 1 (Move Hub)
 
-Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented; M2 is implemented and works on hardware (HW 1, 2026-12-19; results in `spec-issues.md`). IDs such as A6 or C1 refer to `spec-issues.md`.
+Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented; M2 is implemented and works on hardware (HW 1, 2026-12-19; results in `spec-issues.md`). M3 is implemented; HW 2 is prepared. IDs such as A6 or C1 refer to `spec-issues.md`.
 
 ## What shapes the order
 
@@ -78,7 +78,8 @@ Scan by service UUID and system type 0x40, connect, subscribe, send, stream, `--
 ### M3 – Port information and input
 0x21, 0x22, 0x41–0x48, value decoding, `HubSession`, `info` with complete mode tables.
 **HW 2:** `info` against the HW 1 dump, fast mode switching, combined mode on tilt and motor, then on Color & Distance.
-*Settles* A2, A12–A15, A21.
+Combined mode is in the codec only; BoostKit gets it once HW 2 shows how the hub behaves.
+*Settles* A2, A12–A15, A21, A23.
 
 ### M4 – Motors
 0x81 with every sub-command, 0x82, 0x61 (codec only, A8), `PortCommandTracker`, `Motor`, `MotorPair`, `boostctl motor`.
