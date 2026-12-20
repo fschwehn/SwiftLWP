@@ -57,10 +57,25 @@ struct Raw: AsyncParsableCommand {
         let connection = HubConnection()
 
         let events = connection.events()
-        let recorder = Task {
-            for await event in events { try await transcript.record(event) }
-        }
+        let session = Task { try await runSession(inputs, on: connection, transcript) }
 
+        // The events end with the connection, so this returns once everything is on file.
+        do {
+            for await event in events { try await transcript.record(event) }
+        } catch {
+            // Nothing more would be shown or logged, so nothing more may be sent, least of all motor commands.
+            printToStandardError("Cannot record the transcript (\(error)). Disconnecting.")
+            session.cancel()
+            await connection.disconnect()
+            // The session is not awaited: it may be blocked reading the keyboard until Return is pressed.
+            throw error
+        }
+        try await session.value
+    }
+
+    private func runSession(
+        _ inputs: [RawInput]?, on connection: HubConnection, _ transcript: Transcript
+    ) async throws {
         print("Press the green button on the hub.")
         do {
             if greeting {
@@ -78,14 +93,10 @@ struct Raw: AsyncParsableCommand {
         } catch {
             // Whatever went wrong, the hub must not be left connected, possibly with a motor still running.
             await connection.disconnect()
-            // The events end with the connection, so this waits until everything is on file. A failure of the
-            // recorder must not hide the error that got us here.
-            _ = try? await recorder.value
             if let error = error as? HubConnectionError { throw CommandFailure(error) }
             throw error
         }
         await connection.disconnect()
-        try await recorder.value
     }
 
     private func scriptedInputs() throws -> [RawInput]? {
@@ -106,6 +117,7 @@ struct Raw: AsyncParsableCommand {
 
     private func readKeyboard(_ connection: HubConnection, _ transcript: Transcript) async throws {
         while let line = await readLineInBackground() {
+            try Task.checkCancellation()
             do {
                 if let input = try RawInput(line: line) { try await perform(input, on: connection, transcript) }
             } catch let error as RawInput.SyntaxError {
@@ -125,10 +137,16 @@ struct Raw: AsyncParsableCommand {
             try await transcript.note(text)
         case .pause(let text):
             try await transcript.note("\(text)  [press Return]")
-            _ = await readLineInBackground()
+            // Without input there is nobody to confirm, for example that the wheels are off the ground.
+            guard await readLineInBackground() != nil else { throw CommandFailure("Input ended at a pause.") }
+            try Task.checkCancellation()
             try await transcript.note("continued")
         }
     }
+}
+
+private func printToStandardError(_ text: String) {
+    FileHandle.standardError.write(Data((text + "\n").utf8))
 }
 
 /// `readLine` blocks, so it gets a thread outside the cooperative pool.

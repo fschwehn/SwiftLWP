@@ -40,9 +40,9 @@
 {"hex":"05 00 01 0C 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.hardwareNetworkID))","time":6.915}
 {"hex":"06 00 01 0C 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.hardwareNetworkID(0)))","time":6.975}
 {"hex":"05 00 01 0D 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.primaryMACAddress))","time":7.07}
-{"hex":"0B 00 01 0D 06 00 EE EE EE EE EE","kind":"received","redacted":true,"text":"hubProperties(HubProperties.update(HubPropertyValue.primaryMACAddress(00:EE:EE:EE:EE:EE)))","time":7.125}
+{"hex":"0B 00 01 0D 06 EE EE EE EE EE EE","kind":"received","redacted":true,"text":"hubProperties(HubProperties.update(HubPropertyValue.primaryMACAddress(EE:EE:EE:EE:EE:EE)))","time":7.125}
 {"hex":"05 00 01 0E 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.secondaryMACAddress))","time":7.228}
-{"hex":"0B 00 01 0E 06 00 EE EE EE EE EE","kind":"received","redacted":true,"text":"hubProperties(HubProperties.update(HubPropertyValue.secondaryMACAddress(00:EE:EE:EE:EE:EE)))","time":7.275}
+{"hex":"0B 00 01 0E 06 EE EE EE EE EE EE","kind":"received","redacted":true,"text":"hubProperties(HubProperties.update(HubPropertyValue.secondaryMACAddress(EE:EE:EE:EE:EE:EE)))","time":7.275}
 {"hex":"05 00 01 0F 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.hardwareNetworkFamily))","time":7.388}
 {"hex":"05 00 05 01 05","kind":"received","text":"genericError(GenericError(command: MessageType.hubProperties, code: ErrorCode.commandNotRecognized))","time":7.425}
 {"hex":"05 00 01 10 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.batteryChargingStatus))","time":7.541}

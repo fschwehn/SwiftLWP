@@ -39,6 +39,8 @@ public actor HubConnection {
     private var driver: (any BluetoothDriver)?
     private var wantedHub: UUID?
     private var connectContinuation: CheckedContinuation<Void, any Error>?
+    /// Why the connection was closed, once it is.
+    private var closeError: HubConnectionError?
     private var disconnectContinuations: [CheckedContinuation<Void, Never>] = []
     private var assembler = FrameAssembler()
     private var pendingWrites: [PendingWrite] = []
@@ -94,9 +96,21 @@ public actor HubConnection {
         defer { timer.cancel() }
 
         try await withTaskCancellationHandler {
-            try await withCheckedThrowingContinuation { connectContinuation = $0 }
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+                // The driver may have reported a problem while it was being created.
+                if let closeError {
+                    continuation.resume(throwing: closeError)
+                } else {
+                    connectContinuation = continuation
+                }
+            }
         } onCancel: {
             Task { await self.cancelConnecting() }
+        }
+        // Cancelled just as the link became ready: the caller expects no open connection.
+        if Task.isCancelled {
+            close(.closed)
+            throw CancellationError()
         }
         if let greeting {
             do {
@@ -110,7 +124,11 @@ public actor HubConnection {
     }
 
     /// Returns once the connection is closed. The hub then advertises itself again for a while.
-    public func disconnect() async {
+    ///
+    /// - Parameter timeout: How long to wait for the system to confirm. CoreBluetooth does not always do so, for
+    ///   example for a connection that was still being set up, or while Bluetooth is resetting. The connection counts
+    ///   as closed afterwards either way.
+    public func disconnect(timeout: Duration = .seconds(5)) async {
         switch phase {
         case .closed:
             return
@@ -122,6 +140,11 @@ public actor HubConnection {
                 phase = .disconnecting
                 driver?.cancelConnection()
             }
+            let timer = Task {
+                try await sleep(timeout)
+                timeOut()
+            }
+            defer { timer.cancel() }
             await withCheckedContinuation { disconnectContinuations.append($0) }
         }
     }
@@ -130,7 +153,8 @@ public actor HubConnection {
         switch phase {
         case .scanning: close(.hubNotFound)
         case .waitingForBluetooth, .connecting: close(.timedOut)
-        case .idle, .connected, .disconnecting, .closed: break
+        case .disconnecting: close(.closed)
+        case .idle, .connected, .closed: break
         }
     }
 
@@ -171,10 +195,28 @@ public actor HubConnection {
         }
     }
 
-    /// Looks only at the position of the message type, because the hub may be less strict about the length than we are.
-    private static func isGoIntoBootMode(_ data: Data) -> Bool {
-        guard let first = data.first else { return false }
-        return data.dropFirst(first & 0x80 == 0 ? 2 : 3).first == MessageType.goIntoBootMode.rawValue
+    /// True if any message in the write could be Go Into Boot Mode. A write may hold several messages, so this follows
+    /// the declared lengths and looks at the message type of each (LWP 3.1, Common Message Header). Where a length is
+    /// too short to reach a message type, there is no telling how the hub reads the rest, so any 0x10 in it counts.
+    /// Writes are not otherwise checked, because the hub may be less strict about the length than we are.
+    static func isGoIntoBootMode(_ data: Data) -> Bool {
+        let bytes = [UInt8](data)
+        let bootMode = MessageType.goIntoBootMode.rawValue
+        var start = 0
+        while start < bytes.count {
+            let isLong = bytes[start] & 0x80 != 0
+            let typeIndex = start + (isLong ? 3 : 2)
+            var length = Int(bytes[start] & 0x7F)
+            if isLong {
+                guard start + 1 < bytes.count else { return false }
+                length |= Int(bytes[start + 1]) << 7
+            }
+            guard typeIndex < bytes.count else { return false }
+            if bytes[typeIndex] == bootMode { return true }
+            guard length > typeIndex - start else { return bytes[typeIndex...].contains(bootMode) }
+            start += length
+        }
+        return false
     }
 
     /// For tests.
@@ -259,6 +301,7 @@ public actor HubConnection {
     private func close(_ error: HubConnectionError) {
         if case .closed = phase { return }
         phase = .closed
+        closeError = error
         // The driver itself stays until the connection is released: this may run inside one of its callbacks.
         driver?.stopScanning()
         driver?.cancelConnection()

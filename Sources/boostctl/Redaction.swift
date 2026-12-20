@@ -6,8 +6,8 @@ private let defaultNames = ["LEGO Move Hub", "Move Hub"]
 
 /// Removes what identifies the user's hub from a frame: its MAC addresses, and its name unless that is the default.
 ///
-/// Lengths and NUL bytes stay, because open questions about the spec depend on them. Works on the bytes, so that
-/// frames we cannot decode are covered as well.
+/// Lengths stay, and so do the NUL bytes of a name, because open questions about the spec depend on them. Every byte
+/// of a MAC address is replaced, zeros included. Works on the bytes, so that frames we cannot decode are covered as well.
 func redact(_ frame: Data) -> Data {
     let bytes = [UInt8](frame)
     guard let first = bytes.first else { return frame }
@@ -16,16 +16,16 @@ func redact(_ frame: Data) -> Data {
     guard bytes.count > payloadIndex, bytes[typeIndex] == MessageType.hubProperties.rawValue else { return frame }
 
     let payload = bytes[payloadIndex...]
-    let placeholder: UInt8
+    let redactedPayload: [UInt8]
     switch HubProperty(rawValue: bytes[typeIndex + 1]) {
     case .advertisingName:
         let name = payload.prefix(while: { $0 != 0 })
         if defaultNames.contains(where: { name.elementsEqual($0.utf8) }) { return frame }
-        placeholder = UInt8(ascii: "X")
+        redactedPayload = payload.map { $0 == 0 ? 0 : UInt8(ascii: "X") }
     case .primaryMACAddress, .secondaryMACAddress:
-        placeholder = 0xEE
+        redactedPayload = payload.map { _ in 0xEE }
     default:
         return frame
     }
-    return Data(bytes[..<payloadIndex] + payload.map { $0 == 0 ? 0 : placeholder })
+    return Data(bytes[..<payloadIndex] + redactedPayload)
 }

@@ -142,6 +142,72 @@ import Testing
         await #expect(throws: HubConnectionError.notConnected) { try await connection.send(Data([4, 0, 2, 1])) }
     }
 
+    @Test func reportsProblemsFromWhileTheDriverIsCreated() async {
+        let connection = HubConnection(
+            makeDriver: { queue, onEvent in
+                let driver = FakeDriver(queue: queue, onEvent: onEvent)
+                onEvent(.unavailable(.poweredOff))
+                return driver
+            },
+            sleep: Self.never)
+        await #expect(throws: HubConnectionError.bluetoothUnavailable(.poweredOff)) { try await connection.connect() }
+    }
+
+    @Test func cancellingJustAsTheLinkIsReadyLeavesItClosed() async {
+        let connection = makeConnection()
+        let task = Task { try await connection.connect() }
+        let driver = await bluetooth.driver()
+        await driver.emit(.available)
+        await driver.emit(.discovered(moveHub))
+        // `ready` has resumed `connect` already when the cancellation arrives.
+        await driver.emit(.ready(maxWriteLength: 20), then: { task.cancel() })
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(driver.writes == [])
+        #expect(driver.calls.contains(.cancelConnection))
+        await #expect(throws: HubConnectionError.notConnected) { try await connection.send(Data([4, 0, 2, 1])) }
+    }
+
+    /// A sleep that never ends, except for `duration`, which ends when the returned continuation yields.
+    private func connection(deadline duration: Duration) -> (HubConnection, AsyncStream<Void>.Continuation) {
+        let deadline = AsyncStream.makeStream(of: Void.self)
+        let connection = HubConnection(
+            makeDriver: bluetooth.factory,
+            sleep: { requested in
+                guard requested == duration else { return try await Self.never(requested) }
+                for await _ in deadline.stream { return }
+            })
+        return (connection, deadline.continuation)
+    }
+
+    @Test func disconnectingGivesUpWaitingForTheSystem() async throws {
+        let (connection, deadline) = connection(deadline: .seconds(1))
+        let events = connection.events()
+        let driver = try await connect(connection)
+        async let disconnected: Void = connection.disconnect(timeout: .seconds(1))
+        while !driver.calls.contains(.cancelConnection) { await Task.yield() }
+        // CoreBluetooth never confirms.
+        deadline.yield()
+        await disconnected
+        var states: [ConnectionState] = []
+        for await event in events {
+            if case .stateChanged(let state) = event.kind { states.append(state) }
+        }
+        #expect(states.last == .disconnected(.closed))
+    }
+
+    @Test func disconnectingWhileConnectingEndsBoth() async {
+        let (connection, deadline) = connection(deadline: .seconds(1))
+        let connected = Task { try await connection.connect() }
+        let driver = await bluetooth.driver()
+        await driver.emit(.available)
+        await driver.emit(.discovered(moveHub))
+        async let disconnected: Void = connection.disconnect(timeout: .seconds(1))
+        while !driver.calls.contains(.cancelConnection) { await Task.yield() }
+        deadline.yield()
+        await disconnected
+        await #expect(throws: HubConnectionError.closed) { try await connected.value }
+    }
+
     @Test func canBeUsedOnlyOnce() async throws {
         let connection = makeConnection()
         await connection.disconnect()
@@ -255,11 +321,28 @@ import Testing
         #expect(driver.writes == [])
     }
 
-    @Test(arguments: [[0x0C, 0x00, 0x10, 0x4C], [0x03, 0x00, 0x10], [0x80, 0x01, 0x00, 0x10]] as [[UInt8]])
+    /// derived (LWP 3.1, Common Message Header): the type follows a one- or two-byte length and the hub ID.
+    @Test(arguments: [
+        [0x0C, 0x00, 0x10, 0x4C], [0x03, 0x00, 0x10], [0x80, 0x01, 0x00, 0x10],
+        // The second message of the write
+        [0x04, 0x00, 0x02, 0x01, 0x03, 0x00, 0x10],
+        // A length too short to reach the type, then a 0x10 the hub might read as one
+        [0x02, 0x00, 0x02, 0x03, 0x00, 0x10],
+    ] as [[UInt8]])
     func neverSendsGoIntoBootMode(bytes: [UInt8]) async throws {
         let connection = makeConnection()
         let driver = try await connect(connection)
         await #expect(throws: HubConnectionError.bootModeRefused) { try await connection.send(Data(bytes)) }
         #expect(driver.writes == [])
+    }
+
+    /// derived (LWP 3.1, Common Message Header): 0x10 elsewhere than at a message type is harmless.
+    @Test(arguments: [
+        [0x05, 0x00, 0x01, 0x10, 0x05],
+        [0x04, 0x00, 0x02, 0x01, 0x08, 0x00, 0x81, 0x00, 0x11, 0x51, 0x00, 0x10],
+        [0x03, 0x00], [0x80], [],
+    ] as [[UInt8]])
+    func letsOtherWritesThrough(bytes: [UInt8]) {
+        #expect(!HubConnection.isGoIntoBootMode(Data(bytes)))
     }
 }

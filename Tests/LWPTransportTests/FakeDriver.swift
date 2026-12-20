@@ -39,6 +39,17 @@ final class FakeDriver: BluetoothDriver, Sendable {
         }
     }
 
+    /// Runs `action` right after the event is handled, before anything else on the queue.
+    func emit(_ event: BluetoothEvent, then action: @escaping @Sendable () -> Void) async {
+        await withCheckedContinuation { continuation in
+            queue.async {
+                self.onEvent(event)
+                action()
+                continuation.resume()
+            }
+        }
+    }
+
     var canWrite: Bool { state.withLock { $0.canWrite } }
     func setCanWrite(_ value: Bool) { state.withLock { $0.canWrite = value } }
 
