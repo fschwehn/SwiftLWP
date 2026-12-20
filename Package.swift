@@ -26,6 +26,7 @@ let package = Package(
             ]
         ),
         .testTarget(name: "LWPCodecTests", dependencies: ["LWPCodec"]),
+        .testTarget(name: "LWPTransportTests", dependencies: ["LWPTransport"]),
         .testTarget(name: "boostctlTests", dependencies: ["boostctl"]),
     ],
     swiftLanguageModes: [.v6]

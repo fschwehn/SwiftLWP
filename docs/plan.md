@@ -1,10 +1,10 @@
 # Implementation plan, Phase 1 (Move Hub)
 
-Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented. IDs such as A6 or C1 refer to `spec-issues.md`.
+Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented; M2 is implemented and works on hardware (HW 1, 2026-12-19; results in `spec-issues.md`). IDs such as A6 or C1 refer to `spec-issues.md`.
 
 ## What shapes the order
 
-1. **The spec leaves 22 questions only hardware can answer.** So the transport and `boostctl raw` come
+1. **The spec left 22 questions only hardware can answer.** So the transport and `boostctl raw` come
    before most of the codec, and the first hardware session happens early.
 2. **The spec has two complete example frames (C1).** Tests need other sources, labelled by how far we trust them.
 3. **Feedback describes port state, not commands (A6).** `await motor.run(degrees:)` depends on a small state
@@ -84,7 +84,8 @@ Scan by service UUID and system type 0x40, connect, subscribe, send, stream, `--
 0x81 with every sub-command, 0x82, 0x61 (codec only, A8), `PortCommandTracker`, `Motor`, `MotorPair`, `boostctl motor`.
 `try await hub.motorA.run(degrees: 360, speed: 50, endState: .brake)` works here.
 **HW 3:** every sub-command on A, B, AB and the external motor; buffering, interruption, a stalled motor.
-*Settles* A5–A7 and B10.
+Also the late start through sub-command 0x01 (A4) and the sub-commands that are new in 3.1.00 (A18, A24).
+*Settles* A5–A7, A18, A24 and B10.
 
 ### M5 – Sensors and LED
 Color & Distance, tilt (including presets), LED by number and RGB, voltage, current, button; `led` and `sensor-stream`.

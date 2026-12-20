@@ -1,0 +1,35 @@
+pause THE MOTORS ON A WILL MOVE, at 30 % power for 1 second at a time. Wheels off the ground?
+# Position updates from motor A (A3: negative values)
+0A 00 41 00 02 05 00 00 00 01
+# StartPower as WriteDirectModeData, mode 0 (A4): forward, float, backward, brake
+08 00 81 00 11 51 00 1E
+wait 1
+08 00 81 00 11 51 00 00
+wait 1
+08 00 81 00 11 51 00 E2
+wait 1
+08 00 81 00 11 51 00 7F
+wait 1
+# StartPower as sub-command 0x01, which the spec does not mention (A4): forward, then brake
+07 00 81 00 11 01 1E
+wait 1
+07 00 81 00 11 01 7F
+08 00 81 00 11 51 00 00   # float, whatever happened before
+wait 1
+0A 00 41 00 02 05 00 00 00 00
+
+# Tilt sensor, mode 0 (A3)
+0A 00 41 3A 00 02 00 00 00 01
+pause Press Return, then tilt the hub slowly to all four sides within 10 seconds
+wait 10
+0A 00 41 3A 00 02 00 00 00 00
+
+# Sub-commands that are new in LWP 3.1.00 (A18). None of these should move anything.
+07 00 81 00 11 15 00   # InvertMotorDirection: normal
+08 00 81 00 11 54 00 01   # StallEnableDisable: enable
+06 00 81 00 11 52   # SetSpeedPIDs without values on purpose: we do not know safe ones
+06 00 81 00 11 53   # SetPositionPIDs, likewise
+
+# Virtual Port Setup for A and B, which should be refused (A8)
+06 00 61 01 00 01
+wait 1

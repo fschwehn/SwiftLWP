@@ -1,0 +1,2 @@
+# Startup burst: do not touch the hub
+wait 5

@@ -16,7 +16,7 @@ struct Decode: ParsableCommand {
             throw ValidationError("Not a sequence of hex bytes.")
         }
         do {
-            print(try Message(decoding: data))
+            print(describe(try Message(decoding: data)))
         } catch {
             throw ValidationError("Not a valid message: \(error)")
         }
