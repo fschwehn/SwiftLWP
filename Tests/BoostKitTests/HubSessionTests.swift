@@ -159,6 +159,21 @@ import Testing
         #expect(try voltage.rawValues(from: Data([0x35, 0x0F])) == [3893])
     }
 
+    /// hw2-1-info is what `boostctl info` exchanged with the hub, so replaying it has to give the same descriptions as
+    /// the mode dump of HW-1.
+    @Test func describesThePortsAsInHW2() async throws {
+        let replayedHub = FakeHub(recording: try Recording(captures: ["hw2-1-info"]))
+        let replayed = HubSession(link: replayedHub, sleep: Self.never)
+        _ = try await replayed.connect(to: nil, timeout: .seconds(1))
+        _ = try await session.connect(to: nil, timeout: .seconds(1))
+        let ports = await replayed.devices.keys.sorted { $0.rawValue < $1.rawValue }
+        #expect(ports.count == 10)
+        for port in ports {
+            let description = try await replayed.describe(port)
+            #expect(try await description == session.describe(port))
+        }
+    }
+
     @Test func asksOnlyOnceForEqualDevices() async throws {
         _ = try await session.connect(to: nil, timeout: .seconds(1))
         let motorA = try await session.describe(0x00)
@@ -179,9 +194,10 @@ import Testing
         let setup = Task { try await session.setInputFormat(format) }
         await hub.waitForSent(2)
         #expect(hub.sent.last == .portInputFormatSetupSingle(format))
-        hub.emit(.portValueSingle(PortValueSingle(port: 0x3A, data: Data([0x01, 0x02]))))
+        // The order recorded in hw2-2-switching after 23.6 s: one more ANGLE value, the confirmation, then TILT
+        hub.emit(.portValueSingle(PortValueSingle(port: 0x3A, data: Data([0x03, 0x0B]))))
         hub.emit(.portInputFormatSingle(format))
-        hub.emit(.portValueSingle(PortValueSingle(port: 0x3A, data: Data([0x05]))))
+        hub.emit(.portValueSingle(PortValueSingle(port: 0x3A, data: Data([0x00]))))
         try await setup.value
         await hub.disconnect()
 
@@ -189,8 +205,8 @@ import Testing
         for await reading in readings { received.append(reading) }
         #expect(
             received == [
-                PortReading(port: 0x3A, mode: 0, data: Data([0x01, 0x02])),
-                PortReading(port: 0x3A, mode: 1, data: Data([0x05])),
+                PortReading(port: 0x3A, mode: 0, data: Data([0x03, 0x0B])),
+                PortReading(port: 0x3A, mode: 1, data: Data([0x00])),
             ])
     }
 

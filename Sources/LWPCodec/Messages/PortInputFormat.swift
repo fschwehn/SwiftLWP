@@ -38,10 +38,11 @@ public struct PortInputFormatCombinedSetup: Hashable, Sendable {
     /// LWP 3.23.2, Port Input Format Setup (Sub-) Commands
     public enum Command: Hashable, Sendable {
         /// `combinationIndex` points into `PortInformation.possibleModeCombinations`. The position in `dataSets` is the
-        /// bit by which values are addressed later. Whether the hub accepts every order is open. SPEC-A14
+        /// bit by which values are addressed later. The hub accepts any order. SPEC-A14
         case setModeDataSets(combinationIndex: UInt8, dataSets: [ModeDataSet])
         case lock
-        /// With `multiUpdate`, a change of the first data set reports all of them.
+        /// Each data set is reported when it changes, alone or with others that changed at the same time. With
+        /// `multiUpdate`, a change of the first data set reports all of them.
         case unlockAndStart(multiUpdate: Bool)
         /// Back to single mode 0.
         case reset
@@ -115,8 +116,11 @@ public struct PortInputFormatCombined: Hashable, Sendable {
     public var port: PortID
     /// Use `combinationIndex` and `isMultiUpdateEnabled`.
     public var control: UInt8
-    /// The positions in `setModeDataSets` that are set up. 0 after a reset. Little-endian, unlike the same field in
+    /// The positions in `setModeDataSets` that are set up. Little-endian, unlike the same field in
     /// `PortValueCombined`. SPEC-A2
+    ///
+    /// The hub sends this after `unlockAndStart` only. It answers `lock` and `reset` with `PortInputFormat`, not with
+    /// this message and pointer 0, as the spec says. SPEC-A13
     public var dataSetPointers: UInt16
 
     public init(port: PortID, control: UInt8, dataSetPointers: UInt16) {

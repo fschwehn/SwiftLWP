@@ -31,8 +31,8 @@ extension PortValueSingle: CustomStringConvertible {
 /// LWP 3.27, Port Value (CombinedMode)
 public struct PortValueCombined: Hashable, Sendable {
     public var port: PortID
-    /// Which of the data sets in `setModeDataSets` follow, lowest bit first. Big-endian, unlike all other
-    /// fields. SPEC-A2
+    /// Which of the data sets in `setModeDataSets` follow, lowest bit first. Often only some of them do: those that
+    /// changed. Big-endian, unlike all other fields. SPEC-A2
     public var dataSetPointers: UInt16
     public var data: Data
 

@@ -127,8 +127,9 @@ public enum HubPropertyValue: Hashable, Sendable {
     }
 }
 
-/// The spec knows only these two states. The Move Hub also sends 0x02 shortly after `pressed`, which decodes as
-/// `.unknown(2)`; so treat everything except `released` as held down. SPEC-A23
+/// The spec knows only these two states. The Move Hub also sends 0x02 within a few milliseconds of every `pressed`,
+/// however long the button is held. It decodes as `.unknown(2)`; treat everything except `released` as held down.
+/// SPEC-A23
 public enum ButtonState: OpenEnum {
     case released
     case pressed
