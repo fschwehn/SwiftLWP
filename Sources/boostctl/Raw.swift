@@ -21,14 +21,7 @@ struct Raw: AsyncParsableCommand {
     @Option(help: "Read the input from this file.", completion: .file())
     var script: String?
 
-    @Option(help: "Record everything in this new file, as JSON Lines.", completion: .file())
-    var log: String?
-
-    @Option(help: "Connect to the hub with this identifier (see scan) instead of the first Move Hub.")
-    var id: String?
-
-    @Option(help: "How long to look for the hub, in seconds.")
-    var timeout: Double = 30
+    @OptionGroup var options: ConnectionOptions
 
     @Option(help: "Pause after each message, in seconds.")
     var gap: Double = 0.15
@@ -39,21 +32,17 @@ struct Raw: AsyncParsableCommand {
     @Flag(inversion: .prefixedNo, help: "Ask for the hub's name right after connecting.")
     var greeting = true
 
-    @Flag(help: "Keep the hub's MAC address and name in output and log.")
-    var showIdentity = false
-
     func validate() throws {
-        guard timeout > 0, gap >= 0, listen >= 0 else { throw ValidationError("Durations must not be negative.") }
+        guard gap >= 0, listen >= 0 else { throw ValidationError("Durations must not be negative.") }
         guard messages.isEmpty || script == nil else {
             throw ValidationError("Give either messages or a script, not both.")
         }
-        if let id, UUID(uuidString: id) == nil { throw ValidationError("The identifier is not a UUID.") }
     }
 
     func run() async throws {
         // Before connecting, so that a typing error costs no time with the hub.
         let inputs = try scriptedInputs()
-        let transcript = try Transcript(logPath: log, redacts: !showIdentity)
+        let transcript = try Transcript(logPath: options.log, redacts: !options.showIdentity)
         let connection = HubConnection()
 
         let events = connection.events()
@@ -79,9 +68,9 @@ struct Raw: AsyncParsableCommand {
         print("Press the green button on the hub.")
         do {
             if greeting {
-                try await connection.connect(to: id.flatMap(UUID.init), timeout: .seconds(timeout))
+                try await connection.connect(to: options.hubID, timeout: options.connectionTimeout)
             } else {
-                try await connection.connect(to: id.flatMap(UUID.init), timeout: .seconds(timeout), greeting: nil)
+                try await connection.connect(to: options.hubID, timeout: options.connectionTimeout, greeting: nil)
             }
 
             if let inputs {

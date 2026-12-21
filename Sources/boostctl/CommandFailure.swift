@@ -1,3 +1,4 @@
+import BoostKit
 import LWPTransport
 
 /// An error with a message for people. ArgumentParser prints the description and exits with status 1.
@@ -6,6 +7,16 @@ struct CommandFailure: Error, CustomStringConvertible {
 
     init(_ description: String) {
         self.description = description
+    }
+
+    init(_ error: HubError) {
+        description =
+            switch error {
+            case .rejected(let type, let code): "The hub rejected \(type): \(code)."
+            case .timedOut(let type): "The hub did not answer \(type)."
+            case .notConnected: "The connection to the hub was lost."
+            case .nothingAttached(let port): "Nothing is attached to port \(port)."
+            }
     }
 
     init(_ error: HubConnectionError) {

@@ -1,0 +1,87 @@
+import Foundation
+import LWPCodec
+import LWPTransport
+
+/// LEGO BOOST Move Hub (17101). Can be connected once; create a new one to connect again.
+public final class MoveHub: Sendable {
+    /// What the hub tells about itself. LWP 3.4
+    public struct Information: Hashable, Sendable {
+        public var name: String
+        public var firmwareVersion: VersionNumber
+        public var hardwareVersion: VersionNumber
+        public var radioFirmwareVersion: String
+        public var lwpVersion: LWPVersion
+        public var manufacturer: String
+        public var macAddress: MACAddress
+        /// 0 to 100 percent.
+        public var batteryLevel: UInt8
+    }
+
+    private let session: HubSession
+
+    public convenience init() {
+        self.init(connection: HubConnection())
+    }
+
+    /// For access to the connection's events. Do not connect it yourself.
+    public init(connection: HubConnection) {
+        session = HubSession(link: connection)
+    }
+
+    init(session: HubSession) {
+        self.session = session
+    }
+
+    /// Waits for a hub to advertise itself (press its green button) and connects to it.
+    ///
+    /// - Parameters:
+    ///   - id: The hub to connect to, or nil for the first Move Hub.
+    ///   - timeout: For the search and the connection together.
+    public func connect(to id: UUID? = nil, timeout: Duration = .seconds(30)) async throws {
+        _ = try await session.connect(to: id, timeout: timeout)
+    }
+
+    public func disconnect() async {
+        await session.disconnect()
+    }
+
+    /// Ordered by port. Changes when something is plugged in or out.
+    public var attachedDevices: [AttachedDevice] {
+        get async { await session.devices.values.sorted { $0.port.rawValue < $1.port.rawValue } }
+    }
+
+    public func information() async throws -> Information {
+        func value<T>(of property: HubProperty, _ extract: (HubPropertyValue) -> T?) async throws -> T {
+            guard let value = try await session.property(property).flatMap(extract) else {
+                throw HubError.timedOut(.hubProperties)
+            }
+            return value
+        }
+        return Information(
+            name: try await value(of: .advertisingName) { if case .advertisingName(let v) = $0 { v } else { nil } },
+            firmwareVersion: try await value(of: .firmwareVersion) {
+                if case .firmwareVersion(let v) = $0 { v } else { nil }
+            },
+            hardwareVersion: try await value(of: .hardwareVersion) {
+                if case .hardwareVersion(let v) = $0 { v } else { nil }
+            },
+            radioFirmwareVersion: try await value(of: .radioFirmwareVersion) {
+                if case .radioFirmwareVersion(let v) = $0 { v } else { nil }
+            },
+            lwpVersion: try await value(of: .lwpVersion) { if case .lwpVersion(let v) = $0 { v } else { nil } },
+            manufacturer: try await value(of: .manufacturerName) {
+                if case .manufacturerName(let v) = $0 { v } else { nil }
+            },
+            macAddress: try await value(of: .primaryMACAddress) {
+                if case .primaryMACAddress(let v) = $0 { v } else { nil }
+            },
+            batteryLevel: try await value(of: .batteryVoltage) {
+                if case .batteryVoltage(let v) = $0 { v } else { nil }
+            })
+    }
+
+    /// Asks the hub for the modes of a port. Takes a few seconds for a device with many modes.
+    public func describe(_ port: PortID) async throws -> PortDescription {
+        try await session.describe(port)
+    }
+}

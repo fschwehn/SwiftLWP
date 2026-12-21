@@ -20,6 +20,10 @@ struct ByteReader {
         return value
     }
 
+    mutating func float() throws(LWPDecodingError) -> Float {
+        Float(bitPattern: try integer())
+    }
+
     mutating func bool() throws(LWPDecodingError) -> Bool {
         let byte = try integer(UInt8.self)
         guard byte <= 1 else { throw .invalidBool(byte) }
@@ -33,6 +37,8 @@ struct ByteReader {
         defer { remaining = remaining.dropFirst(count) }
         return Array(remaining.prefix(count))
     }
+
+    var isAtEnd: Bool { remaining.isEmpty }
 
     mutating func rest() -> Data {
         defer { remaining = [] }

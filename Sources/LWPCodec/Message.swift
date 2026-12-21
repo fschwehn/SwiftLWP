@@ -9,6 +9,16 @@ public enum Message: Hashable, Sendable {
     case hubAlert(HubAlert)
     case hubAttachedIO(HubAttachedIO)
     case genericError(GenericError)
+    case portInformationRequest(PortInformationRequest)
+    case portModeInformationRequest(PortModeInformationRequest)
+    case portInputFormatSetupSingle(PortInputFormat)
+    case portInputFormatSetupCombined(PortInputFormatCombinedSetup)
+    case portInformation(PortInformation)
+    case portModeInformation(PortModeInformation)
+    case portValueSingle(PortValueSingle)
+    case portValueCombined(PortValueCombined)
+    case portInputFormatSingle(PortInputFormat)
+    case portInputFormatCombined(PortInputFormatCombined)
     case unknown(type: MessageType, payload: Data)
 
     public init(decoding data: Data) throws(LWPDecodingError) {
@@ -25,6 +35,18 @@ public enum Message: Hashable, Sendable {
         case .hubAlerts: self = .hubAlert(try HubAlert(from: &reader))
         case .hubAttachedIO: self = .hubAttachedIO(try HubAttachedIO(from: &reader))
         case .genericError: self = .genericError(try GenericError(from: &reader))
+        case .portInformationRequest: self = .portInformationRequest(try PortInformationRequest(from: &reader))
+        case .portModeInformationRequest:
+            self = .portModeInformationRequest(try PortModeInformationRequest(from: &reader))
+        case .portInputFormatSetupSingle: self = .portInputFormatSetupSingle(try PortInputFormat(from: &reader))
+        case .portInputFormatSetupCombined:
+            self = .portInputFormatSetupCombined(try PortInputFormatCombinedSetup(from: &reader))
+        case .portInformation: self = .portInformation(try PortInformation(from: &reader))
+        case .portModeInformation: self = .portModeInformation(try PortModeInformation(from: &reader))
+        case .portValueSingle: self = .portValueSingle(try PortValueSingle(from: &reader))
+        case .portValueCombined: self = .portValueCombined(try PortValueCombined(from: &reader))
+        case .portInputFormatSingle: self = .portInputFormatSingle(try PortInputFormat(from: &reader))
+        case .portInputFormatCombined: self = .portInputFormatCombined(try PortInputFormatCombined(from: &reader))
         default: self = .unknown(type: frame.type, payload: reader.rest())
         }
         try reader.finish()
@@ -37,6 +59,16 @@ public enum Message: Hashable, Sendable {
         case .hubAlert: .hubAlerts
         case .hubAttachedIO: .hubAttachedIO
         case .genericError: .genericError
+        case .portInformationRequest: .portInformationRequest
+        case .portModeInformationRequest: .portModeInformationRequest
+        case .portInputFormatSetupSingle: .portInputFormatSetupSingle
+        case .portInputFormatSetupCombined: .portInputFormatSetupCombined
+        case .portInformation: .portInformation
+        case .portModeInformation: .portModeInformation
+        case .portValueSingle: .portValueSingle
+        case .portValueCombined: .portValueCombined
+        case .portInputFormatSingle: .portInputFormatSingle
+        case .portInputFormatCombined: .portInputFormatCombined
         case .unknown(let type, _): type
         }
     }
@@ -49,6 +81,16 @@ public enum Message: Hashable, Sendable {
         case .hubAlert(let message): message.encode(to: &payload)
         case .hubAttachedIO(let message): message.encode(to: &payload)
         case .genericError(let message): message.encode(to: &payload)
+        case .portInformationRequest(let message): message.encode(to: &payload)
+        case .portModeInformationRequest(let message): message.encode(to: &payload)
+        case .portInputFormatSetupSingle(let message): message.encode(to: &payload)
+        case .portInputFormatSetupCombined(let message): message.encode(to: &payload)
+        case .portInformation(let message): message.encode(to: &payload)
+        case .portModeInformation(let message): message.encode(to: &payload)
+        case .portValueSingle(let message): message.encode(to: &payload)
+        case .portValueCombined(let message): message.encode(to: &payload)
+        case .portInputFormatSingle(let message): message.encode(to: &payload)
+        case .portInputFormatCombined(let message): message.encode(to: &payload)
         case .unknown(_, let bytes): payload = bytes
         }
         return Frame(type: type, payload: payload)

@@ -1,0 +1,270 @@
+{"kind":"start","text":"boostctl transcript, 2026-12-20T21:52:28Z","time":0}
+{"kind":"state","text":"scanning","time":0.033}
+{"kind":"state","text":"connecting, -73 dBm","time":4.338}
+{"kind":"state","text":"connected, writes up to 20 bytes","time":5.092}
+{"hex":"0F 00 04 00 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x00, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.093}
+{"kind":"note","text":"COLOR and PROX together (A15)","time":5.094}
+{"hex":"0F 00 04 01 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x01, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.093}
+{"hex":"0F 00 04 02 01 26 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x02, type: IOType.externalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.093}
+{"hex":"0F 00 04 03 01 25 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x03, type: IOType.visionSensor, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.093}
+{"hex":"05 00 01 01 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.advertisingName))","time":5.093}
+{"hex":"05 00 42 03 02","kind":"sent","text":"portInputFormatSetupCombined(PortInputFormatCombinedSetup(port: 0x03, command: PortInputFormatCombinedSetup.Command.lock))","time":5.094}
+{"hex":"09 00 04 10 02 27 00 00 01","kind":"received","text":"hubAttachedIO(HubAttachedIO.attachedVirtual(port: 0x10, type: IOType.internalMotorWithTacho, portA: 0x00, portB: 0x01))","time":5.095}
+{"hex":"0F 00 04 32 01 17 00 00 00 00 01 06 00 00 20","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x32, type: IOType.rgbLight, hardwareRevision: 0.1.00.0000, softwareRevision: 2.0.00.0006))","time":5.096}
+{"hex":"0F 00 04 3A 01 28 00 00 00 00 10 00 00 01 02","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3A, type: IOType.internalTilt, hardwareRevision: 1.0.00.0000, softwareRevision: 0.2.01.0000))","time":5.096}
+{"hex":"0F 00 04 3B 01 15 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3B, type: IOType.current, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":5.096}
+{"hex":"0F 00 04 3C 01 14 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3C, type: IOType.voltage, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":5.124}
+{"hex":"0F 00 04 46 01 42 00 01 00 00 00 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x46, type: IOType.unknown(66), hardwareRevision: 0.0.00.0001, softwareRevision: 1.0.00.0000))","time":5.124}
+{"hex":"0D 00 01 01 06 4D 6F 76 65 20 48 75 62","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.advertisingName(\"Move Hub\")))","time":5.154}
+{"hex":"0A 00 47 03 00 01 00 00 00 00","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x03, mode: 0, deltaInterval: 1, notificationsEnabled: false))","time":5.154}
+{"hex":"0A 00 41 03 00 01 00 00 00 01","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x03, mode: 0, deltaInterval: 1, notificationsEnabled: true))","time":5.255}
+{"hex":"0A 00 47 03 00 01 00 00 00 01","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x03, mode: 0, deltaInterval: 1, notificationsEnabled: true))","time":5.301}
+{"hex":"0A 00 41 03 01 01 00 00 00 01","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x03, mode: 1, deltaInterval: 1, notificationsEnabled: true))","time":5.415}
+{"hex":"0A 00 47 03 01 01 00 00 00 01","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x03, mode: 1, deltaInterval: 1, notificationsEnabled: true))","time":5.451}
+{"hex":"08 00 42 03 01 00 00 10","kind":"sent","text":"portInputFormatSetupCombined(PortInputFormatCombinedSetup(port: 0x03, command: PortInputFormatCombinedSetup.Command.setModeDataSets(combinationIndex: 0, dataSets: [0.0, 1.0])))","time":5.576}
+{"hex":"05 00 42 03 03","kind":"sent","text":"portInputFormatSetupCombined(PortInputFormatCombinedSetup(port: 0x03, command: PortInputFormatCombinedSetup.Command.unlockAndStart(multiUpdate: true)))","time":5.736}
+{"hex":"07 00 48 03 80 03 00","kind":"received","text":"portInputFormatCombined(PortInputFormatCombined(port: 0x03, control: 128, dataSetPointers: 3))","time":5.781}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":5.782}
+{"kind":"note","text":"Color & Distance Sensor: nothing in front of it, hold still, then press Return  [press Return]","time":6.43}
+{"kind":"note","text":"continued","time":16.989}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":16.99}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":17.032}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":17.676}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":17.722}
+{"kind":"note","text":"Color & Distance Sensor: a RED brick about 10 cm away, hold still, then press Return  [press Return]","time":17.826}
+{"kind":"note","text":"continued","time":38.065}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":38.066}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":38.124}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":38.743}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":38.783}
+{"kind":"note","text":"Color & Distance Sensor: the RED brick about 5 cm away, hold still, then press Return  [press Return]","time":38.904}
+{"kind":"note","text":"continued","time":48.025}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":48.026}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":48.085}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":48.709}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":48.744}
+{"kind":"note","text":"Color & Distance Sensor: the RED brick about 2 cm away, hold still, then press Return  [press Return]","time":48.86}
+{"hex":"08 00 46 03 00 03 09 36","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 09 36))","time":54.504}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":54.564}
+{"hex":"08 00 46 03 00 03 09 36","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 09 36))","time":54.625}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":54.834}
+{"hex":"08 00 46 03 00 03 09 36","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 09 36))","time":54.863}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":54.924}
+{"hex":"08 00 46 03 00 03 09 36","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 09 36))","time":55.855}
+{"hex":"08 00 46 03 00 03 09 36","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 09 36))","time":55.856}
+{"hex":"08 00 46 03 00 03 09 36","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 09 36))","time":55.915}
+{"kind":"note","text":"continued","time":58.421}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":58.422}
+{"hex":"08 00 46 03 00 03 09 36","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 09 36))","time":58.466}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":59.084}
+{"hex":"08 00 46 03 00 03 09 36","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 09 36))","time":59.125}
+{"kind":"note","text":"Color & Distance Sensor: the RED brick touching it, hold still, then press Return  [press Return]","time":59.237}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":63.355}
+{"hex":"08 00 46 03 00 03 09 36","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 09 36))","time":65.515}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":65.696}
+{"kind":"note","text":"continued","time":67.961}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":67.962}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":68.006}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":68.635}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":68.696}
+{"kind":"note","text":"Color & Distance Sensor: a BLUE brick about 2 cm away, hold still, then press Return  [press Return]","time":68.788}
+{"hex":"08 00 46 03 00 03 09 36","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 09 36))","time":69.866}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":69.957}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":92.277}
+{"hex":"08 00 46 03 00 03 05 3A","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 05 3A))","time":92.457}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":92.548}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":92.727}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":92.877}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":92.968}
+{"hex":"08 00 46 03 00 03 05 3A","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 05 3A))","time":93.122}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":93.148}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":94.617}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":99.117}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":99.147}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":99.207}
+{"hex":"08 00 46 03 00 03 FF C0","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: FF C0))","time":99.236}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":99.297}
+{"hex":"08 00 46 03 00 03 05 3A","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 05 3A))","time":99.928}
+{"hex":"08 00 46 03 00 03 05 3A","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 05 3A))","time":99.956}
+{"hex":"08 00 46 03 00 03 03 3C","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 03 3C))","time":100.078}
+{"hex":"08 00 46 03 00 03 05 3A","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 05 3A))","time":100.106}
+{"hex":"08 00 46 03 00 03 03 3C","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 03 3C))","time":100.138}
+{"hex":"08 00 46 03 00 03 05 3A","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 05 3A))","time":100.197}
+{"hex":"08 00 46 03 00 03 05 3A","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 05 3A))","time":100.258}
+{"hex":"08 00 46 03 00 03 03 3C","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 03 3C))","time":100.377}
+{"hex":"08 00 46 03 00 03 03 3C","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 03 3C))","time":100.438}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":100.887}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":100.948}
+{"kind":"note","text":"continued","time":102.688}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":102.69}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":102.749}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":103.371}
+{"hex":"08 00 46 03 00 03 00 3F","kind":"received","text":"portValueCombined(PortValueCombined(port: 0x03, dataSetPointers: 0x0003, data: 00 3F))","time":103.408}
+{"hex":"05 00 42 03 06","kind":"sent","text":"portInputFormatSetupCombined(PortInputFormatCombinedSetup(port: 0x03, command: PortInputFormatCombinedSetup.Command.reset))","time":103.531}
+{"hex":"0A 00 47 03 00 01 00 00 00 00","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x03, mode: 0, deltaInterval: 1, notificationsEnabled: false))","time":103.59}
+{"hex":"0A 00 41 03 00 01 00 00 00 00","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x03, mode: 0, deltaInterval: 1, notificationsEnabled: false))","time":104.199}
+{"hex":"0A 00 47 03 00 01 00 00 00 00","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x03, mode: 0, deltaInterval: 1, notificationsEnabled: false))","time":104.248}
+{"kind":"note","text":"The same positions in mode 8, which carries both by itself","time":104.358}
+{"hex":"0A 00 41 03 08 01 00 00 00 01","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x03, mode: 8, deltaInterval: 1, notificationsEnabled: true))","time":104.359}
+{"hex":"0A 00 47 03 08 01 00 00 00 01","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x03, mode: 8, deltaInterval: 1, notificationsEnabled: true))","time":104.398}
+{"hex":"08 00 45 03 00 00 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 00 FF 00))","time":104.399}
+{"hex":"08 00 45 03 00 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 01 FF 00))","time":104.399}
+{"hex":"08 00 45 03 00 00 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 00 FF 01))","time":104.43}
+{"kind":"note","text":"Color & Distance Sensor: nothing in front of it, hold still, then press Return  [press Return]","time":105.049}
+{"hex":"08 00 45 03 00 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 01 FF 00))","time":105.268}
+{"hex":"08 00 45 03 FF 08 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 08 FF 00))","time":105.298}
+{"hex":"08 00 45 03 FF 0A FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 0A FF 00))","time":105.328}
+{"kind":"note","text":"continued","time":119.383}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":119.385}
+{"hex":"08 00 45 03 FF 0A FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 0A FF 00))","time":119.427}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":120.056}
+{"hex":"08 00 45 03 FF 0A FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 0A FF 00))","time":120.12}
+{"kind":"note","text":"Color & Distance Sensor: a RED brick about 10 cm away, hold still, then press Return  [press Return]","time":120.216}
+{"hex":"08 00 45 03 FF 09 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 09 FF 00))","time":126.147}
+{"hex":"08 00 45 03 FF 08 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 08 FF 00))","time":126.208}
+{"hex":"08 00 45 03 FF 07 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 07 FF 00))","time":126.748}
+{"hex":"08 00 45 03 FF 06 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 06 FF 00))","time":126.898}
+{"hex":"08 00 45 03 FF 07 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 07 FF 00))","time":126.899}
+{"hex":"08 00 45 03 FF 06 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 06 FF 00))","time":127.018}
+{"hex":"08 00 45 03 FF 05 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 05 FF 00))","time":127.108}
+{"hex":"08 00 45 03 FF 06 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 06 FF 00))","time":127.199}
+{"hex":"08 00 45 03 FF 07 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 07 FF 00))","time":127.408}
+{"hex":"08 00 45 03 FF 06 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 06 FF 00))","time":127.499}
+{"hex":"08 00 45 03 FF 05 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 05 FF 00))","time":127.588}
+{"hex":"08 00 45 03 FF 06 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 06 FF 00))","time":127.648}
+{"hex":"08 00 45 03 FF 07 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 07 FF 00))","time":127.677}
+{"hex":"08 00 45 03 FF 08 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 08 FF 00))","time":127.858}
+{"hex":"08 00 45 03 FF 09 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 09 FF 00))","time":127.978}
+{"kind":"note","text":"continued","time":129.352}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":129.353}
+{"hex":"08 00 45 03 FF 09 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 09 FF 00))","time":129.388}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":130.046}
+{"hex":"08 00 45 03 FF 09 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 09 FF 00))","time":130.109}
+{"kind":"note","text":"Color & Distance Sensor: the RED brick about 5 cm away, hold still, then press Return  [press Return]","time":130.197}
+{"hex":"08 00 45 03 FF 0A FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 0A FF 00))","time":132.539}
+{"hex":"08 00 45 03 FF 09 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 09 FF 00))","time":132.929}
+{"hex":"08 00 45 03 FF 08 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 08 FF 00))","time":133.079}
+{"hex":"08 00 45 03 FF 07 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 07 FF 00))","time":133.229}
+{"hex":"08 00 45 03 FF 06 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 06 FF 00))","time":133.319}
+{"hex":"08 00 45 03 FF 05 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 05 FF 00))","time":133.469}
+{"hex":"08 00 45 03 FF 04 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 04 FF 00))","time":133.799}
+{"hex":"08 00 45 03 FF 05 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 05 FF 00))","time":133.919}
+{"hex":"08 00 45 03 FF 04 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 04 FF 00))","time":134.339}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":134.789}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":134.79}
+{"hex":"08 00 45 03 FF 02 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 00))","time":135.33}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":135.449}
+{"hex":"08 00 45 03 FF 02 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 00))","time":135.45}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":135.539}
+{"hex":"08 00 45 03 FF 04 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 04 FF 00))","time":135.659}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":135.719}
+{"hex":"08 00 45 03 FF 04 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 04 FF 00))","time":135.779}
+{"hex":"08 00 45 03 FF 05 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 05 FF 00))","time":135.929}
+{"hex":"08 00 45 03 FF 06 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 06 FF 00))","time":136.079}
+{"hex":"08 00 45 03 FF 05 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 05 FF 00))","time":136.199}
+{"hex":"08 00 45 03 FF 04 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 04 FF 00))","time":136.439}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":136.499}
+{"hex":"08 00 45 03 FF 02 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 00))","time":136.859}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":137.129}
+{"hex":"08 00 45 03 FF 02 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 00))","time":137.189}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":137.339}
+{"hex":"08 00 45 03 FF 04 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 04 FF 00))","time":138.179}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":138.509}
+{"hex":"08 00 45 03 FF 04 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 04 FF 00))","time":138.569}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":138.629}
+{"hex":"08 00 45 03 FF 02 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 00))","time":139.409}
+{"kind":"note","text":"continued","time":140.695}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":140.695}
+{"hex":"08 00 45 03 FF 02 FF 03","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 03))","time":140.761}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":141.061}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":141.377}
+{"hex":"08 00 45 03 FF 03 FF 02","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 02))","time":141.419}
+{"kind":"note","text":"Color & Distance Sensor: the RED brick about 2 cm away, hold still, then press Return  [press Return]","time":141.528}
+{"hex":"08 00 45 03 FF 04 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 04 FF 00))","time":143.309}
+{"hex":"08 00 45 03 FF 05 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 05 FF 00))","time":143.52}
+{"hex":"08 00 45 03 FF 06 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 06 FF 00))","time":143.671}
+{"hex":"08 00 45 03 FF 05 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 05 FF 00))","time":143.792}
+{"hex":"08 00 45 03 FF 04 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 04 FF 00))","time":143.85}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":144.122}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":144.18}
+{"hex":"08 00 45 03 FF 02 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 01))","time":144.27}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":144.271}
+{"hex":"08 00 45 03 09 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 01 FF 01))","time":144.392}
+{"hex":"08 00 45 03 09 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 01 FF 01))","time":144.449}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":144.66}
+{"hex":"08 00 45 03 09 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 01 FF 01))","time":144.959}
+{"hex":"08 00 45 03 09 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 01 FF 01))","time":145.349}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":145.56}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":145.589}
+{"hex":"08 00 45 03 09 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 01 FF 01))","time":145.619}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":145.679}
+{"hex":"08 00 45 03 09 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 01 FF 01))","time":145.739}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":145.769}
+{"hex":"08 00 45 03 09 01 FF 02","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 01 FF 02))","time":145.86}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":146.072}
+{"hex":"08 00 45 03 09 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 01 FF 01))","time":146.072}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":146.16}
+{"hex":"08 00 45 03 FF 00 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 00 FF 01))","time":146.402}
+{"hex":"08 00 45 03 09 00 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 00 FF 01))","time":146.49}
+{"hex":"08 00 45 03 FF 00 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 00 FF 01))","time":146.551}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":146.582}
+{"kind":"note","text":"continued","time":147.588}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":147.588}
+{"hex":"08 00 45 03 FF 01 FF 0A","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 0A))","time":147.63}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":148.277}
+{"hex":"08 00 45 03 FF 01 FF 0A","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 0A))","time":148.322}
+{"kind":"note","text":"Color & Distance Sensor: the RED brick touching it, hold still, then press Return  [press Return]","time":148.437}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":149.939}
+{"hex":"08 00 45 03 FF 02 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 00))","time":149.968}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":150.03}
+{"hex":"08 00 45 03 FF 0A FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 0A FF 00))","time":150.06}
+{"hex":"08 00 45 03 FF 09 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 09 FF 00))","time":152.191}
+{"hex":"08 00 45 03 FF 02 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 01))","time":152.219}
+{"hex":"08 00 45 03 09 01 FF 04","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 01 FF 04))","time":152.279}
+{"hex":"08 00 45 03 09 01 FF 05","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 01 FF 05))","time":152.309}
+{"hex":"08 00 45 03 09 00 FF 03","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 00 FF 03))","time":152.369}
+{"hex":"08 00 45 03 09 00 FF 03","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 00 FF 03))","time":152.522}
+{"hex":"08 00 45 03 FF 00 FF 02","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 00 FF 02))","time":152.58}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":152.609}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":152.7}
+{"kind":"note","text":"continued","time":153.646}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":153.647}
+{"hex":"08 00 45 03 FF 01 FF 09","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 09))","time":153.69}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":154.308}
+{"hex":"08 00 45 03 FF 01 FF 09","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 09))","time":154.35}
+{"kind":"note","text":"Color & Distance Sensor: a BLUE brick about 2 cm away, hold still, then press Return  [press Return]","time":154.468}
+{"hex":"08 00 45 03 FF 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 01))","time":156.391}
+{"hex":"08 00 45 03 FF 00 FF 02","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 00 FF 02))","time":156.419}
+{"hex":"08 00 45 03 09 00 FF 08","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 09 00 FF 08))","time":156.48}
+{"hex":"08 00 45 03 FF 01 FF 02","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 02))","time":156.509}
+{"hex":"08 00 45 03 FF 04 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 04 FF 01))","time":156.57}
+{"hex":"08 00 45 03 FF 0A FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 0A FF 00))","time":156.66}
+{"hex":"08 00 45 03 FF 09 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 09 FF 00))","time":160.44}
+{"hex":"08 00 45 03 FF 08 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 08 FF 00))","time":160.469}
+{"hex":"08 00 45 03 FF 06 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 06 FF 00))","time":160.5}
+{"hex":"08 00 45 03 FF 05 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 05 FF 00))","time":160.561}
+{"hex":"08 00 45 03 FF 03 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 03 FF 00))","time":160.62}
+{"hex":"08 00 45 03 FF 02 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 00))","time":160.711}
+{"hex":"08 00 45 03 FF 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 00))","time":160.801}
+{"hex":"08 00 45 03 FF 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 00))","time":160.829}
+{"hex":"08 00 45 03 00 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 01 FF 00))","time":160.891}
+{"hex":"08 00 45 03 FF 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 00))","time":160.919}
+{"hex":"08 00 45 03 FF 02 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 02 FF 00))","time":160.981}
+{"hex":"08 00 45 03 FF 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 00))","time":161.131}
+{"hex":"08 00 45 03 FF 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 00))","time":161.161}
+{"hex":"08 00 45 03 FF 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 00))","time":161.25}
+{"hex":"08 00 45 03 00 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 01 FF 00))","time":161.279}
+{"hex":"08 00 45 03 FF 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: FF 01 FF 00))","time":161.461}
+{"hex":"08 00 45 03 00 01 FF 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 01 FF 00))","time":161.521}
+{"hex":"08 00 45 03 00 00 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 00 FF 01))","time":162.301}
+{"hex":"08 00 45 03 00 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 01 FF 01))","time":162.423}
+{"hex":"08 00 45 03 00 00 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 00 FF 01))","time":162.691}
+{"hex":"08 00 45 03 00 01 FF 01","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 01 FF 01))","time":163.712}
+{"kind":"note","text":"continued","time":164.251}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":164.252}
+{"hex":"08 00 45 03 00 01 FF 08","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 01 FF 08))","time":164.311}
+{"hex":"05 00 21 03 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.value))","time":164.913}
+{"hex":"08 00 45 03 00 01 FF 08","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x03, data: 00 01 FF 08))","time":164.971}
+{"hex":"0A 00 41 03 00 01 00 00 00 00","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x03, mode: 0, deltaInterval: 1, notificationsEnabled: false))","time":165.074}
+{"hex":"0A 00 47 03 00 01 00 00 00 00","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x03, mode: 0, deltaInterval: 1, notificationsEnabled: false))","time":165.121}
+{"kind":"state","text":"disconnected: closed","time":167.325}

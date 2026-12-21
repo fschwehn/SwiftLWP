@@ -58,6 +58,9 @@ import Testing
         check(ErrorCode.self, Array(0x01...0x08))
         check(ButtonState.self, [0, 1])
         check(BatteryType.self, [0, 1])
+        check(PortInformationType.self, [0x00, 0x01, 0x02])
+        check(ModeInformationType.self, [0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x07, 0x08, 0x80])
+        check(DataSetType.self, [0, 1, 2, 3])
         check(BatteryChargingStatus.self, [0, 1])
         // 0x0008 is from the 2019 revision
         check(
@@ -89,5 +92,41 @@ import Testing
             Issue.record("Decoded as unknown")
             return
         }
+    }
+
+    /// LWP 3.26.2
+    @Test(
+        arguments: [
+            (.int8, [0xFE], -2, 254), (.int16, [0xFE, 0xFF], -2, 65534),
+            (.int32, [0xFE, 0xFF, 0xFF, 0xFF], -2, 4_294_967_294), (.float, [0x00, 0x00, 0xC0, 0xBF], -1.5, -1.5),
+        ] as [(DataSetType, [UInt8], Double, Double)])
+    func valueFormatReadsAllTypes(type: DataSetType, bytes: [UInt8], signed: Double, unsigned: Double) throws {
+        let format = ValueFormat(dataSetCount: 2, type: type, figures: 0, decimals: 0)
+        #expect(try format.values(from: Data(bytes + bytes), isSigned: true) == [signed, signed])
+        #expect(try format.values(from: Data(bytes + bytes), isSigned: false) == [unsigned, unsigned])
+        #expect(throws: LWPDecodingError.self) { try format.values(from: Data(bytes), isSigned: true) }
+        #expect(throws: LWPDecodingError.trailingBytes(count: 1)) {
+            try format.values(from: Data(bytes + bytes + [0]), isSigned: true)
+        }
+    }
+
+    @Test func valueFormatRejectsUnknownTypes() {
+        let format = ValueFormat(dataSetCount: 1, type: .unknown(4), figures: 0, decimals: 0)
+        #expect(throws: LWPDecodingError.unknownDataSetType(4)) { try format.values(from: Data([0]), isSigned: false) }
+    }
+
+    @Test func modeMaskAndDataSet() {
+        #expect(ModeMask(rawValue: 0x8005).modes == [0, 2, 15])
+        #expect(([0, 2, 15] as ModeMask).rawValue == 0x8005)
+        #expect(!ModeMask(rawValue: 0xFFFF).contains(16))
+        #expect(ModeDataSet(mode: 6, dataSet: 2)?.rawValue == 0x62)
+        #expect(ModeDataSet(mode: 16, dataSet: 0) == nil)
+    }
+
+    /// LWP 3.29.1
+    @Test func combinedControlByte() {
+        let format = PortInputFormatCombined(port: 0, control: 0x82, dataSetPointers: 1)
+        #expect(format.combinationIndex == 2)
+        #expect(format.isMultiUpdateEnabled)
     }
 }

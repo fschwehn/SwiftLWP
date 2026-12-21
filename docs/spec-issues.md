@@ -38,6 +38,8 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A23 | 3.4.5 | The button is TRUE/FALSE (0x01/0x00), but the hub also sends **0x02**, up to 32 ms after each 0x01 (HW-1). Meaning unknown. | Not checked for this value | Everything except 0x00 means held down; decodes as `.unknown(2)` | Hold the button for a second, compare the timing |
 | A24 | 3.33 | The hub answered SetSpeedPIDs (0x52) and SetPositionPIDs (0x53) **without any parameters** with feedback 0x0A, the same as for valid commands (HW-1). Feedback therefore does not prove that a sub-command is supported. | – | Judge support by what the motor does, never by feedback alone | Send a sub-command that does not exist (e.g. 0x7F) and compare; then test each new one by its effect |
 | A25 | 3.7.4 | The hub announces port **0x46** with type **0x0042**, which is not in the spec. Modes `TRIGGER`, `CANVAS`, `VAR`, neither input nor output (HW-1). Purpose unknown. | Not known to them | Report as `.unknown(0x42)`, never write to it | Not needed for Phase 1 |
+| A26 | 3.26 | One Port Value (Single) message may carry several ports, but the sizes needed to split it depend on their modes. | Not checked for this | Treat everything after the port ID as the value of that port; a wrong size then fails when reading it | Never seen in HW-1. Look for it whenever several ports report at once |
+| A27 | 3.20, 3.27 | A value request (0x21, type 0x00) in combined mode was answered with a complete 0x46 eight times, but once not at all within 160 ms, until a reset was sent (HW-2, motor A). | – | In combined mode, never wait for a reply to a value request; rely on notifications | Send several value requests in combined mode with 1 s between them, with and without changes in between |
 
 ### Results of HW-1
 
@@ -61,6 +63,26 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A20 | confirmed | Enabling button updates sends the current state at once (`hw1-2`) |
 | A22 | confirmed, except the limit | UTF-8 comes back unchanged and without padding. **Reset gives "Move Hub", although this hub was called "LEGO Move Hub" before** (`hw1-7`) |
 | C4 | partly | The voltage sensor states 0…3893 raw = 0…9600 mV, so full scale is 9.6 V (`hw1-3b`) |
+| C5 | partly | MAPPING: input byte first. Output-only modes such as POWER and the LED fill only the second byte (`hw1-3`) |
+
+### Results of HW-2
+
+2026-12-20, same hub and firmware as HW-1. `boostctl info` sent 292 requests in 17.5 s, got no error, and showed all
+ten ports; nothing looked wrong or missing (`hw2-1`). Replaying that exchange gives the same descriptions as the HW-1
+mode dump (`HubSessionTests`).
+
+| ID | Status | Evidence |
+|---|---|---|
+| A2 | confirmed | The pointer in 0x46 is big-endian: `00 06`, `00 02` and `00 04` with three data sets. In 0x48 it is little-endian: `07 00` (`hw2-3`, `hw2-4`) |
+| A12 | confirmed | With two requests of the same type outstanding, error and reply came in the order of the requests, either way round (`hw2-2`). So the oldest unanswered request of that type is the right match. `HubSession` still sends one request at a time |
+| A13 | confirmed, pylgbst's version | Lock → 0x47 with the current single mode. Each 0x41 → 0x47. Set Mode/DataSets → nothing. Unlock → 0x48 with control byte and pointers. Reset → 0x47 for mode 0, notifications off, not 0x48 with pointer 0 as 3.29.1 says. Once, one more 0x45 of mode 0 followed a reset (`hw2-3`, `hw2-4`, `hw2-5`) |
+| A14 | confirmed | The hub accepts the modes and data sets in any order; the bit pointers follow the order of `setModeDataSets`. Each data set is reported when it changes, alone or with others that changed at the same time. With multi-update, data set 0 never arrived without all the others, as 3.23 says. So the order only decides which data set is the master (`hw2-3`, `hw2-4`) |
+| A15 | confirmed, broken | COLOR + PROX in combined mode: the second byte is always the colour XOR 0x3F (`FF C0`, `09 36`, `00 3F`, `05 3A`, `03 3C`), so it carries no distance. Mode 8 alone delivers colour and distance together (`hw2-5`) |
+| A16 | open for long messages | Still no frame over 20 bytes (`hw2-1` to `hw2-6`) |
+| A21 | confirmed | Values before a 0x47 belong to the old mode, values after it to the new one: `06 00 45 3A 03 0B` (ANGLE) arrived after the request for TILT but before its 0x47. Eight setups without a pause got eight 0x47 in order and no stray values. After a 0x47 the hub usually sends the current value at once (`hw2-2`) |
+| A23 | confirmed, meaning unknown | 0x02 follows each 0x01 within 2 ms, both for a 0.15 s press and a 1.56 s press. Releasing sends 0x00 only. So it does not signal a long press (`hw2-6`) |
+| A26 | open | Not seen in HW-2 either |
+| C2, C3 | partly | Mode 8 (SPEC 1) of the Color & Distance Sensor: colour (0xFF = none), distance (10 = nothing in range, 0 = closest), always 0xFF, and a fourth value whose meaning is unknown; it differs between notifications and replies to value requests. A red brick at 2 cm reads as 9; blue read as 0, 3 or 5 (`hw2-5`) |
 
 ## B. Contradictions where one reading is clearly right
 

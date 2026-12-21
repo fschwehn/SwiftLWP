@@ -1,0 +1,14 @@
+# Motor A: SPEED and POS together (A2, A13). The motor is only turned by hand.
+05 00 42 00 02   # lock
+0A 00 41 00 01 01 00 00 00 01
+0A 00 41 00 02 01 00 00 00 01
+08 00 42 00 01 00 10 20   # data sets 1.0, 2.0
+05 00 42 00 04   # unlock, multi update off
+wait 0.5
+05 00 21 00 00
+pause Press Return, then turn the wheel on motor A gently by hand, back and forth, for 8 seconds
+wait 8
+05 00 21 00 00
+05 00 42 00 06   # reset
+wait 0.5
+0A 00 41 00 00 01 00 00 00 00

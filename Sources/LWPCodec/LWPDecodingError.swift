@@ -8,6 +8,8 @@ public enum LWPDecodingError: Error, Hashable, Sendable {
     case trailingBytes(count: Int)
     /// A two-state field held something other than 0 or 1.
     case invalidBool(UInt8)
+    /// A value has a data type that the spec does not define (LWP 3.26.2).
+    case unknownDataSetType(UInt8)
     /// The spec says the hub ID is always 0 (LWP 3.1).
     case unexpectedHubID(UInt8)
 }

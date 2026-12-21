@@ -1,0 +1,30 @@
+# Tilt sensor: ANGLE (2 data sets) and TILT together (A2, A13). Nothing moves.
+05 00 21 3A 02
+05 00 42 3A 02   # lock
+0A 00 41 3A 00 01 00 00 00 01
+0A 00 41 3A 01 01 00 00 00 01
+09 00 42 3A 01 00 00 01 10   # data sets 0.0, 0.1, 1.0
+05 00 42 3A 03   # unlock, multi update on
+wait 0.5
+05 00 21 3A 00
+pause Press Return, then tilt the hub slowly to all four sides within 8 seconds
+wait 8
+05 00 21 3A 00
+05 00 42 3A 06   # reset
+wait 0.5
+0A 00 41 3A 00 01 00 00 00 00
+
+# The same with the modes in the opposite order (A14)
+05 00 42 3A 02   # lock
+0A 00 41 3A 01 01 00 00 00 01
+0A 00 41 3A 00 01 00 00 00 01
+09 00 42 3A 01 00 10 00 01   # data sets 1.0, 0.0, 0.1
+05 00 42 3A 03   # unlock, multi update on
+wait 0.5
+05 00 21 3A 00
+pause Press Return, then tilt the hub again for 5 seconds
+wait 5
+05 00 21 3A 00
+05 00 42 3A 06   # reset
+wait 0.5
+0A 00 41 3A 00 01 00 00 00 00

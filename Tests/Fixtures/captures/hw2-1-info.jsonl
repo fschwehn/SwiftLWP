@@ -1,0 +1,599 @@
+{"kind":"start","text":"boostctl transcript, 2026-12-20T21:44:05Z","time":0}
+{"kind":"state","text":"scanning","time":0.05}
+{"kind":"state","text":"connecting, -64 dBm","time":6.232}
+{"kind":"state","text":"connected, writes up to 20 bytes","time":6.984}
+{"hex":"05 00 01 01 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.advertisingName))","time":6.985}
+{"hex":"0F 00 04 00 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x00, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":6.985}
+{"hex":"0F 00 04 01 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x01, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":7.015}
+{"hex":"0F 00 04 02 01 26 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x02, type: IOType.externalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":7.015}
+{"hex":"0F 00 04 03 01 25 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x03, type: IOType.visionSensor, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":7.016}
+{"hex":"09 00 04 10 02 27 00 00 01","kind":"received","text":"hubAttachedIO(HubAttachedIO.attachedVirtual(port: 0x10, type: IOType.internalMotorWithTacho, portA: 0x00, portB: 0x01))","time":7.016}
+{"hex":"0F 00 04 32 01 17 00 00 00 00 01 06 00 00 20","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x32, type: IOType.rgbLight, hardwareRevision: 0.1.00.0000, softwareRevision: 2.0.00.0006))","time":7.018}
+{"hex":"0F 00 04 3A 01 28 00 00 00 00 10 00 00 01 02","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3A, type: IOType.internalTilt, hardwareRevision: 1.0.00.0000, softwareRevision: 0.2.01.0000))","time":7.018}
+{"hex":"0F 00 04 3B 01 15 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3B, type: IOType.current, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":7.019}
+{"hex":"0F 00 04 3C 01 14 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3C, type: IOType.voltage, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":7.045}
+{"hex":"0F 00 04 46 01 42 00 01 00 00 00 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x46, type: IOType.unknown(66), hardwareRevision: 0.0.00.0001, softwareRevision: 1.0.00.0000))","time":7.046}
+{"hex":"0D 00 01 01 06 4D 6F 76 65 20 48 75 62","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.advertisingName(\"Move Hub\")))","time":7.046}
+{"hex":"05 00 01 01 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.advertisingName))","time":7.046}
+{"hex":"0D 00 01 01 06 4D 6F 76 65 20 48 75 62","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.advertisingName(\"Move Hub\")))","time":7.104}
+{"hex":"05 00 01 03 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.firmwareVersion))","time":7.104}
+{"hex":"09 00 01 03 06 17 00 00 20","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.firmwareVersion(2.0.00.0017)))","time":7.164}
+{"hex":"05 00 01 04 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.hardwareVersion))","time":7.164}
+{"hex":"09 00 01 04 06 00 00 00 04","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.hardwareVersion(0.4.00.0000)))","time":7.225}
+{"hex":"05 00 01 09 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.radioFirmwareVersion))","time":7.225}
+{"hex":"09 00 01 09 06 37 2E 32 63","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.radioFirmwareVersion(\"7.2c\")))","time":7.315}
+{"hex":"05 00 01 0A 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.lwpVersion))","time":7.315}
+{"hex":"07 00 01 0A 06 00 03","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.lwpVersion(3.00)))","time":7.375}
+{"hex":"05 00 01 08 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.manufacturerName))","time":7.376}
+{"hex":"14 00 01 08 06 4C 45 47 4F 20 53 79 73 74 65 6D 20 41 2F 53","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.manufacturerName(\"LEGO System A/S\")))","time":7.435}
+{"hex":"05 00 01 0D 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.primaryMACAddress))","time":7.435}
+{"hex":"0B 00 01 0D 06 EE EE EE EE EE EE","kind":"received","redacted":true,"text":"hubProperties(HubProperties.update(HubPropertyValue.primaryMACAddress(EE:EE:EE:EE:EE:EE)))","time":7.495}
+{"hex":"05 00 01 06 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.batteryVoltage))","time":7.495}
+{"hex":"06 00 01 06 06 64","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.batteryVoltage(percent: 100)))","time":7.555}
+{"hex":"05 00 21 00 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x00, type: PortInformationType.modeInfo))","time":7.556}
+{"hex":"0B 00 43 00 01 0F 03 06 00 07 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x00, capabilities: PortCapabilities(rawValue: 15), modeCount: 3, inputModes: [1, 2], outputModes: [0, 1, 2]))","time":7.616}
+{"hex":"05 00 21 00 02","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x00, type: PortInformationType.possibleModeCombinations))","time":7.616}
+{"hex":"07 00 43 00 02 06 00","kind":"received","text":"portInformation(PortInformation.possibleModeCombinations(port: 0x00, [[1, 2]]))","time":7.675}
+{"hex":"06 00 22 00 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 0, type: ModeInformationType.name))","time":7.676}
+{"hex":"11 00 44 00 00 00 50 4F 57 45 52 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 0, value: ModeInformationValue.name(\"POWER\")))","time":7.735}
+{"hex":"06 00 22 00 00 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 0, type: ModeInformationType.rawRange))","time":7.735}
+{"hex":"0E 00 44 00 00 01 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 0, value: ModeInformationValue.rawRange(ValueRange(min: -100.0, max: 100.0))))","time":7.794}
+{"hex":"06 00 22 00 00 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 0, type: ModeInformationType.percentRange))","time":7.795}
+{"hex":"0E 00 44 00 00 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 0, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":7.855}
+{"hex":"06 00 22 00 00 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 0, type: ModeInformationType.siRange))","time":7.855}
+{"hex":"0E 00 44 00 00 03 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 0, value: ModeInformationValue.siRange(ValueRange(min: -100.0, max: 100.0))))","time":7.915}
+{"hex":"06 00 22 00 00 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 0, type: ModeInformationType.symbol))","time":7.915}
+{"hex":"0A 00 44 00 00 04 50 43 54 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 0, value: ModeInformationValue.symbol(\"PCT\")))","time":7.975}
+{"hex":"06 00 22 00 00 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 0, type: ModeInformationType.mapping))","time":7.975}
+{"hex":"08 00 44 00 00 05 00 10","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 0, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 16))))","time":8.035}
+{"hex":"06 00 22 00 00 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 0, type: ModeInformationType.valueFormat))","time":8.035}
+{"hex":"0A 00 44 00 00 80 01 00 01 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 0, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 1, decimals: 0))))","time":8.096}
+{"hex":"06 00 22 00 01 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 1, type: ModeInformationType.name))","time":8.096}
+{"hex":"11 00 44 00 01 00 53 50 45 45 44 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 1, value: ModeInformationValue.name(\"SPEED\")))","time":8.156}
+{"hex":"06 00 22 00 01 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 1, type: ModeInformationType.rawRange))","time":8.156}
+{"hex":"0E 00 44 00 01 01 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 1, value: ModeInformationValue.rawRange(ValueRange(min: -100.0, max: 100.0))))","time":8.216}
+{"hex":"06 00 22 00 01 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 1, type: ModeInformationType.percentRange))","time":8.216}
+{"hex":"0E 00 44 00 01 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 1, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":8.277}
+{"hex":"06 00 22 00 01 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 1, type: ModeInformationType.siRange))","time":8.278}
+{"hex":"0E 00 44 00 01 03 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 1, value: ModeInformationValue.siRange(ValueRange(min: -100.0, max: 100.0))))","time":8.335}
+{"hex":"06 00 22 00 01 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 1, type: ModeInformationType.symbol))","time":8.335}
+{"hex":"0A 00 44 00 01 04 50 43 54 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 1, value: ModeInformationValue.symbol(\"PCT\")))","time":8.395}
+{"hex":"06 00 22 00 01 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 1, type: ModeInformationType.mapping))","time":8.395}
+{"hex":"08 00 44 00 01 05 10 10","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 1, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 16))))","time":8.455}
+{"hex":"06 00 22 00 01 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 1, type: ModeInformationType.valueFormat))","time":8.455}
+{"hex":"0A 00 44 00 01 80 01 00 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 1, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 4, decimals: 0))))","time":8.515}
+{"hex":"06 00 22 00 02 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 2, type: ModeInformationType.name))","time":8.515}
+{"hex":"11 00 44 00 02 00 50 4F 53 00 00 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 2, value: ModeInformationValue.name(\"POS\")))","time":8.575}
+{"hex":"06 00 22 00 02 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 2, type: ModeInformationType.rawRange))","time":8.575}
+{"hex":"0E 00 44 00 02 01 00 00 B4 C3 00 00 B4 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 2, value: ModeInformationValue.rawRange(ValueRange(min: -360.0, max: 360.0))))","time":8.635}
+{"hex":"06 00 22 00 02 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 2, type: ModeInformationType.percentRange))","time":8.635}
+{"hex":"0E 00 44 00 02 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 2, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":8.695}
+{"hex":"06 00 22 00 02 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 2, type: ModeInformationType.siRange))","time":8.695}
+{"hex":"0E 00 44 00 02 03 00 00 B4 C3 00 00 B4 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 2, value: ModeInformationValue.siRange(ValueRange(min: -360.0, max: 360.0))))","time":8.755}
+{"hex":"06 00 22 00 02 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 2, type: ModeInformationType.symbol))","time":8.755}
+{"hex":"0A 00 44 00 02 04 44 45 47 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 2, value: ModeInformationValue.symbol(\"DEG\")))","time":8.817}
+{"hex":"06 00 22 00 02 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 2, type: ModeInformationType.mapping))","time":8.817}
+{"hex":"08 00 44 00 02 05 08 08","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 2, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 8), output: ModeMapping(rawValue: 8))))","time":8.876}
+{"hex":"06 00 22 00 02 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x00, mode: 2, type: ModeInformationType.valueFormat))","time":8.876}
+{"hex":"0A 00 44 00 02 80 01 02 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x00, mode: 2, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int32, figures: 4, decimals: 0))))","time":8.937}
+{"hex":"05 00 21 01 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x01, type: PortInformationType.modeInfo))","time":8.939}
+{"hex":"0B 00 43 01 01 0F 03 06 00 07 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x01, capabilities: PortCapabilities(rawValue: 15), modeCount: 3, inputModes: [1, 2], outputModes: [0, 1, 2]))","time":8.995}
+{"hex":"05 00 21 01 02","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x01, type: PortInformationType.possibleModeCombinations))","time":8.996}
+{"hex":"07 00 43 01 02 06 00","kind":"received","text":"portInformation(PortInformation.possibleModeCombinations(port: 0x01, [[1, 2]]))","time":9.055}
+{"hex":"05 00 21 02 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x02, type: PortInformationType.modeInfo))","time":9.056}
+{"hex":"0B 00 43 02 01 07 04 06 00 01 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x02, capabilities: PortCapabilities(rawValue: 7), modeCount: 4, inputModes: [1, 2], outputModes: [0]))","time":9.116}
+{"hex":"05 00 21 02 02","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x02, type: PortInformationType.possibleModeCombinations))","time":9.116}
+{"hex":"07 00 43 02 02 06 00","kind":"received","text":"portInformation(PortInformation.possibleModeCombinations(port: 0x02, [[1, 2]]))","time":9.175}
+{"hex":"06 00 22 02 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 0, type: ModeInformationType.name))","time":9.175}
+{"hex":"11 00 44 02 00 00 50 4F 57 45 52 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 0, value: ModeInformationValue.name(\"POWER\")))","time":9.235}
+{"hex":"06 00 22 02 00 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 0, type: ModeInformationType.rawRange))","time":9.235}
+{"hex":"0E 00 44 02 00 01 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 0, value: ModeInformationValue.rawRange(ValueRange(min: -100.0, max: 100.0))))","time":9.295}
+{"hex":"06 00 22 02 00 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 0, type: ModeInformationType.percentRange))","time":9.295}
+{"hex":"0E 00 44 02 00 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 0, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":9.357}
+{"hex":"06 00 22 02 00 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 0, type: ModeInformationType.siRange))","time":9.358}
+{"hex":"0E 00 44 02 00 03 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 0, value: ModeInformationValue.siRange(ValueRange(min: -100.0, max: 100.0))))","time":9.415}
+{"hex":"06 00 22 02 00 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 0, type: ModeInformationType.symbol))","time":9.415}
+{"hex":"0A 00 44 02 00 04 50 43 54 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 0, value: ModeInformationValue.symbol(\"PCT\")))","time":9.475}
+{"hex":"06 00 22 02 00 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 0, type: ModeInformationType.mapping))","time":9.475}
+{"hex":"08 00 44 02 00 05 00 50","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 0, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 80))))","time":9.534}
+{"hex":"06 00 22 02 00 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 0, type: ModeInformationType.valueFormat))","time":9.535}
+{"hex":"0A 00 44 02 00 80 01 00 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 0, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 4, decimals: 0))))","time":9.595}
+{"hex":"06 00 22 02 01 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 1, type: ModeInformationType.name))","time":9.595}
+{"hex":"11 00 44 02 01 00 53 50 45 45 44 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 1, value: ModeInformationValue.name(\"SPEED\")))","time":9.655}
+{"hex":"06 00 22 02 01 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 1, type: ModeInformationType.rawRange))","time":9.655}
+{"hex":"0E 00 44 02 01 01 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 1, value: ModeInformationValue.rawRange(ValueRange(min: -100.0, max: 100.0))))","time":9.715}
+{"hex":"06 00 22 02 01 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 1, type: ModeInformationType.percentRange))","time":9.715}
+{"hex":"0E 00 44 02 01 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 1, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":9.775}
+{"hex":"06 00 22 02 01 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 1, type: ModeInformationType.siRange))","time":9.775}
+{"hex":"0E 00 44 02 01 03 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 1, value: ModeInformationValue.siRange(ValueRange(min: -100.0, max: 100.0))))","time":9.835}
+{"hex":"06 00 22 02 01 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 1, type: ModeInformationType.symbol))","time":9.835}
+{"hex":"0A 00 44 02 01 04 50 43 54 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 1, value: ModeInformationValue.symbol(\"PCT\")))","time":9.895}
+{"hex":"06 00 22 02 01 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 1, type: ModeInformationType.mapping))","time":9.895}
+{"hex":"08 00 44 02 01 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 1, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":9.955}
+{"hex":"06 00 22 02 01 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 1, type: ModeInformationType.valueFormat))","time":9.955}
+{"hex":"0A 00 44 02 01 80 01 00 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 1, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 4, decimals: 0))))","time":10.015}
+{"hex":"06 00 22 02 02 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 2, type: ModeInformationType.name))","time":10.015}
+{"hex":"11 00 44 02 02 00 50 4F 53 00 00 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 2, value: ModeInformationValue.name(\"POS\")))","time":10.075}
+{"hex":"06 00 22 02 02 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 2, type: ModeInformationType.rawRange))","time":10.075}
+{"hex":"0E 00 44 02 02 01 00 00 B4 C3 00 00 B4 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 2, value: ModeInformationValue.rawRange(ValueRange(min: -360.0, max: 360.0))))","time":10.135}
+{"hex":"06 00 22 02 02 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 2, type: ModeInformationType.percentRange))","time":10.135}
+{"hex":"0E 00 44 02 02 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 2, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":10.196}
+{"hex":"06 00 22 02 02 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 2, type: ModeInformationType.siRange))","time":10.196}
+{"hex":"0E 00 44 02 02 03 00 00 B4 C3 00 00 B4 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 2, value: ModeInformationValue.siRange(ValueRange(min: -360.0, max: 360.0))))","time":10.255}
+{"hex":"06 00 22 02 02 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 2, type: ModeInformationType.symbol))","time":10.255}
+{"hex":"0A 00 44 02 02 04 44 45 47 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 2, value: ModeInformationValue.symbol(\"DEG\")))","time":10.315}
+{"hex":"06 00 22 02 02 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 2, type: ModeInformationType.mapping))","time":10.316}
+{"hex":"08 00 44 02 02 05 08 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 2, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 8), output: ModeMapping(rawValue: 0))))","time":10.375}
+{"hex":"06 00 22 02 02 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 2, type: ModeInformationType.valueFormat))","time":10.376}
+{"hex":"0A 00 44 02 02 80 01 02 06 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 2, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int32, figures: 6, decimals: 0))))","time":10.438}
+{"hex":"06 00 22 02 03 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 3, type: ModeInformationType.name))","time":10.438}
+{"hex":"11 00 44 02 03 00 54 45 53 54 00 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 3, value: ModeInformationValue.name(\"TEST\")))","time":10.495}
+{"hex":"06 00 22 02 03 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 3, type: ModeInformationType.rawRange))","time":10.496}
+{"hex":"0E 00 44 02 03 01 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 3, value: ModeInformationValue.rawRange(ValueRange(min: -100.0, max: 100.0))))","time":10.555}
+{"hex":"06 00 22 02 03 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 3, type: ModeInformationType.percentRange))","time":10.556}
+{"hex":"0E 00 44 02 03 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 3, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":10.616}
+{"hex":"06 00 22 02 03 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 3, type: ModeInformationType.siRange))","time":10.616}
+{"hex":"0E 00 44 02 03 03 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 3, value: ModeInformationValue.siRange(ValueRange(min: -100.0, max: 100.0))))","time":10.675}
+{"hex":"06 00 22 02 03 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 3, type: ModeInformationType.symbol))","time":10.675}
+{"hex":"0A 00 44 02 03 04 54 53 54 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 3, value: ModeInformationValue.symbol(\"TST\")))","time":10.736}
+{"hex":"06 00 22 02 03 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 3, type: ModeInformationType.mapping))","time":10.736}
+{"hex":"08 00 44 02 03 05 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 3, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 0))))","time":10.795}
+{"hex":"06 00 22 02 03 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x02, mode: 3, type: ModeInformationType.valueFormat))","time":10.795}
+{"hex":"0A 00 44 02 03 80 05 01 06 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x02, mode: 3, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 5, type: DataSetType.int16, figures: 6, decimals: 0))))","time":10.855}
+{"hex":"05 00 21 03 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.modeInfo))","time":10.856}
+{"hex":"0B 00 43 03 01 07 0B 5F 06 A0 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x03, capabilities: PortCapabilities(rawValue: 7), modeCount: 11, inputModes: [0, 1, 2, 3, 4, 6, 9, 10], outputModes: [5, 7]))","time":10.915}
+{"hex":"05 00 21 03 02","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x03, type: PortInformationType.possibleModeCombinations))","time":10.916}
+{"hex":"07 00 43 03 02 4F 00","kind":"received","text":"portInformation(PortInformation.possibleModeCombinations(port: 0x03, [[0, 1, 2, 3, 6]]))","time":10.975}
+{"hex":"06 00 22 03 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 0, type: ModeInformationType.name))","time":10.975}
+{"hex":"11 00 44 03 00 00 43 4F 4C 4F 52 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 0, value: ModeInformationValue.name(\"COLOR\")))","time":11.035}
+{"hex":"06 00 22 03 00 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 0, type: ModeInformationType.rawRange))","time":11.035}
+{"hex":"0E 00 44 03 00 01 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 0, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 10.0))))","time":11.095}
+{"hex":"06 00 22 03 00 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 0, type: ModeInformationType.percentRange))","time":11.095}
+{"hex":"0E 00 44 03 00 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 0, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":11.155}
+{"hex":"06 00 22 03 00 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 0, type: ModeInformationType.siRange))","time":11.155}
+{"hex":"0E 00 44 03 00 03 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 0, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 10.0))))","time":11.215}
+{"hex":"06 00 22 03 00 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 0, type: ModeInformationType.symbol))","time":11.215}
+{"hex":"0A 00 44 03 00 04 49 44 58 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 0, value: ModeInformationValue.symbol(\"IDX\")))","time":11.276}
+{"hex":"06 00 22 03 00 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 0, type: ModeInformationType.mapping))","time":11.276}
+{"hex":"08 00 44 03 00 05 C4 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 0, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 196), output: ModeMapping(rawValue: 0))))","time":11.335}
+{"hex":"06 00 22 03 00 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 0, type: ModeInformationType.valueFormat))","time":11.336}
+{"hex":"0A 00 44 03 00 80 01 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 0, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 3, decimals: 0))))","time":11.395}
+{"hex":"06 00 22 03 01 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 1, type: ModeInformationType.name))","time":11.395}
+{"hex":"11 00 44 03 01 00 50 52 4F 58 00 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 1, value: ModeInformationValue.name(\"PROX\")))","time":11.455}
+{"hex":"06 00 22 03 01 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 1, type: ModeInformationType.rawRange))","time":11.456}
+{"hex":"0E 00 44 03 01 01 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 1, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 10.0))))","time":11.515}
+{"hex":"06 00 22 03 01 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 1, type: ModeInformationType.percentRange))","time":11.515}
+{"hex":"0E 00 44 03 01 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 1, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":11.576}
+{"hex":"06 00 22 03 01 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 1, type: ModeInformationType.siRange))","time":11.576}
+{"hex":"0E 00 44 03 01 03 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 1, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 10.0))))","time":11.635}
+{"hex":"06 00 22 03 01 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 1, type: ModeInformationType.symbol))","time":11.636}
+{"hex":"0A 00 44 03 01 04 44 49 53 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 1, value: ModeInformationValue.symbol(\"DIS\")))","time":11.695}
+{"hex":"06 00 22 03 01 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 1, type: ModeInformationType.mapping))","time":11.696}
+{"hex":"08 00 44 03 01 05 50 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 1, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 80), output: ModeMapping(rawValue: 0))))","time":11.755}
+{"hex":"06 00 22 03 01 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 1, type: ModeInformationType.valueFormat))","time":11.756}
+{"hex":"0A 00 44 03 01 80 01 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 1, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 3, decimals: 0))))","time":11.815}
+{"hex":"06 00 22 03 02 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 2, type: ModeInformationType.name))","time":11.816}
+{"hex":"11 00 44 03 02 00 43 4F 55 4E 54 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 2, value: ModeInformationValue.name(\"COUNT\")))","time":11.875}
+{"hex":"06 00 22 03 02 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 2, type: ModeInformationType.rawRange))","time":11.876}
+{"hex":"0E 00 44 03 02 01 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 2, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 100.0))))","time":11.938}
+{"hex":"06 00 22 03 02 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 2, type: ModeInformationType.percentRange))","time":11.938}
+{"hex":"0E 00 44 03 02 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 2, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":11.994}
+{"hex":"06 00 22 03 02 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 2, type: ModeInformationType.siRange))","time":11.995}
+{"hex":"0E 00 44 03 02 03 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 2, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 100.0))))","time":12.058}
+{"hex":"06 00 22 03 02 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 2, type: ModeInformationType.symbol))","time":12.059}
+{"hex":"0A 00 44 03 02 04 43 4E 54 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 2, value: ModeInformationValue.symbol(\"CNT\")))","time":12.116}
+{"hex":"06 00 22 03 02 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 2, type: ModeInformationType.mapping))","time":12.116}
+{"hex":"08 00 44 03 02 05 08 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 2, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 8), output: ModeMapping(rawValue: 0))))","time":12.175}
+{"hex":"06 00 22 03 02 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 2, type: ModeInformationType.valueFormat))","time":12.176}
+{"hex":"0A 00 44 03 02 80 01 02 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 2, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int32, figures: 4, decimals: 0))))","time":12.235}
+{"hex":"06 00 22 03 03 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 3, type: ModeInformationType.name))","time":12.235}
+{"hex":"11 00 44 03 03 00 52 45 46 4C 54 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 3, value: ModeInformationValue.name(\"REFLT\")))","time":12.295}
+{"hex":"06 00 22 03 03 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 3, type: ModeInformationType.rawRange))","time":12.295}
+{"hex":"0E 00 44 03 03 01 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 3, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 100.0))))","time":12.356}
+{"hex":"06 00 22 03 03 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 3, type: ModeInformationType.percentRange))","time":12.356}
+{"hex":"0E 00 44 03 03 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 3, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":12.415}
+{"hex":"06 00 22 03 03 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 3, type: ModeInformationType.siRange))","time":12.415}
+{"hex":"0E 00 44 03 03 03 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 3, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 100.0))))","time":12.475}
+{"hex":"06 00 22 03 03 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 3, type: ModeInformationType.symbol))","time":12.475}
+{"hex":"0A 00 44 03 03 04 50 43 54 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 3, value: ModeInformationValue.symbol(\"PCT\")))","time":12.534}
+{"hex":"06 00 22 03 03 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 3, type: ModeInformationType.mapping))","time":12.534}
+{"hex":"08 00 44 03 03 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 3, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":12.595}
+{"hex":"06 00 22 03 03 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 3, type: ModeInformationType.valueFormat))","time":12.595}
+{"hex":"0A 00 44 03 03 80 01 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 3, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 3, decimals: 0))))","time":12.655}
+{"hex":"06 00 22 03 04 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 4, type: ModeInformationType.name))","time":12.655}
+{"hex":"11 00 44 03 04 00 41 4D 42 49 00 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 4, value: ModeInformationValue.name(\"AMBI\")))","time":12.715}
+{"hex":"06 00 22 03 04 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 4, type: ModeInformationType.rawRange))","time":12.715}
+{"hex":"0E 00 44 03 04 01 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 4, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 100.0))))","time":12.775}
+{"hex":"06 00 22 03 04 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 4, type: ModeInformationType.percentRange))","time":12.775}
+{"hex":"0E 00 44 03 04 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 4, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":12.835}
+{"hex":"06 00 22 03 04 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 4, type: ModeInformationType.siRange))","time":12.836}
+{"hex":"0E 00 44 03 04 03 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 4, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 100.0))))","time":12.895}
+{"hex":"06 00 22 03 04 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 4, type: ModeInformationType.symbol))","time":12.895}
+{"hex":"0A 00 44 03 04 04 50 43 54 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 4, value: ModeInformationValue.symbol(\"PCT\")))","time":12.954}
+{"hex":"06 00 22 03 04 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 4, type: ModeInformationType.mapping))","time":12.954}
+{"hex":"08 00 44 03 04 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 4, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":13.014}
+{"hex":"06 00 22 03 04 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 4, type: ModeInformationType.valueFormat))","time":13.015}
+{"hex":"0A 00 44 03 04 80 01 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 4, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 3, decimals: 0))))","time":13.075}
+{"hex":"06 00 22 03 05 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 5, type: ModeInformationType.name))","time":13.075}
+{"hex":"11 00 44 03 05 00 43 4F 4C 20 4F 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 5, value: ModeInformationValue.name(\"COL O\")))","time":13.135}
+{"hex":"06 00 22 03 05 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 5, type: ModeInformationType.rawRange))","time":13.135}
+{"hex":"0E 00 44 03 05 01 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 5, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 10.0))))","time":13.195}
+{"hex":"06 00 22 03 05 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 5, type: ModeInformationType.percentRange))","time":13.195}
+{"hex":"0E 00 44 03 05 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 5, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":13.255}
+{"hex":"06 00 22 03 05 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 5, type: ModeInformationType.siRange))","time":13.255}
+{"hex":"0E 00 44 03 05 03 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 5, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 10.0))))","time":13.315}
+{"hex":"06 00 22 03 05 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 5, type: ModeInformationType.symbol))","time":13.315}
+{"hex":"0A 00 44 03 05 04 49 44 58 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 5, value: ModeInformationValue.symbol(\"IDX\")))","time":13.375}
+{"hex":"06 00 22 03 05 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 5, type: ModeInformationType.mapping))","time":13.375}
+{"hex":"08 00 44 03 05 05 00 04","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 5, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 4))))","time":13.435}
+{"hex":"06 00 22 03 05 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 5, type: ModeInformationType.valueFormat))","time":13.435}
+{"hex":"0A 00 44 03 05 80 01 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 5, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 3, decimals: 0))))","time":13.495}
+{"hex":"06 00 22 03 06 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 6, type: ModeInformationType.name))","time":13.495}
+{"hex":"11 00 44 03 06 00 52 47 42 20 49 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 6, value: ModeInformationValue.name(\"RGB I\")))","time":13.555}
+{"hex":"06 00 22 03 06 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 6, type: ModeInformationType.rawRange))","time":13.555}
+{"hex":"0E 00 44 03 06 01 00 00 00 00 00 C0 7F 44","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 6, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 1023.0))))","time":13.615}
+{"hex":"06 00 22 03 06 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 6, type: ModeInformationType.percentRange))","time":13.615}
+{"hex":"0E 00 44 03 06 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 6, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":13.675}
+{"hex":"06 00 22 03 06 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 6, type: ModeInformationType.siRange))","time":13.675}
+{"hex":"0E 00 44 03 06 03 00 00 00 00 00 C0 7F 44","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 6, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 1023.0))))","time":13.734}
+{"hex":"06 00 22 03 06 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 6, type: ModeInformationType.symbol))","time":13.735}
+{"hex":"0A 00 44 03 06 04 52 41 57 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 6, value: ModeInformationValue.symbol(\"RAW\")))","time":13.796}
+{"hex":"06 00 22 03 06 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 6, type: ModeInformationType.mapping))","time":13.797}
+{"hex":"08 00 44 03 06 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 6, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":13.856}
+{"hex":"06 00 22 03 06 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 6, type: ModeInformationType.valueFormat))","time":13.857}
+{"hex":"0A 00 44 03 06 80 03 01 05 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 6, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 3, type: DataSetType.int16, figures: 5, decimals: 0))))","time":13.916}
+{"hex":"06 00 22 03 07 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 7, type: ModeInformationType.name))","time":13.916}
+{"hex":"11 00 44 03 07 00 49 52 20 54 78 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 7, value: ModeInformationValue.name(\"IR Tx\")))","time":13.976}
+{"hex":"06 00 22 03 07 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 7, type: ModeInformationType.rawRange))","time":13.976}
+{"hex":"0E 00 44 03 07 01 00 00 00 00 00 FF 7F 47","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 7, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 65535.0))))","time":14.037}
+{"hex":"06 00 22 03 07 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 7, type: ModeInformationType.percentRange))","time":14.038}
+{"hex":"0E 00 44 03 07 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 7, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":14.096}
+{"hex":"06 00 22 03 07 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 7, type: ModeInformationType.siRange))","time":14.096}
+{"hex":"0E 00 44 03 07 03 00 00 00 00 00 FF 7F 47","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 7, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 65535.0))))","time":14.156}
+{"hex":"06 00 22 03 07 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 7, type: ModeInformationType.symbol))","time":14.156}
+{"hex":"0A 00 44 03 07 04 4E 2F 41 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 7, value: ModeInformationValue.symbol(\"N/A\")))","time":14.216}
+{"hex":"06 00 22 03 07 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 7, type: ModeInformationType.mapping))","time":14.216}
+{"hex":"08 00 44 03 07 05 00 04","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 7, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 4))))","time":14.276}
+{"hex":"06 00 22 03 07 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 7, type: ModeInformationType.valueFormat))","time":14.276}
+{"hex":"0A 00 44 03 07 80 01 01 05 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 7, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int16, figures: 5, decimals: 0))))","time":14.336}
+{"hex":"06 00 22 03 08 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 8, type: ModeInformationType.name))","time":14.336}
+{"hex":"11 00 44 03 08 00 53 50 45 43 20 31 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 8, value: ModeInformationValue.name(\"SPEC 1\")))","time":14.396}
+{"hex":"06 00 22 03 08 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 8, type: ModeInformationType.rawRange))","time":14.396}
+{"hex":"0E 00 44 03 08 01 00 00 00 00 00 00 7F 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 8, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 255.0))))","time":14.455}
+{"hex":"06 00 22 03 08 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 8, type: ModeInformationType.percentRange))","time":14.455}
+{"hex":"0E 00 44 03 08 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 8, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":14.515}
+{"hex":"06 00 22 03 08 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 8, type: ModeInformationType.siRange))","time":14.516}
+{"hex":"0E 00 44 03 08 03 00 00 00 00 00 00 7F 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 8, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 255.0))))","time":14.576}
+{"hex":"06 00 22 03 08 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 8, type: ModeInformationType.symbol))","time":14.576}
+{"hex":"0A 00 44 03 08 04 4E 2F 41 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 8, value: ModeInformationValue.symbol(\"N/A\")))","time":14.636}
+{"hex":"06 00 22 03 08 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 8, type: ModeInformationType.mapping))","time":14.636}
+{"hex":"08 00 44 03 08 05 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 8, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 0))))","time":14.696}
+{"hex":"06 00 22 03 08 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 8, type: ModeInformationType.valueFormat))","time":14.696}
+{"hex":"0A 00 44 03 08 80 04 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 8, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 4, type: DataSetType.int8, figures: 3, decimals: 0))))","time":14.755}
+{"hex":"06 00 22 03 09 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 9, type: ModeInformationType.name))","time":14.755}
+{"hex":"11 00 44 03 09 00 44 45 42 55 47 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 9, value: ModeInformationValue.name(\"DEBUG\")))","time":14.816}
+{"hex":"06 00 22 03 09 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 9, type: ModeInformationType.rawRange))","time":14.817}
+{"hex":"0E 00 44 03 09 01 00 00 00 00 00 C0 7F 44","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 9, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 1023.0))))","time":14.877}
+{"hex":"06 00 22 03 09 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 9, type: ModeInformationType.percentRange))","time":14.877}
+{"hex":"0E 00 44 03 09 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 9, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":14.935}
+{"hex":"06 00 22 03 09 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 9, type: ModeInformationType.siRange))","time":14.935}
+{"hex":"0E 00 44 03 09 03 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 9, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 10.0))))","time":14.996}
+{"hex":"06 00 22 03 09 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 9, type: ModeInformationType.symbol))","time":14.996}
+{"hex":"0A 00 44 03 09 04 4E 2F 41 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 9, value: ModeInformationValue.symbol(\"N/A\")))","time":15.056}
+{"hex":"06 00 22 03 09 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 9, type: ModeInformationType.mapping))","time":15.056}
+{"hex":"08 00 44 03 09 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 9, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":15.117}
+{"hex":"06 00 22 03 09 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 9, type: ModeInformationType.valueFormat))","time":15.117}
+{"hex":"0A 00 44 03 09 80 02 01 05 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 9, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 2, type: DataSetType.int16, figures: 5, decimals: 0))))","time":15.175}
+{"hex":"06 00 22 03 0A 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 10, type: ModeInformationType.name))","time":15.175}
+{"hex":"11 00 44 03 0A 00 43 41 4C 49 42 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 10, value: ModeInformationValue.name(\"CALIB\")))","time":15.236}
+{"hex":"06 00 22 03 0A 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 10, type: ModeInformationType.rawRange))","time":15.236}
+{"hex":"0E 00 44 03 0A 01 00 00 00 00 00 FF 7F 47","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 10, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 65535.0))))","time":15.296}
+{"hex":"06 00 22 03 0A 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 10, type: ModeInformationType.percentRange))","time":15.296}
+{"hex":"0E 00 44 03 0A 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 10, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":15.355}
+{"hex":"06 00 22 03 0A 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 10, type: ModeInformationType.siRange))","time":15.355}
+{"hex":"0E 00 44 03 0A 03 00 00 00 00 00 FF 7F 47","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 10, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 65535.0))))","time":15.415}
+{"hex":"06 00 22 03 0A 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 10, type: ModeInformationType.symbol))","time":15.416}
+{"hex":"0A 00 44 03 0A 04 4E 2F 41 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 10, value: ModeInformationValue.symbol(\"N/A\")))","time":15.474}
+{"hex":"06 00 22 03 0A 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 10, type: ModeInformationType.mapping))","time":15.474}
+{"hex":"08 00 44 03 0A 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 10, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":15.537}
+{"hex":"06 00 22 03 0A 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x03, mode: 10, type: ModeInformationType.valueFormat))","time":15.537}
+{"hex":"0A 00 44 03 0A 80 08 01 05 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x03, mode: 10, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 8, type: DataSetType.int16, figures: 5, decimals: 0))))","time":15.596}
+{"hex":"05 00 21 10 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x10, type: PortInformationType.modeInfo))","time":15.597}
+{"hex":"0B 00 43 10 01 07 03 06 00 07 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x10, capabilities: PortCapabilities(rawValue: 7), modeCount: 3, inputModes: [1, 2], outputModes: [0, 1, 2]))","time":15.656}
+{"hex":"05 00 21 10 02","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x10, type: PortInformationType.possibleModeCombinations))","time":15.656}
+{"hex":"07 00 43 10 02 06 00","kind":"received","text":"portInformation(PortInformation.possibleModeCombinations(port: 0x10, [[1, 2]]))","time":15.716}
+{"hex":"06 00 22 10 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 0, type: ModeInformationType.name))","time":15.717}
+{"hex":"11 00 44 10 00 00 50 4F 57 45 52 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 0, value: ModeInformationValue.name(\"POWER\")))","time":15.776}
+{"hex":"06 00 22 10 00 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 0, type: ModeInformationType.rawRange))","time":15.776}
+{"hex":"0E 00 44 10 00 01 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 0, value: ModeInformationValue.rawRange(ValueRange(min: -100.0, max: 100.0))))","time":15.836}
+{"hex":"06 00 22 10 00 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 0, type: ModeInformationType.percentRange))","time":15.836}
+{"hex":"0E 00 44 10 00 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 0, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":15.896}
+{"hex":"06 00 22 10 00 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 0, type: ModeInformationType.siRange))","time":15.896}
+{"hex":"0E 00 44 10 00 03 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 0, value: ModeInformationValue.siRange(ValueRange(min: -100.0, max: 100.0))))","time":15.956}
+{"hex":"06 00 22 10 00 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 0, type: ModeInformationType.symbol))","time":15.956}
+{"hex":"0A 00 44 10 00 04 50 43 54 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 0, value: ModeInformationValue.symbol(\"PCT\")))","time":16.018}
+{"hex":"06 00 22 10 00 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 0, type: ModeInformationType.mapping))","time":16.018}
+{"hex":"08 00 44 10 00 05 00 10","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 0, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 16))))","time":16.075}
+{"hex":"06 00 22 10 00 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 0, type: ModeInformationType.valueFormat))","time":16.075}
+{"hex":"0A 00 44 10 00 80 01 00 01 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 0, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 1, decimals: 0))))","time":16.135}
+{"hex":"06 00 22 10 01 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 1, type: ModeInformationType.name))","time":16.135}
+{"hex":"11 00 44 10 01 00 53 50 45 45 44 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 1, value: ModeInformationValue.name(\"SPEED\")))","time":16.195}
+{"hex":"06 00 22 10 01 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 1, type: ModeInformationType.rawRange))","time":16.195}
+{"hex":"0E 00 44 10 01 01 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 1, value: ModeInformationValue.rawRange(ValueRange(min: -100.0, max: 100.0))))","time":16.256}
+{"hex":"06 00 22 10 01 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 1, type: ModeInformationType.percentRange))","time":16.256}
+{"hex":"0E 00 44 10 01 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 1, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":16.315}
+{"hex":"06 00 22 10 01 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 1, type: ModeInformationType.siRange))","time":16.315}
+{"hex":"0E 00 44 10 01 03 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 1, value: ModeInformationValue.siRange(ValueRange(min: -100.0, max: 100.0))))","time":16.376}
+{"hex":"06 00 22 10 01 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 1, type: ModeInformationType.symbol))","time":16.376}
+{"hex":"0A 00 44 10 01 04 50 43 54 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 1, value: ModeInformationValue.symbol(\"PCT\")))","time":16.436}
+{"hex":"06 00 22 10 01 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 1, type: ModeInformationType.mapping))","time":16.436}
+{"hex":"08 00 44 10 01 05 10 10","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 1, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 16))))","time":16.496}
+{"hex":"06 00 22 10 01 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 1, type: ModeInformationType.valueFormat))","time":16.496}
+{"hex":"0A 00 44 10 01 80 01 00 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 1, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 4, decimals: 0))))","time":16.556}
+{"hex":"06 00 22 10 02 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 2, type: ModeInformationType.name))","time":16.556}
+{"hex":"11 00 44 10 02 00 50 4F 53 00 00 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 2, value: ModeInformationValue.name(\"POS\")))","time":16.616}
+{"hex":"06 00 22 10 02 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 2, type: ModeInformationType.rawRange))","time":16.617}
+{"hex":"0E 00 44 10 02 01 00 00 B4 C3 00 00 B4 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 2, value: ModeInformationValue.rawRange(ValueRange(min: -360.0, max: 360.0))))","time":16.676}
+{"hex":"06 00 22 10 02 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 2, type: ModeInformationType.percentRange))","time":16.676}
+{"hex":"0E 00 44 10 02 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 2, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":16.734}
+{"hex":"06 00 22 10 02 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 2, type: ModeInformationType.siRange))","time":16.734}
+{"hex":"0E 00 44 10 02 03 00 00 B4 C3 00 00 B4 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 2, value: ModeInformationValue.siRange(ValueRange(min: -360.0, max: 360.0))))","time":16.796}
+{"hex":"06 00 22 10 02 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 2, type: ModeInformationType.symbol))","time":16.796}
+{"hex":"0A 00 44 10 02 04 44 45 47 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 2, value: ModeInformationValue.symbol(\"DEG\")))","time":16.856}
+{"hex":"06 00 22 10 02 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 2, type: ModeInformationType.mapping))","time":16.856}
+{"hex":"08 00 44 10 02 05 08 08","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 2, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 8), output: ModeMapping(rawValue: 8))))","time":16.915}
+{"hex":"06 00 22 10 02 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x10, mode: 2, type: ModeInformationType.valueFormat))","time":16.916}
+{"hex":"0A 00 44 10 02 80 01 02 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x10, mode: 2, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int32, figures: 4, decimals: 0))))","time":16.975}
+{"hex":"05 00 21 32 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x32, type: PortInformationType.modeInfo))","time":16.976}
+{"hex":"0B 00 43 32 01 01 02 00 00 03 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x32, capabilities: PortCapabilities(rawValue: 1), modeCount: 2, inputModes: [], outputModes: [0, 1]))","time":17.036}
+{"hex":"06 00 22 32 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 0, type: ModeInformationType.name))","time":17.036}
+{"hex":"11 00 44 32 00 00 43 4F 4C 20 4F 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 0, value: ModeInformationValue.name(\"COL O\")))","time":17.095}
+{"hex":"06 00 22 32 00 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 0, type: ModeInformationType.rawRange))","time":17.095}
+{"hex":"0E 00 44 32 00 01 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 0, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 10.0))))","time":17.155}
+{"hex":"06 00 22 32 00 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 0, type: ModeInformationType.percentRange))","time":17.155}
+{"hex":"0E 00 44 32 00 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 0, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":17.215}
+{"hex":"06 00 22 32 00 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 0, type: ModeInformationType.siRange))","time":17.215}
+{"hex":"0E 00 44 32 00 03 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 0, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 10.0))))","time":17.277}
+{"hex":"06 00 22 32 00 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 0, type: ModeInformationType.symbol))","time":17.278}
+{"hex":"0A 00 44 32 00 04 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 0, value: ModeInformationValue.symbol(\"\")))","time":17.335}
+{"hex":"06 00 22 32 00 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 0, type: ModeInformationType.mapping))","time":17.335}
+{"hex":"08 00 44 32 00 05 00 44","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 0, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 68))))","time":17.395}
+{"hex":"06 00 22 32 00 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 0, type: ModeInformationType.valueFormat))","time":17.395}
+{"hex":"0A 00 44 32 00 80 01 00 01 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 0, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 1, decimals: 0))))","time":17.456}
+{"hex":"06 00 22 32 01 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 1, type: ModeInformationType.name))","time":17.456}
+{"hex":"11 00 44 32 01 00 52 47 42 20 4F 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 1, value: ModeInformationValue.name(\"RGB O\")))","time":17.515}
+{"hex":"06 00 22 32 01 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 1, type: ModeInformationType.rawRange))","time":17.516}
+{"hex":"0E 00 44 32 01 01 00 00 00 00 00 00 7F 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 1, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 255.0))))","time":17.575}
+{"hex":"06 00 22 32 01 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 1, type: ModeInformationType.percentRange))","time":17.576}
+{"hex":"0E 00 44 32 01 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 1, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":17.636}
+{"hex":"06 00 22 32 01 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 1, type: ModeInformationType.siRange))","time":17.636}
+{"hex":"0E 00 44 32 01 03 00 00 00 00 00 00 7F 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 1, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 255.0))))","time":17.696}
+{"hex":"06 00 22 32 01 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 1, type: ModeInformationType.symbol))","time":17.696}
+{"hex":"0A 00 44 32 01 04 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 1, value: ModeInformationValue.symbol(\"\")))","time":17.755}
+{"hex":"06 00 22 32 01 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 1, type: ModeInformationType.mapping))","time":17.755}
+{"hex":"08 00 44 32 01 05 00 10","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 1, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 16))))","time":17.816}
+{"hex":"06 00 22 32 01 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x32, mode: 1, type: ModeInformationType.valueFormat))","time":17.816}
+{"hex":"0A 00 44 32 01 80 03 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x32, mode: 1, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 3, type: DataSetType.int8, figures: 3, decimals: 0))))","time":17.876}
+{"hex":"05 00 21 3A 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3A, type: PortInformationType.modeInfo))","time":17.876}
+{"hex":"0B 00 43 3A 01 06 08 FF 00 00 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x3A, capabilities: PortCapabilities(rawValue: 6), modeCount: 8, inputModes: [0, 1, 2, 3, 4, 5, 6, 7], outputModes: []))","time":17.934}
+{"hex":"05 00 21 3A 02","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3A, type: PortInformationType.possibleModeCombinations))","time":17.934}
+{"hex":"07 00 43 3A 02 1F 00","kind":"received","text":"portInformation(PortInformation.possibleModeCombinations(port: 0x3A, [[0, 1, 2, 3, 4]]))","time":17.995}
+{"hex":"06 00 22 3A 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 0, type: ModeInformationType.name))","time":17.995}
+{"hex":"11 00 44 3A 00 00 41 4E 47 4C 45 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 0, value: ModeInformationValue.name(\"ANGLE\")))","time":18.055}
+{"hex":"06 00 22 3A 00 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 0, type: ModeInformationType.rawRange))","time":18.056}
+{"hex":"0E 00 44 3A 00 01 00 00 B4 C2 00 00 B4 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 0, value: ModeInformationValue.rawRange(ValueRange(min: -90.0, max: 90.0))))","time":18.116}
+{"hex":"06 00 22 3A 00 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 0, type: ModeInformationType.percentRange))","time":18.116}
+{"hex":"0E 00 44 3A 00 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 0, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":18.177}
+{"hex":"06 00 22 3A 00 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 0, type: ModeInformationType.siRange))","time":18.178}
+{"hex":"0E 00 44 3A 00 03 00 00 B4 C2 00 00 B4 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 0, value: ModeInformationValue.siRange(ValueRange(min: -90.0, max: 90.0))))","time":18.235}
+{"hex":"06 00 22 3A 00 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 0, type: ModeInformationType.symbol))","time":18.236}
+{"hex":"0A 00 44 3A 00 04 44 45 47 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 0, value: ModeInformationValue.symbol(\"DEG\")))","time":18.295}
+{"hex":"06 00 22 3A 00 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 0, type: ModeInformationType.mapping))","time":18.295}
+{"hex":"08 00 44 3A 00 05 50 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 0, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 80), output: ModeMapping(rawValue: 0))))","time":18.355}
+{"hex":"06 00 22 3A 00 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 0, type: ModeInformationType.valueFormat))","time":18.355}
+{"hex":"0A 00 44 3A 00 80 02 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 0, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 2, type: DataSetType.int8, figures: 3, decimals: 0))))","time":18.416}
+{"hex":"06 00 22 3A 01 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 1, type: ModeInformationType.name))","time":18.416}
+{"hex":"11 00 44 3A 01 00 54 49 4C 54 00 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 1, value: ModeInformationValue.name(\"TILT\")))","time":18.477}
+{"hex":"06 00 22 3A 01 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 1, type: ModeInformationType.rawRange))","time":18.478}
+{"hex":"0E 00 44 3A 01 01 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 1, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 10.0))))","time":18.535}
+{"hex":"06 00 22 3A 01 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 1, type: ModeInformationType.percentRange))","time":18.535}
+{"hex":"0E 00 44 3A 01 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 1, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":18.595}
+{"hex":"06 00 22 3A 01 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 1, type: ModeInformationType.siRange))","time":18.595}
+{"hex":"0E 00 44 3A 01 03 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 1, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 10.0))))","time":18.655}
+{"hex":"06 00 22 3A 01 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 1, type: ModeInformationType.symbol))","time":18.656}
+{"hex":"0A 00 44 3A 01 04 44 49 52 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 1, value: ModeInformationValue.symbol(\"DIR\")))","time":18.715}
+{"hex":"06 00 22 3A 01 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 1, type: ModeInformationType.mapping))","time":18.716}
+{"hex":"08 00 44 3A 01 05 44 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 1, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 68), output: ModeMapping(rawValue: 0))))","time":18.777}
+{"hex":"06 00 22 3A 01 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 1, type: ModeInformationType.valueFormat))","time":18.778}
+{"hex":"0A 00 44 3A 01 80 01 00 01 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 1, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 1, decimals: 0))))","time":18.835}
+{"hex":"06 00 22 3A 02 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 2, type: ModeInformationType.name))","time":18.836}
+{"hex":"11 00 44 3A 02 00 4F 52 49 4E 54 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 2, value: ModeInformationValue.name(\"ORINT\")))","time":18.895}
+{"hex":"06 00 22 3A 02 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 2, type: ModeInformationType.rawRange))","time":18.896}
+{"hex":"0E 00 44 3A 02 01 00 00 00 00 00 00 A0 40","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 2, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 5.0))))","time":18.956}
+{"hex":"06 00 22 3A 02 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 2, type: ModeInformationType.percentRange))","time":18.956}
+{"hex":"0E 00 44 3A 02 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 2, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":19.015}
+{"hex":"06 00 22 3A 02 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 2, type: ModeInformationType.siRange))","time":19.016}
+{"hex":"0E 00 44 3A 02 03 00 00 00 00 00 00 A0 40","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 2, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 5.0))))","time":19.075}
+{"hex":"06 00 22 3A 02 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 2, type: ModeInformationType.symbol))","time":19.075}
+{"hex":"0A 00 44 3A 02 04 44 49 52 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 2, value: ModeInformationValue.symbol(\"DIR\")))","time":19.135}
+{"hex":"06 00 22 3A 02 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 2, type: ModeInformationType.mapping))","time":19.135}
+{"hex":"08 00 44 3A 02 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 2, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":19.195}
+{"hex":"06 00 22 3A 02 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 2, type: ModeInformationType.valueFormat))","time":19.195}
+{"hex":"0A 00 44 3A 02 80 01 00 01 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 2, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 1, decimals: 0))))","time":19.255}
+{"hex":"06 00 22 3A 03 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 3, type: ModeInformationType.name))","time":19.255}
+{"hex":"11 00 44 3A 03 00 49 4D 50 43 54 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 3, value: ModeInformationValue.name(\"IMPCT\")))","time":19.315}
+{"hex":"06 00 22 3A 03 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 3, type: ModeInformationType.rawRange))","time":19.316}
+{"hex":"0E 00 44 3A 03 01 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 3, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 100.0))))","time":19.375}
+{"hex":"06 00 22 3A 03 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 3, type: ModeInformationType.percentRange))","time":19.375}
+{"hex":"0E 00 44 3A 03 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 3, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":19.438}
+{"hex":"06 00 22 3A 03 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 3, type: ModeInformationType.siRange))","time":19.438}
+{"hex":"0E 00 44 3A 03 03 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 3, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 100.0))))","time":19.495}
+{"hex":"06 00 22 3A 03 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 3, type: ModeInformationType.symbol))","time":19.496}
+{"hex":"0A 00 44 3A 03 04 49 4D 50 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 3, value: ModeInformationValue.symbol(\"IMP\")))","time":19.555}
+{"hex":"06 00 22 3A 03 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 3, type: ModeInformationType.mapping))","time":19.555}
+{"hex":"08 00 44 3A 03 05 08 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 3, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 8), output: ModeMapping(rawValue: 0))))","time":19.615}
+{"hex":"06 00 22 3A 03 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 3, type: ModeInformationType.valueFormat))","time":19.616}
+{"hex":"0A 00 44 3A 03 80 01 02 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 3, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int32, figures: 4, decimals: 0))))","time":19.674}
+{"hex":"06 00 22 3A 04 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 4, type: ModeInformationType.name))","time":19.674}
+{"hex":"11 00 44 3A 04 00 41 43 43 45 4C 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 4, value: ModeInformationValue.name(\"ACCEL\")))","time":19.735}
+{"hex":"06 00 22 3A 04 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 4, type: ModeInformationType.rawRange))","time":19.735}
+{"hex":"0E 00 44 3A 04 01 00 00 82 C2 00 00 82 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 4, value: ModeInformationValue.rawRange(ValueRange(min: -65.0, max: 65.0))))","time":19.795}
+{"hex":"06 00 22 3A 04 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 4, type: ModeInformationType.percentRange))","time":19.795}
+{"hex":"0E 00 44 3A 04 02 00 00 C8 C2 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 4, value: ModeInformationValue.percentRange(ValueRange(min: -100.0, max: 100.0))))","time":19.855}
+{"hex":"06 00 22 3A 04 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 4, type: ModeInformationType.siRange))","time":19.855}
+{"hex":"0E 00 44 3A 04 03 00 00 82 C2 00 00 82 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 4, value: ModeInformationValue.siRange(ValueRange(min: -65.0, max: 65.0))))","time":19.915}
+{"hex":"06 00 22 3A 04 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 4, type: ModeInformationType.symbol))","time":19.915}
+{"hex":"0A 00 44 3A 04 04 41 43 43 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 4, value: ModeInformationValue.symbol(\"ACC\")))","time":19.975}
+{"hex":"06 00 22 3A 04 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 4, type: ModeInformationType.mapping))","time":19.975}
+{"hex":"08 00 44 3A 04 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 4, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":20.035}
+{"hex":"06 00 22 3A 04 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 4, type: ModeInformationType.valueFormat))","time":20.035}
+{"hex":"0A 00 44 3A 04 80 03 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 4, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 3, type: DataSetType.int8, figures: 3, decimals: 0))))","time":20.095}
+{"hex":"06 00 22 3A 05 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 5, type: ModeInformationType.name))","time":20.095}
+{"hex":"11 00 44 3A 05 00 4F 52 5F 43 46 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 5, value: ModeInformationValue.name(\"OR_CF\")))","time":20.155}
+{"hex":"06 00 22 3A 05 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 5, type: ModeInformationType.rawRange))","time":20.155}
+{"hex":"0E 00 44 3A 05 01 00 00 00 00 00 00 C0 40","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 5, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 6.0))))","time":20.216}
+{"hex":"06 00 22 3A 05 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 5, type: ModeInformationType.percentRange))","time":20.216}
+{"hex":"0E 00 44 3A 05 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 5, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":20.277}
+{"hex":"06 00 22 3A 05 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 5, type: ModeInformationType.siRange))","time":20.277}
+{"hex":"0E 00 44 3A 05 03 00 00 00 00 00 00 C0 40","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 5, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 6.0))))","time":20.335}
+{"hex":"06 00 22 3A 05 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 5, type: ModeInformationType.symbol))","time":20.335}
+{"hex":"0A 00 44 3A 05 04 53 49 44 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 5, value: ModeInformationValue.symbol(\"SID\")))","time":20.395}
+{"hex":"06 00 22 3A 05 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 5, type: ModeInformationType.mapping))","time":20.395}
+{"hex":"08 00 44 3A 05 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 5, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":20.455}
+{"hex":"06 00 22 3A 05 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 5, type: ModeInformationType.valueFormat))","time":20.455}
+{"hex":"0A 00 44 3A 05 80 01 00 01 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 5, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 1, decimals: 0))))","time":20.515}
+{"hex":"06 00 22 3A 06 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 6, type: ModeInformationType.name))","time":20.516}
+{"hex":"11 00 44 3A 06 00 49 4D 5F 43 46 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 6, value: ModeInformationValue.name(\"IM_CF\")))","time":20.575}
+{"hex":"06 00 22 3A 06 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 6, type: ModeInformationType.rawRange))","time":20.575}
+{"hex":"0E 00 44 3A 06 01 00 00 00 00 00 00 7F 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 6, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 255.0))))","time":20.635}
+{"hex":"06 00 22 3A 06 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 6, type: ModeInformationType.percentRange))","time":20.635}
+{"hex":"0E 00 44 3A 06 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 6, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":20.695}
+{"hex":"06 00 22 3A 06 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 6, type: ModeInformationType.siRange))","time":20.695}
+{"hex":"0E 00 44 3A 06 03 00 00 00 00 00 00 7F 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 6, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 255.0))))","time":20.755}
+{"hex":"06 00 22 3A 06 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 6, type: ModeInformationType.symbol))","time":20.755}
+{"hex":"0A 00 44 3A 06 04 53 45 4E 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 6, value: ModeInformationValue.symbol(\"SEN\")))","time":20.815}
+{"hex":"06 00 22 3A 06 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 6, type: ModeInformationType.mapping))","time":20.815}
+{"hex":"08 00 44 3A 06 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 6, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":20.877}
+{"hex":"06 00 22 3A 06 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 6, type: ModeInformationType.valueFormat))","time":20.877}
+{"hex":"0A 00 44 3A 06 80 02 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 6, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 2, type: DataSetType.int8, figures: 3, decimals: 0))))","time":20.937}
+{"hex":"06 00 22 3A 07 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 7, type: ModeInformationType.name))","time":20.937}
+{"hex":"11 00 44 3A 07 00 43 41 4C 49 42 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 7, value: ModeInformationValue.name(\"CALIB\")))","time":20.995}
+{"hex":"06 00 22 3A 07 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 7, type: ModeInformationType.rawRange))","time":20.995}
+{"hex":"0E 00 44 3A 07 01 00 00 00 00 00 00 7F 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 7, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 255.0))))","time":21.055}
+{"hex":"06 00 22 3A 07 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 7, type: ModeInformationType.percentRange))","time":21.055}
+{"hex":"0E 00 44 3A 07 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 7, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":21.115}
+{"hex":"06 00 22 3A 07 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 7, type: ModeInformationType.siRange))","time":21.116}
+{"hex":"0E 00 44 3A 07 03 00 00 00 00 00 00 7F 43","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 7, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 255.0))))","time":21.177}
+{"hex":"06 00 22 3A 07 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 7, type: ModeInformationType.symbol))","time":21.178}
+{"hex":"0A 00 44 3A 07 04 43 41 4C 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 7, value: ModeInformationValue.symbol(\"CAL\")))","time":21.235}
+{"hex":"06 00 22 3A 07 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 7, type: ModeInformationType.mapping))","time":21.235}
+{"hex":"08 00 44 3A 07 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 7, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":21.297}
+{"hex":"06 00 22 3A 07 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3A, mode: 7, type: ModeInformationType.valueFormat))","time":21.297}
+{"hex":"0A 00 44 3A 07 80 03 00 03 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3A, mode: 7, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 3, type: DataSetType.int8, figures: 3, decimals: 0))))","time":21.355}
+{"hex":"05 00 21 3B 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3B, type: PortInformationType.modeInfo))","time":21.357}
+{"hex":"0B 00 43 3B 01 02 02 03 00 00 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x3B, capabilities: PortCapabilities(rawValue: 2), modeCount: 2, inputModes: [0, 1], outputModes: []))","time":21.415}
+{"hex":"06 00 22 3B 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 0, type: ModeInformationType.name))","time":21.415}
+{"hex":"11 00 44 3B 00 00 43 55 52 20 4C 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 0, value: ModeInformationValue.name(\"CUR L\")))","time":21.476}
+{"hex":"06 00 22 3B 00 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 0, type: ModeInformationType.rawRange))","time":21.477}
+{"hex":"0E 00 44 3B 00 01 00 00 00 00 00 F0 7F 45","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 0, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 4095.0))))","time":21.535}
+{"hex":"06 00 22 3B 00 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 0, type: ModeInformationType.percentRange))","time":21.535}
+{"hex":"0E 00 44 3B 00 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 0, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":21.595}
+{"hex":"06 00 22 3B 00 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 0, type: ModeInformationType.siRange))","time":21.595}
+{"hex":"0E 00 44 3B 00 03 00 00 00 00 00 C0 18 45","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 0, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 2444.0))))","time":21.655}
+{"hex":"06 00 22 3B 00 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 0, type: ModeInformationType.symbol))","time":21.655}
+{"hex":"0A 00 44 3B 00 04 6D 41 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 0, value: ModeInformationValue.symbol(\"mA\")))","time":21.715}
+{"hex":"06 00 22 3B 00 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 0, type: ModeInformationType.mapping))","time":21.716}
+{"hex":"08 00 44 3B 00 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 0, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":21.777}
+{"hex":"06 00 22 3B 00 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 0, type: ModeInformationType.valueFormat))","time":21.777}
+{"hex":"0A 00 44 3B 00 80 01 01 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 0, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int16, figures: 4, decimals: 0))))","time":21.835}
+{"hex":"06 00 22 3B 01 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 1, type: ModeInformationType.name))","time":21.835}
+{"hex":"11 00 44 3B 01 00 43 55 52 20 53 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 1, value: ModeInformationValue.name(\"CUR S\")))","time":21.895}
+{"hex":"06 00 22 3B 01 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 1, type: ModeInformationType.rawRange))","time":21.896}
+{"hex":"0E 00 44 3B 01 01 00 00 00 00 00 F0 7F 45","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 1, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 4095.0))))","time":21.957}
+{"hex":"06 00 22 3B 01 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 1, type: ModeInformationType.percentRange))","time":21.957}
+{"hex":"0E 00 44 3B 01 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 1, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":22.015}
+{"hex":"06 00 22 3B 01 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 1, type: ModeInformationType.siRange))","time":22.016}
+{"hex":"0E 00 44 3B 01 03 00 00 00 00 00 C0 18 45","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 1, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 2444.0))))","time":22.077}
+{"hex":"06 00 22 3B 01 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 1, type: ModeInformationType.symbol))","time":22.077}
+{"hex":"0A 00 44 3B 01 04 6D 41 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 1, value: ModeInformationValue.symbol(\"mA\")))","time":22.135}
+{"hex":"06 00 22 3B 01 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 1, type: ModeInformationType.mapping))","time":22.135}
+{"hex":"08 00 44 3B 01 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 1, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":22.195}
+{"hex":"06 00 22 3B 01 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3B, mode: 1, type: ModeInformationType.valueFormat))","time":22.195}
+{"hex":"0A 00 44 3B 01 80 01 01 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3B, mode: 1, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int16, figures: 4, decimals: 0))))","time":22.255}
+{"hex":"05 00 21 3C 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3C, type: PortInformationType.modeInfo))","time":22.256}
+{"hex":"0B 00 43 3C 01 02 02 03 00 00 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x3C, capabilities: PortCapabilities(rawValue: 2), modeCount: 2, inputModes: [0, 1], outputModes: []))","time":22.316}
+{"hex":"06 00 22 3C 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.name))","time":22.316}
+{"hex":"11 00 44 3C 00 00 56 4C 54 20 4C 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.name(\"VLT L\")))","time":22.375}
+{"hex":"06 00 22 3C 00 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.rawRange))","time":22.375}
+{"hex":"0E 00 44 3C 00 01 00 00 00 00 00 50 73 45","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 3893.0))))","time":22.435}
+{"hex":"06 00 22 3C 00 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.percentRange))","time":22.435}
+{"hex":"0E 00 44 3C 00 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":22.495}
+{"hex":"06 00 22 3C 00 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.siRange))","time":22.495}
+{"hex":"0E 00 44 3C 00 03 00 00 00 00 00 00 16 46","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 9600.0))))","time":22.554}
+{"hex":"06 00 22 3C 00 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.symbol))","time":22.554}
+{"hex":"0A 00 44 3C 00 04 6D 56 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.symbol(\"mV\")))","time":22.615}
+{"hex":"06 00 22 3C 00 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.mapping))","time":22.616}
+{"hex":"08 00 44 3C 00 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":22.675}
+{"hex":"06 00 22 3C 00 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.valueFormat))","time":22.675}
+{"hex":"0A 00 44 3C 00 80 01 01 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int16, figures: 4, decimals: 0))))","time":22.735}
+{"hex":"06 00 22 3C 01 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 1, type: ModeInformationType.name))","time":22.735}
+{"hex":"11 00 44 3C 01 00 56 4C 54 20 53 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 1, value: ModeInformationValue.name(\"VLT S\")))","time":22.795}
+{"hex":"06 00 22 3C 01 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 1, type: ModeInformationType.rawRange))","time":22.795}
+{"hex":"0E 00 44 3C 01 01 00 00 00 00 00 50 73 45","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 1, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 3893.0))))","time":22.855}
+{"hex":"06 00 22 3C 01 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 1, type: ModeInformationType.percentRange))","time":22.855}
+{"hex":"0E 00 44 3C 01 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 1, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":22.915}
+{"hex":"06 00 22 3C 01 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 1, type: ModeInformationType.siRange))","time":22.916}
+{"hex":"0E 00 44 3C 01 03 00 00 00 00 00 00 16 46","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 1, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 9600.0))))","time":22.975}
+{"hex":"06 00 22 3C 01 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 1, type: ModeInformationType.symbol))","time":22.975}
+{"hex":"0A 00 44 3C 01 04 6D 56 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 1, value: ModeInformationValue.symbol(\"mV\")))","time":23.035}
+{"hex":"06 00 22 3C 01 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 1, type: ModeInformationType.mapping))","time":23.035}
+{"hex":"08 00 44 3C 01 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 1, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":23.095}
+{"hex":"06 00 22 3C 01 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 1, type: ModeInformationType.valueFormat))","time":23.095}
+{"hex":"0A 00 44 3C 01 80 01 01 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 1, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int16, figures: 4, decimals: 0))))","time":23.154}
+{"hex":"05 00 21 46 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x46, type: PortInformationType.modeInfo))","time":23.155}
+{"hex":"0B 00 43 46 01 04 03 00 00 00 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x46, capabilities: PortCapabilities(rawValue: 4), modeCount: 3, inputModes: [], outputModes: []))","time":23.216}
+{"hex":"05 00 21 46 02","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x46, type: PortInformationType.possibleModeCombinations))","time":23.216}
+{"hex":"07 00 43 46 02 07 00","kind":"received","text":"portInformation(PortInformation.possibleModeCombinations(port: 0x46, [[0, 1, 2]]))","time":23.275}
+{"hex":"06 00 22 46 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 0, type: ModeInformationType.name))","time":23.275}
+{"hex":"11 00 44 46 00 00 54 52 49 47 47 45 52 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 0, value: ModeInformationValue.name(\"TRIGGER\")))","time":23.335}
+{"hex":"06 00 22 46 00 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 0, type: ModeInformationType.rawRange))","time":23.335}
+{"hex":"0E 00 44 46 00 01 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 0, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 10.0))))","time":23.395}
+{"hex":"06 00 22 46 00 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 0, type: ModeInformationType.percentRange))","time":23.395}
+{"hex":"0E 00 44 46 00 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 0, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":23.455}
+{"hex":"06 00 22 46 00 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 0, type: ModeInformationType.siRange))","time":23.455}
+{"hex":"0E 00 44 46 00 03 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 0, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 10.0))))","time":23.515}
+{"hex":"06 00 22 46 00 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 0, type: ModeInformationType.symbol))","time":23.516}
+{"hex":"0A 00 44 46 00 04 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 0, value: ModeInformationValue.symbol(\"\")))","time":23.577}
+{"hex":"06 00 22 46 00 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 0, type: ModeInformationType.mapping))","time":23.577}
+{"hex":"08 00 44 46 00 05 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 0, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 0))))","time":23.635}
+{"hex":"06 00 22 46 00 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 0, type: ModeInformationType.valueFormat))","time":23.636}
+{"hex":"0A 00 44 46 00 80 01 00 01 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 0, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 1, decimals: 0))))","time":23.695}
+{"hex":"06 00 22 46 01 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 1, type: ModeInformationType.name))","time":23.695}
+{"hex":"11 00 44 46 01 00 43 41 4E 56 41 53 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 1, value: ModeInformationValue.name(\"CANVAS\")))","time":23.755}
+{"hex":"06 00 22 46 01 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 1, type: ModeInformationType.rawRange))","time":23.755}
+{"hex":"0E 00 44 46 01 01 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 1, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 10.0))))","time":23.815}
+{"hex":"06 00 22 46 01 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 1, type: ModeInformationType.percentRange))","time":23.816}
+{"hex":"0E 00 44 46 01 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 1, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":23.875}
+{"hex":"06 00 22 46 01 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 1, type: ModeInformationType.siRange))","time":23.875}
+{"hex":"0E 00 44 46 01 03 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 1, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 10.0))))","time":23.936}
+{"hex":"06 00 22 46 01 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 1, type: ModeInformationType.symbol))","time":23.936}
+{"hex":"0A 00 44 46 01 04 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 1, value: ModeInformationValue.symbol(\"\")))","time":23.995}
+{"hex":"06 00 22 46 01 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 1, type: ModeInformationType.mapping))","time":23.995}
+{"hex":"08 00 44 46 01 05 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 1, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 0))))","time":24.055}
+{"hex":"06 00 22 46 01 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 1, type: ModeInformationType.valueFormat))","time":24.055}
+{"hex":"0A 00 44 46 01 80 01 00 01 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 1, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int8, figures: 1, decimals: 0))))","time":24.116}
+{"hex":"06 00 22 46 02 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 2, type: ModeInformationType.name))","time":24.116}
+{"hex":"11 00 44 46 02 00 56 41 52 00 00 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 2, value: ModeInformationValue.name(\"VAR\")))","time":24.175}
+{"hex":"06 00 22 46 02 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 2, type: ModeInformationType.rawRange))","time":24.175}
+{"hex":"0E 00 44 46 02 01 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 2, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 10.0))))","time":24.235}
+{"hex":"06 00 22 46 02 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 2, type: ModeInformationType.percentRange))","time":24.235}
+{"hex":"0E 00 44 46 02 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 2, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":24.297}
+{"hex":"06 00 22 46 02 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 2, type: ModeInformationType.siRange))","time":24.297}
+{"hex":"0E 00 44 46 02 03 00 00 00 00 00 00 20 41","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 2, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 10.0))))","time":24.355}
+{"hex":"06 00 22 46 02 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 2, type: ModeInformationType.symbol))","time":24.355}
+{"hex":"0A 00 44 46 02 04 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 2, value: ModeInformationValue.symbol(\"\")))","time":24.416}
+{"hex":"06 00 22 46 02 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 2, type: ModeInformationType.mapping))","time":24.416}
+{"hex":"08 00 44 46 02 05 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 2, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 0), output: ModeMapping(rawValue: 0))))","time":24.475}
+{"hex":"06 00 22 46 02 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x46, mode: 2, type: ModeInformationType.valueFormat))","time":24.475}
+{"hex":"0A 00 44 46 02 80 01 02 01 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x46, mode: 2, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int32, figures: 1, decimals: 0))))","time":24.535}
+{"kind":"state","text":"disconnected: closed","time":24.536}
