@@ -19,6 +19,9 @@ public enum Message: Hashable, Sendable {
     case portValueCombined(PortValueCombined)
     case portInputFormatSingle(PortInputFormat)
     case portInputFormatCombined(PortInputFormatCombined)
+    case virtualPortSetup(VirtualPortSetup)
+    case portOutputCommand(PortOutputCommand)
+    case portOutputCommandFeedback(PortOutputCommandFeedback)
     case unknown(type: MessageType, payload: Data)
 
     public init(decoding data: Data) throws(LWPDecodingError) {
@@ -47,6 +50,10 @@ public enum Message: Hashable, Sendable {
         case .portValueCombined: self = .portValueCombined(try PortValueCombined(from: &reader))
         case .portInputFormatSingle: self = .portInputFormatSingle(try PortInputFormat(from: &reader))
         case .portInputFormatCombined: self = .portInputFormatCombined(try PortInputFormatCombined(from: &reader))
+        case .virtualPortSetup: self = .virtualPortSetup(try VirtualPortSetup(from: &reader))
+        case .portOutputCommand: self = .portOutputCommand(try PortOutputCommand(from: &reader))
+        case .portOutputCommandFeedback:
+            self = .portOutputCommandFeedback(try PortOutputCommandFeedback(from: &reader))
         default: self = .unknown(type: frame.type, payload: reader.rest())
         }
         try reader.finish()
@@ -69,6 +76,9 @@ public enum Message: Hashable, Sendable {
         case .portValueCombined: .portValueCombined
         case .portInputFormatSingle: .portInputFormatSingle
         case .portInputFormatCombined: .portInputFormatCombined
+        case .virtualPortSetup: .virtualPortSetup
+        case .portOutputCommand: .portOutputCommand
+        case .portOutputCommandFeedback: .portOutputCommandFeedback
         case .unknown(let type, _): type
         }
     }
@@ -91,6 +101,9 @@ public enum Message: Hashable, Sendable {
         case .portValueCombined(let message): message.encode(to: &payload)
         case .portInputFormatSingle(let message): message.encode(to: &payload)
         case .portInputFormatCombined(let message): message.encode(to: &payload)
+        case .virtualPortSetup(let message): message.encode(to: &payload)
+        case .portOutputCommand(let message): message.encode(to: &payload)
+        case .portOutputCommandFeedback(let message): message.encode(to: &payload)
         case .unknown(_, let bytes): payload = bytes
         }
         return Frame(type: type, payload: payload)

@@ -4,7 +4,8 @@ import LWPCodec
 private let versionOne = VersionNumber(rawValue: 0x1000_0000)
 
 let messageVectors: [Vector] =
-    attachedIOVectors + propertyVectors + actionAndAlertVectors + errorVectors + portVectors + unknownVectors
+    attachedIOVectors + propertyVectors + actionAndAlertVectors + errorVectors + portVectors + outputVectors
+    + unknownVectors
 
 private let attachedIOVectors: [Vector] = [
     Vector(
@@ -149,11 +150,5 @@ private let errorVectors: [Vector] = [
 ]
 
 private let unknownVectors: [Vector] = [
-    // StartPower: the second complete frame in the spec, with port 0x00 and power 0x32 filled in for its
-    // variables. Gets a type of its own in M4.
-    Vector(
-        [0x08, 0x00, 0x81, 0x00, 0x00, 0x51, 0x00, 0x32],
-        .unknown(type: .portOutputCommand, payload: Data([0x00, 0x00, 0x51, 0x00, 0x32])),
-        .spec("6.6.2"), isOpenEnded: true),
     Vector([0x03, 0x00, 0x77], .unknown(type: .unknown(0x77), payload: Data()), .derived("3.1")),
 ]
