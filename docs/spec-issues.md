@@ -40,6 +40,7 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A25 | 3.7.4 | The hub announces port **0x46** with type **0x0042**, which is not in the spec. Modes `TRIGGER`, `CANVAS`, `VAR`, neither input nor output (HW-1). Purpose unknown. | Not known to them | Report as `.unknown(0x42)`, never write to it | Not needed for Phase 1 |
 | A26 | 3.26 | One Port Value (Single) message may carry several ports, but the sizes needed to split it depend on their modes. | Not checked for this | Treat everything after the port ID as the value of that port; a wrong size then fails when reading it | Never seen in HW-1. Look for it whenever several ports report at once |
 | A27 | 3.20, 3.27 | A value request (0x21, type 0x00) in combined mode was answered with a complete 0x46 eight times, but once not at all within 160 ms, until a reset was sent (HW-2, motor A). | – | In combined mode, never wait for a reply to a value request; rely on notifications | Send several value requests in combined mode with 1 s between them, with and without changes in between |
+| A28 | 3.38.1, 4.2 | Feedback is a bit field, but the tables cover only some combinations. Not covered, for example: idle alone, or in progress together with completed while only one command is known. | Not checked for this | Take the bits literally and never report a command as completed without the completed bit (`PortCommandTracker`) | Look for unlisted combinations in all of HW-3 |
 
 ### Results of HW-1
 

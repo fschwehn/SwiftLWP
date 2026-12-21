@@ -1,0 +1,30 @@
+pause THE EXTERNAL MOTOR ON PORT C WILL MOVE, at up to 50 % power. Can it turn freely?
+0A 00 41 02 02 05 00 00 00 01
+0B 00 81 02 11 51 02 00 00 00 00
+wait 0.5
+# StartPower, StartSpeed
+08 00 81 02 11 51 00 1E
+wait 1
+08 00 81 02 11 51 00 7F
+wait 0.5
+09 00 81 02 11 07 E2 32 00
+wait 1
+09 00 81 02 11 07 00 32 00
+wait 1
+08 00 81 02 11 51 00 00
+wait 0.5
+
+# For time, for degrees, to a position
+0C 00 81 02 11 09 E8 03 1E 32 7F 00
+wait 2
+0E 00 81 02 11 0B 68 01 00 00 E2 32 7F 00
+wait 3
+0E 00 81 02 11 0D 00 00 00 00 1E 32 7F 00
+wait 4
+
+pause Hold the motor's axle or wheel so that it cannot turn, then press Return. It pushes for 5 seconds at up to 30 %.
+0E 00 81 02 11 0B 68 01 00 00 14 1E 7F 00
+wait 5
+08 00 81 02 11 51 00 00
+pause You can let go now.
+0A 00 41 02 02 05 00 00 00 00

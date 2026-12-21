@@ -1,0 +1,27 @@
+pause MOTOR A WILL PUSH AGAINST YOUR HAND, at up to 30 % power for 5 seconds at a time. Keep fingers away from gears. Ready?
+0A 00 41 00 02 05 00 00 00 01
+pause Hold the wheel on motor A so that it cannot turn, then press Return. Keep holding until you are asked to let go.
+# StartSpeedForDegrees, blocked (A6, D3)
+0E 00 81 00 11 0B 68 01 00 00 14 1E 7F 00
+wait 5
+08 00 81 00 11 51 00 00
+pause Let go, shake your hand. Then hold the wheel again and press Return.
+# StartSpeedForTime, blocked
+0C 00 81 00 11 09 D0 07 14 1E 7F 00
+wait 4
+08 00 81 00 11 51 00 00
+pause Let go. Then hold the wheel again and press Return.
+# StartSpeed, blocked
+09 00 81 00 11 07 14 1E 00
+wait 4
+08 00 81 00 11 51 00 00
+pause Let go. Then hold the wheel again and press Return.
+# StallEnableDisable (A18): the first movement again, with stall detection off
+08 00 81 00 11 54 00 00
+0E 00 81 00 11 0B 68 01 00 00 14 1E 7F 00
+wait 5
+08 00 81 00 11 51 00 00
+# On again
+08 00 81 00 11 54 00 01
+pause You can let go for good now.
+0A 00 41 00 02 05 00 00 00 00

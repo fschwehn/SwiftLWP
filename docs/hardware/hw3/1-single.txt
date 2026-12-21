@@ -1,0 +1,65 @@
+pause MOTOR A WILL MOVE for about a minute, at up to 50 % power. Wheels off the ground?
+# Position updates from motor A
+0A 00 41 00 02 05 00 00 00 01
+
+# StartSpeed: forward, then speed 0, which should hold the position (A6: does it count as completed at once?)
+09 00 81 00 11 07 1E 32 00
+wait 1
+09 00 81 00 11 07 00 32 00
+pause Turn the wheel on motor A gently by hand. Does the motor hold against it?
+08 00 81 00 11 51 00 00
+wait 0.5
+
+# StartSpeedForTime: 1 s backwards
+0C 00 81 00 11 09 E8 03 E2 32 7F 00
+wait 2
+
+# StartSpeedForDegrees: 360 degrees, with end state float, hold, brake
+0E 00 81 00 11 0B 68 01 00 00 1E 32 00 00
+wait 2.5
+0E 00 81 00 11 0B 68 01 00 00 1E 32 7E 00
+wait 2.5
+0E 00 81 00 11 0B 68 01 00 00 1E 32 7F 00
+wait 2.5
+
+# GotoPosition (B10): from 90 to 180. An absolute target ends at 180, a relative one at 270.
+0B 00 81 00 11 51 02 00 00 00 00
+wait 0.5
+0E 00 81 00 11 0B 5A 00 00 00 1E 32 7F 00
+wait 2
+0E 00 81 00 11 0D B4 00 00 00 1E 32 7F 00
+wait 2
+# Back to 0, then to -90
+0E 00 81 00 11 0D 00 00 00 00 1E 32 7F 00
+wait 2
+0E 00 81 00 11 0D A6 FF FF FF 1E 32 7F 00
+wait 2
+
+# Profiles: 2 s to full speed and back, then the same movement without them
+09 00 81 00 11 05 D0 07 00
+09 00 81 00 11 06 D0 07 00
+0C 00 81 00 11 09 B8 0B 32 32 7F 03
+wait 4
+0C 00 81 00 11 09 B8 0B 32 32 7F 00
+wait 4
+
+# StartPower as sub-command 0x01, three times (A4): is any start late?
+07 00 81 00 11 01 1E
+wait 1.5
+07 00 81 00 11 01 7F
+wait 0.5
+07 00 81 00 11 01 1E
+wait 1.5
+07 00 81 00 11 01 7F
+wait 0.5
+07 00 81 00 11 01 1E
+wait 1.5
+07 00 81 00 11 01 7F
+wait 0.5
+
+# Without asking for feedback: does the hub send some anyway?
+0C 00 81 00 10 09 F4 01 1E 32 7F 00
+wait 1.5
+
+08 00 81 00 11 51 00 00
+0A 00 41 00 02 05 00 00 00 00
