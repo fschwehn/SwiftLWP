@@ -52,6 +52,22 @@ import Testing
         await #expect(throws: HubError.notConnected) { try await session.property(.button) }
     }
 
+    /// Otherwise a second listener would handle every message twice.
+    @Test func connectsOnlyOnce() async throws {
+        _ = try await session.connect(to: nil, timeout: .seconds(1))
+        await #expect(throws: HubConnectionError.alreadyUsed) {
+            try await session.connect(to: nil, timeout: .seconds(1))
+        }
+        #expect(hub.sent.count == 1)
+
+        let readings = session.readings()
+        hub.emit(.portValueSingle(PortValueSingle(port: 0x3A, data: Data([0x00]))))
+        await hub.disconnect()
+        var received: [PortReading] = []
+        for await reading in readings { received.append(reading) }
+        #expect(received == [PortReading(port: 0x3A, mode: 0, data: Data([0x00]))])
+    }
+
     // MARK: Requests
 
     @Test func reportsRejectedRequests() async throws {
@@ -107,6 +123,52 @@ import Testing
         await hub.waitForSent(3)
         hub.emit(Self.firmware)
         #expect(try await second.value == .firmwareVersion(VersionNumber(rawValue: 0x2000_0017)))
+    }
+
+    /// Otherwise the late error would be taken for the answer to the next request.
+    @Test func ignoresTheLateErrorOfATimedOutRequest() async throws {
+        let session = HubSession(link: hub, sleep: Timeouts(expiring: [1]).sleep)
+        _ = try await session.connect(to: nil, timeout: .seconds(1))
+        hub.stopAnswering()
+        await #expect(throws: HubError.timedOut(.hubProperties)) { try await session.property(.variantID) }
+
+        let second = Task { try await session.property(.firmwareVersion) }
+        await hub.waitForSent(3)
+        hub.emit(.genericError(GenericError(command: .hubProperties, code: .commandNotRecognized)))
+        hub.emit(Self.firmware)
+        #expect(try await second.value == .firmwareVersion(VersionNumber(rawValue: 0x2000_0017)))
+    }
+
+    /// The oldest unanswered request of a type gets the reply. SPEC-A12
+    @Test func givesTheLateReplyToTheTimedOutRequest() async throws {
+        let session = HubSession(link: hub, sleep: Timeouts(expiring: [1]).sleep)
+        _ = try await session.connect(to: nil, timeout: .seconds(1))
+        hub.stopAnswering()
+        await #expect(throws: HubError.timedOut(.hubProperties)) { try await session.property(.batteryVoltage) }
+
+        let second = Task { try await session.property(.batteryVoltage) }
+        await hub.waitForSent(3)
+        hub.emit(.hubProperties(.update(.batteryVoltage(percent: 50))))
+        hub.emit(.hubProperties(.update(.batteryVoltage(percent: 49))))
+        #expect(try await second.value == .batteryVoltage(percent: 49))
+    }
+
+    /// Once a later request of the type is answered, the hub will not answer the timed-out one any more. SPEC-A12
+    @Test func stopsWaitingForALateAnswerOnceALaterRequestIsAnswered() async throws {
+        let session = HubSession(link: hub, sleep: Timeouts(expiring: [1]).sleep)
+        _ = try await session.connect(to: nil, timeout: .seconds(1))
+        hub.stopAnswering()
+        await #expect(throws: HubError.timedOut(.hubProperties)) { try await session.property(.variantID) }
+
+        let second = Task { try await session.property(.firmwareVersion) }
+        await hub.waitForSent(3)
+        hub.emit(Self.firmware)
+        _ = try await second.value
+
+        let third = Task { try await session.property(.variantID) }
+        await hub.waitForSent(4)
+        hub.emit(.genericError(GenericError(command: .hubProperties, code: .commandNotRecognized)))
+        await #expect(throws: HubError.rejected(.hubProperties, .commandNotRecognized)) { try await third.value }
     }
 
     @Test func timesOut() async throws {

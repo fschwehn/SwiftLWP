@@ -44,6 +44,23 @@ final class FakeHub: HubLink, Sendable {
     func disconnect() async { broadcaster.finish() }
 }
 
+/// An injected clock for `HubSession`: the requests with these numbers time out at once, the others never do.
+/// Requests are counted from 0 in the order they are sent.
+final class Timeouts: Sendable {
+    private let expiring: Set<Int>
+    private let count = Mutex(0)
+
+    init(expiring: Set<Int>) { self.expiring = expiring }
+
+    func sleep(_ duration: Duration) async throws {
+        let number = count.withLock { count in
+            defer { count += 1 }
+            return count
+        }
+        if !expiring.contains(number) { try await Task.sleep(for: .seconds(3600)) }
+    }
+}
+
 /// Requests and replies taken from `Tests/Fixtures/captures`.
 struct Recording: Sendable {
     private struct Entry: Decodable {

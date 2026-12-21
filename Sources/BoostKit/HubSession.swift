@@ -11,8 +11,8 @@ struct PortReading: Hashable, Sendable {
 
 /// Matches replies to requests and keeps track of what is attached.
 ///
-/// Errors name only the type of the message that caused them (SPEC-A12), so there is never more than one request
-/// waiting for a reply.
+/// Errors name only the type of the message that caused them (SPEC-A12), so only one request is sent at a time.
+/// Requests that timed out are remembered until the hub answers them, or answers a later request of the same type.
 actor HubSession {
     private struct Request {
         var id: Int
@@ -33,8 +33,11 @@ actor HubSession {
     private let sleep: @Sendable (Duration) async throws -> Void
     private nonisolated let readingBroadcaster = Broadcaster<PortReading>()
 
+    private var hasStarted = false
     private var isOpen = false
     private var current: Request?
+    /// Timed out, oldest first. Without continuations.
+    private var late: [Request] = []
     private var timer: Task<Void, Never>?
     private var waiting: [Request] = []
     private var nextID = 0
@@ -58,6 +61,9 @@ actor HubSession {
 
     /// Returns the hub's name once all ports have been announced.
     func connect(to id: UUID?, timeout: Duration) async throws -> String {
+        // A second listener would handle every message twice.
+        guard !hasStarted else { throw HubConnectionError.alreadyUsed }
+        hasStarted = true
         let messages = link.messages()
         isOpen = true
         Task { [weak self] in
@@ -88,6 +94,7 @@ actor HubSession {
         let requests = (current.map { [$0] } ?? []) + waiting
         current = nil
         waiting = []
+        late = []
         for request in requests { request.continuation?.resume(throwing: HubError.notConnected) }
         devices = [:]
         inputFormats = [:]
@@ -119,12 +126,22 @@ actor HubSession {
             do {
                 try await link.send(request.message)
                 try await sleep(requestTimeout)
-                finish(request.id, with: .failure(HubError.timedOut(request.message.type)))
             } catch {
                 // After a reply this task is cancelled, and the request is no longer the current one.
                 finish(request.id, with: .failure(error))
+                return
             }
+            timeOut(request.id)
         }
+    }
+
+    private func timeOut(_ id: Int) {
+        guard let request = current, request.id == id else { return }
+        // The hub may still answer, and its answer must not be taken for that of the next request.
+        var unanswered = request
+        unanswered.continuation = nil
+        late.append(unanswered)
+        finish(id, with: .failure(HubError.timedOut(request.message.type)))
     }
 
     private func finish(_ id: Int, with result: Result<Message, any Error>) {
@@ -158,13 +175,29 @@ actor HubSession {
         default: break
         }
 
+        // The hub answers requests of one type in the order they were sent. SPEC-A12
+        if let index = late.firstIndex(where: { Self.answers(message, $0) }) {
+            late.remove(at: index)
+            return
+        }
         guard let current else { return }
         if case .genericError(let error) = message, error.command == current.message.type {
             if error.code != .ack {
                 finish(current.id, with: .failure(HubError.rejected(error.command, error.code)))
             }
         } else if current.isReply(message) {
+            // So the hub has already answered the earlier requests of this type, or never will.
+            late.removeAll { $0.message.type == current.message.type }
             finish(current.id, with: .success(message))
+        }
+    }
+
+    /// An acknowledgement does not end a request.
+    private static func answers(_ message: Message, _ request: Request) -> Bool {
+        if case .genericError(let error) = message {
+            error.command == request.message.type && error.code != .ack
+        } else {
+            request.isReply(message)
         }
     }
 
