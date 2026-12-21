@@ -2,7 +2,6 @@ import ArgumentParser
 import BoostKit
 import Foundation
 import LWPCodec
-import LWPTransport
 
 struct Info: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
@@ -11,31 +10,7 @@ struct Info: AsyncParsableCommand {
     @OptionGroup var options: ConnectionOptions
 
     func run() async throws {
-        let transcript = try Transcript(logPath: options.log, redacts: !options.showIdentity, output: { _ in })
-        let connection = HubConnection()
-        let events = connection.events()
-        let recorder = Task {
-            for await event in events { try await transcript.record(event) }
-        }
-        let hub = MoveHub(connection: connection)
-
-        print("Press the green button on the hub.")
-        let result: Result<Void, any Error>
-        do {
-            try await hub.connect(to: options.hubID, timeout: options.connectionTimeout)
-            try await show(hub)
-            result = .success(())
-        } catch let error as HubConnectionError {
-            result = .failure(CommandFailure(error))
-        } catch let error as HubError {
-            result = .failure(CommandFailure(error))
-        } catch {
-            result = .failure(error)
-        }
-        await hub.disconnect()
-        // The events end with the connection, so this waits until everything is on file.
-        try await recorder.value
-        try result.get()
+        try await withHub(options) { try await show($0) }
     }
 
     private func show(_ hub: MoveHub) async throws {
