@@ -46,6 +46,17 @@ import Testing
         #expect(try Data(contentsOf: logURL) == Data("old".utf8))
     }
 
+    @Test func hiddenEntriesAreStillLogged() async throws {
+        defer { try? FileManager.default.removeItem(at: logURL) }
+        let transcript = try Transcript(
+            logPath: logURL.path(), redacts: true, showsMessages: false, start: start,
+            output: { Issue.record("Printed: \($0)") })
+        try await transcript.record(event([0x05, 0x00, 0x04, 0x02, 0x00], after: .seconds(1)))
+        try await transcript.note("answer: yes", isShown: false)
+        let log = try String(contentsOf: logURL, encoding: .utf8)
+        #expect(log.contains("05 00 04 02 00") && log.contains("answer: yes"))
+    }
+
     @Test func showsUnknownPayloads() {
         #expect(
             describe(Message.unknown(type: .portValueSingle, payload: Data([0x3C, 0xA4, 0x0F])))

@@ -26,16 +26,20 @@ actor Transcript {
     private let start: ContinuousClock.Instant
     private let file: FileHandle?
     private let redacts: Bool
+    private let showsMessages: Bool
     private let output: @Sendable (String) -> Void
     private let encoder = JSONEncoder()
 
     /// Creates the log file. Throws if it exists, so that no capture is overwritten.
+    /// - Parameter showsMessages: Whether messages are printed. They are always logged.
     init(
-        logPath: String?, redacts: Bool, date: Date = .now, start: ContinuousClock.Instant = .now,
+        logPath: String?, redacts: Bool, showsMessages: Bool = true, date: Date = .now,
+        start: ContinuousClock.Instant = .now,
         output: @escaping @Sendable (String) -> Void = { print($0) }
     ) throws {
         self.start = start
         self.redacts = redacts
+        self.showsMessages = showsMessages
         self.output = output
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         if let logPath {
@@ -49,8 +53,8 @@ actor Transcript {
         }
     }
 
-    func note(_ text: String, at time: ContinuousClock.Instant = .now) throws {
-        try add(Entry(time: seconds(at: time), kind: .note, text: text))
+    func note(_ text: String, at time: ContinuousClock.Instant = .now, isShown: Bool = true) throws {
+        try add(Entry(time: seconds(at: time), kind: .note, text: text), isShown: isShown)
     }
 
     func record(_ event: LinkEvent) throws {
@@ -59,9 +63,10 @@ actor Transcript {
         case .stateChanged(let state):
             try add(Entry(time: time, kind: .state, text: stateText(state)))
         case .sent(let data):
-            try add(frameEntry(data, time: time, kind: .sent, notifications: 1))
+            try add(frameEntry(data, time: time, kind: .sent, notifications: 1), isShown: showsMessages)
         case .received(let data, _, let notifications):
-            try add(frameEntry(data, time: time, kind: .received, notifications: notifications))
+            try add(
+                frameEntry(data, time: time, kind: .received, notifications: notifications), isShown: showsMessages)
         }
     }
 
@@ -79,8 +84,8 @@ actor Transcript {
         return entry
     }
 
-    private func add(_ entry: Entry) throws {
-        output(Self.line(for: entry))
+    private func add(_ entry: Entry, isShown: Bool = true) throws {
+        if isShown { output(Self.line(for: entry)) }
         if let file { try file.write(contentsOf: encoder.encode(entry) + Data("\n".utf8)) }
     }
 

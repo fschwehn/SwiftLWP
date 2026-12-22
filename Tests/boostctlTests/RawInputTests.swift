@@ -11,17 +11,40 @@ import Testing
 
             wait 1.5
             pause Press the button
+            ask Did it click?
             """
         #expect(
             try RawInput.parse(script: script) == [
                 .note("Firmware version"), .send(Data([5, 0, 1, 3, 5])), .wait(seconds: 1.5),
-                .pause("Press the button"),
+                .pause("Press the button"), .ask("Did it click?"),
             ])
     }
 
-    @Test(arguments: ["hello", "wait", "wait long", "wait -1", "wait nan", "05 0"])
+    @Test(arguments: ["hello", "wait", "wait long", "wait -1", "wait nan", "ask", "05 0"])
     func rejectsOtherLines(line: String) {
         #expect(throws: RawInput.SyntaxError(line: line)) { try RawInput(line: line) }
+    }
+}
+
+@Suite struct PromptTests {
+    @Test func numbersPromptsOnly() {
+        let prompts = Prompt.prompts(in: [.note("n"), .pause("a"), .wait(seconds: 1), .ask("b")])
+        #expect(
+            prompts == [
+                1: Prompt(kind: .pause, text: "a", number: 1, count: 2),
+                3: Prompt(kind: .question, text: "b", number: 2, count: 2),
+            ])
+    }
+
+    @Test func showsHeadlineAndDetails() {
+        let prompt = Prompt(kind: .pause, text: "Motor A moves.|Watch: the wheel", number: 2, count: 5)
+        let lines = prompt.rendered(colored: false).split(separator: "\n")
+        #expect(
+            lines.dropFirst() == [
+                "[2/5] READY?  Motor A moves.", "    Watch: the wheel", ">>> Press Return to start: ",
+            ])
+        #expect(!prompt.rendered(colored: false).contains("\u{1B}"))
+        #expect(prompt.rendered(colored: true).contains("\u{1B}[1;33m"))
     }
 }
 

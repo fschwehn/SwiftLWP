@@ -1,0 +1,473 @@
+{"kind":"start","text":"boostctl transcript, 2026-12-22T21:42:02Z","time":0}
+{"kind":"state","text":"scanning","time":0.036}
+{"kind":"state","text":"connecting, -59 dBm","time":4.592}
+{"kind":"state","text":"connected, writes up to 20 bytes","time":5.368}
+{"hex":"05 00 01 01 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.advertisingName))","time":5.369}
+{"kind":"note","text":"MOTORS A AND B WILL MOVE in this script, at up to 50 % power. Wheels off the ground?|You are asked before every movement. Unless a prompt says \"Watch\", there is nothing to note.|First: A turns forward by two turns, then back by one.","time":5.37}
+{"hex":"0F 00 04 00 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x00, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.401}
+{"hex":"0F 00 04 01 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x01, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.401}
+{"hex":"0F 00 04 02 01 26 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x02, type: IOType.externalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.401}
+{"hex":"0F 00 04 03 01 25 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x03, type: IOType.visionSensor, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":5.402}
+{"hex":"09 00 04 10 02 27 00 00 01","kind":"received","text":"hubAttachedIO(HubAttachedIO.attachedVirtual(port: 0x10, type: IOType.internalMotorWithTacho, portA: 0x00, portB: 0x01))","time":5.402}
+{"hex":"0F 00 04 32 01 17 00 00 00 00 01 06 00 00 20","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x32, type: IOType.rgbLight, hardwareRevision: 0.1.00.0000, softwareRevision: 2.0.00.0006))","time":5.402}
+{"hex":"0F 00 04 3A 01 28 00 00 00 00 10 00 00 01 02","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3A, type: IOType.internalTilt, hardwareRevision: 1.0.00.0000, softwareRevision: 0.2.01.0000))","time":5.43}
+{"hex":"0F 00 04 3B 01 15 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3B, type: IOType.current, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":5.43}
+{"hex":"0F 00 04 3C 01 14 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3C, type: IOType.voltage, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":5.43}
+{"hex":"0F 00 04 46 01 42 00 01 00 00 00 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x46, type: IOType.unknown(66), hardwareRevision: 0.0.00.0001, softwareRevision: 1.0.00.0000))","time":5.43}
+{"hex":"0D 00 01 01 06 4D 6F 76 65 20 48 75 62","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.advertisingName(\"Move Hub\")))","time":5.431}
+{"kind":"note","text":"continued","time":14.475}
+{"kind":"note","text":"Position updates from A and B","time":14.477}
+{"hex":"0A 00 41 00 02 05 00 00 00 01","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x00, mode: 2, deltaInterval: 5, notificationsEnabled: true))","time":14.477}
+{"hex":"0A 00 47 00 02 05 00 00 00 01","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x00, mode: 2, deltaInterval: 5, notificationsEnabled: true))","time":14.524}
+{"hex":"08 00 45 00 FF FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: FF FF FF FF))","time":14.524}
+{"hex":"0A 00 41 01 02 05 00 00 00 01","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x01, mode: 2, deltaInterval: 5, notificationsEnabled: true))","time":14.637}
+{"hex":"0A 00 47 01 02 05 00 00 00 01","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x01, mode: 2, deltaInterval: 5, notificationsEnabled: true))","time":14.699}
+{"hex":"08 00 45 01 FF FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: FF FF FF FF))","time":14.7}
+{"kind":"note","text":"One running, one buffered. The third should be refused.","time":14.797}
+{"hex":"0E 00 81 00 01 0B D0 02 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 1), command: PortOutputCommand.Command.startSpeedForDegrees(720, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":14.797}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":14.85}
+{"hex":"08 00 45 00 04 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 04 00 00 00))","time":14.88}
+{"hex":"08 00 45 00 12 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 12 00 00 00))","time":14.88}
+{"hex":"08 00 45 00 2A 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 2A 00 00 00))","time":14.939}
+{"hex":"0E 00 81 00 01 0B 68 01 00 00 E2 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 1), command: PortOutputCommand.Command.startSpeedForDegrees(360, speed: -30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":14.958}
+{"hex":"05 00 82 00 10","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [busyFull])]))","time":14.999}
+{"hex":"08 00 45 00 44 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 44 00 00 00))","time":15.031}
+{"hex":"08 00 45 00 5F 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 5F 00 00 00))","time":15.031}
+{"hex":"08 00 45 00 7B 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 7B 00 00 00))","time":15.089}
+{"hex":"0E 00 81 00 01 0B 5A 00 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 1), command: PortOutputCommand.Command.startSpeedForDegrees(90, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":15.119}
+{"hex":"08 00 45 00 98 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 98 00 00 00))","time":15.179}
+{"hex":"08 00 45 00 B5 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: B5 00 00 00))","time":15.181}
+{"hex":"08 00 45 00 D2 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D2 00 00 00))","time":15.24}
+{"hex":"08 00 45 00 EF 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: EF 00 00 00))","time":15.299}
+{"hex":"08 00 45 00 0D 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 0D 01 00 00))","time":15.328}
+{"hex":"08 00 45 00 2B 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 2B 01 00 00))","time":15.392}
+{"hex":"08 00 45 00 48 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 48 01 00 00))","time":15.449}
+{"hex":"08 00 45 00 66 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 66 01 00 00))","time":15.478}
+{"hex":"08 00 45 00 83 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 83 01 00 00))","time":15.539}
+{"hex":"08 00 45 00 A1 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: A1 01 00 00))","time":15.599}
+{"hex":"08 00 45 00 BF 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: BF 01 00 00))","time":15.628}
+{"hex":"08 00 45 00 DD 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: DD 01 00 00))","time":15.689}
+{"hex":"08 00 45 00 FB 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: FB 01 00 00))","time":15.751}
+{"hex":"08 00 45 00 18 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 18 02 00 00))","time":15.781}
+{"hex":"08 00 45 00 36 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 36 02 00 00))","time":15.839}
+{"hex":"08 00 45 00 53 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 53 02 00 00))","time":15.899}
+{"hex":"08 00 45 00 71 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 71 02 00 00))","time":15.928}
+{"hex":"08 00 45 00 8F 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 8F 02 00 00))","time":15.989}
+{"hex":"08 00 45 00 AC 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AC 02 00 00))","time":16.049}
+{"hex":"08 00 45 00 C1 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C1 02 00 00))","time":16.078}
+{"hex":"08 00 45 00 CF 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: CF 02 00 00))","time":16.14}
+{"hex":"08 00 45 00 D3 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D3 02 00 00))","time":16.199}
+{"hex":"05 00 82 00 03","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress, completed])]))","time":16.289}
+{"hex":"08 00 45 00 CE 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: CE 02 00 00))","time":16.318}
+{"hex":"08 00 45 00 C3 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C3 02 00 00))","time":16.349}
+{"hex":"08 00 45 00 AB 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AB 02 00 00))","time":16.378}
+{"hex":"08 00 45 00 92 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 92 02 00 00))","time":16.439}
+{"hex":"08 00 45 00 77 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 77 02 00 00))","time":16.5}
+{"hex":"08 00 45 00 5B 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 5B 02 00 00))","time":16.561}
+{"hex":"08 00 45 00 3E 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 3E 02 00 00))","time":16.591}
+{"hex":"08 00 45 00 21 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 21 02 00 00))","time":16.648}
+{"hex":"08 00 45 00 04 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 04 02 00 00))","time":16.679}
+{"hex":"08 00 45 00 E7 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: E7 01 00 00))","time":16.742}
+{"hex":"08 00 45 00 CA 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: CA 01 00 00))","time":16.799}
+{"hex":"08 00 45 00 AD 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AD 01 00 00))","time":16.828}
+{"hex":"08 00 45 00 8F 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 8F 01 00 00))","time":16.919}
+{"hex":"08 00 45 00 76 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 76 01 00 00))","time":16.951}
+{"hex":"08 00 45 00 69 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 69 01 00 00))","time":16.982}
+{"hex":"08 00 45 00 63 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 63 01 00 00))","time":17.04}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":17.129}
+{"kind":"note","text":"A starts forward and is sent BACKWARD almost at once.","time":21.676}
+{"kind":"note","text":"continued","time":29.939}
+{"kind":"note","text":"A new command interrupts the running one","time":29.94}
+{"hex":"0E 00 81 00 11 0B D0 02 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(720, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":29.94}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":30.002}
+{"hex":"08 00 45 00 68 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 68 01 00 00))","time":30.002}
+{"hex":"08 00 45 00 6D 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 6D 01 00 00))","time":30.031}
+{"hex":"08 00 45 00 83 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 83 01 00 00))","time":30.06}
+{"hex":"0E 00 81 00 11 0B 68 01 00 00 E2 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(360, speed: -30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":30.1}
+{"hex":"08 00 45 00 9B 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 9B 01 00 00))","time":30.122}
+{"hex":"05 00 82 00 05","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress, discarded])]))","time":30.152}
+{"hex":"08 00 45 00 A7 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: A7 01 00 00))","time":30.182}
+{"hex":"08 00 45 00 97 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 97 01 00 00))","time":30.212}
+{"hex":"08 00 45 00 83 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 83 01 00 00))","time":30.3}
+{"hex":"08 00 45 00 6D 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 6D 01 00 00))","time":30.332}
+{"hex":"08 00 45 00 54 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 54 01 00 00))","time":30.362}
+{"hex":"08 00 45 00 39 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 39 01 00 00))","time":30.42}
+{"hex":"08 00 45 00 1D 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 1D 01 00 00))","time":30.48}
+{"hex":"08 00 45 00 01 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 01 01 00 00))","time":30.512}
+{"hex":"08 00 45 00 E4 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: E4 00 00 00))","time":30.57}
+{"hex":"08 00 45 00 C7 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C7 00 00 00))","time":30.63}
+{"hex":"08 00 45 00 AA 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AA 00 00 00))","time":30.659}
+{"hex":"08 00 45 00 8D 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 8D 00 00 00))","time":30.72}
+{"hex":"08 00 45 00 6F 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 6F 00 00 00))","time":30.779}
+{"hex":"08 00 45 00 53 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 53 00 00 00))","time":30.81}
+{"hex":"08 00 45 00 45 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 45 00 00 00))","time":30.87}
+{"hex":"08 00 45 00 3A 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 3A 00 00 00))","time":30.93}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":31.051}
+{"kind":"note","text":"A starts forward and brakes after half a second.","time":34.519}
+{"kind":"note","text":"continued","time":42.513}
+{"kind":"note","text":"A brake interrupts the running one","time":42.514}
+{"hex":"0E 00 81 00 11 0B D0 02 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(720, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":42.515}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":42.572}
+{"hex":"08 00 45 00 3F 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 3F 00 00 00))","time":42.573}
+{"hex":"08 00 45 00 47 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 47 00 00 00))","time":42.631}
+{"hex":"08 00 45 00 5D 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 5D 00 00 00))","time":42.661}
+{"hex":"08 00 45 00 77 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 77 00 00 00))","time":42.693}
+{"hex":"08 00 45 00 91 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 91 00 00 00))","time":42.753}
+{"hex":"08 00 45 00 AD 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AD 00 00 00))","time":42.81}
+{"hex":"08 00 45 00 CA 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: CA 00 00 00))","time":42.841}
+{"hex":"08 00 45 00 E7 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: E7 00 00 00))","time":42.901}
+{"hex":"08 00 45 00 04 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 04 01 00 00))","time":42.961}
+{"hex":"08 00 45 00 21 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 21 01 00 00))","time":42.99}
+{"hex":"08 00 45 00 3F 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 3F 01 00 00))","time":43.081}
+{"hex":"08 00 45 00 5C 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 5C 01 00 00))","time":43.111}
+{"hex":"08 00 45 00 79 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 79 01 00 00))","time":43.14}
+{"hex":"08 00 45 00 97 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 97 01 00 00))","time":43.201}
+{"hex":"08 00 81 00 11 51 00 7F","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":43.206}
+{"hex":"08 00 45 00 B5 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: B5 01 00 00))","time":43.261}
+{"hex":"05 00 82 00 0E","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed, discarded])]))","time":43.263}
+{"hex":"08 00 45 00 C0 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C0 01 00 00))","time":43.293}
+{"kind":"note","text":"A starts forward and is sent BACKWARD almost at once, by a quarter turn.","time":44.433}
+{"kind":"note","text":"continued","time":50.401}
+{"kind":"note","text":"A new command discards both the running and the buffered one","time":50.401}
+{"hex":"0E 00 81 00 11 0B D0 02 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(720, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":50.401}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":50.492}
+{"hex":"08 00 45 00 C5 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C5 01 00 00))","time":50.493}
+{"hex":"08 00 45 00 CB 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: CB 01 00 00))","time":50.493}
+{"hex":"08 00 45 00 E2 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: E2 01 00 00))","time":50.554}
+{"hex":"0E 00 81 00 01 0B 68 01 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 1), command: PortOutputCommand.Command.startSpeedForDegrees(360, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":50.559}
+{"hex":"08 00 45 00 FB 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: FB 01 00 00))","time":50.584}
+{"hex":"05 00 82 00 10","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [busyFull])]))","time":50.613}
+{"hex":"08 00 45 00 16 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 16 02 00 00))","time":50.643}
+{"hex":"08 00 45 00 32 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 32 02 00 00))","time":50.701}
+{"hex":"0E 00 81 00 11 0B 5A 00 00 00 E2 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(90, speed: -30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":50.716}
+{"hex":"08 00 45 00 4E 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 4E 02 00 00))","time":50.734}
+{"hex":"05 00 82 00 05","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress, discarded])]))","time":50.764}
+{"hex":"08 00 45 00 57 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 57 02 00 00))","time":50.793}
+{"hex":"08 00 45 00 49 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 49 02 00 00))","time":50.85}
+{"hex":"08 00 45 00 36 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 36 02 00 00))","time":50.881}
+{"hex":"08 00 45 00 1F 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 1F 02 00 00))","time":50.971}
+{"hex":"08 00 45 00 09 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 09 02 00 00))","time":50.973}
+{"hex":"08 00 45 00 00 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 00 02 00 00))","time":51.032}
+{"hex":"08 00 45 00 F9 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F9 01 00 00))","time":51.092}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":51.212}
+{"kind":"note","text":"A twitches forward and brakes.","time":54.033}
+{"kind":"note","text":"continued","time":60.078}
+{"kind":"note","text":"A brake discards both","time":60.079}
+{"hex":"0E 00 81 00 11 0B D0 02 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(720, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":60.079}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":60.123}
+{"hex":"08 00 45 00 FE 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: FE 01 00 00))","time":60.154}
+{"hex":"08 00 45 00 0F 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 0F 02 00 00))","time":60.182}
+{"hex":"08 00 45 00 27 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 27 02 00 00))","time":60.211}
+{"hex":"0E 00 81 00 01 0B 68 01 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 1), command: PortOutputCommand.Command.startSpeedForDegrees(360, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":60.24}
+{"hex":"08 00 45 00 42 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 42 02 00 00))","time":60.274}
+{"hex":"05 00 82 00 10","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [busyFull])]))","time":60.332}
+{"hex":"08 00 45 00 5E 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 5E 02 00 00))","time":60.333}
+{"hex":"08 00 45 00 7A 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 7A 02 00 00))","time":60.361}
+{"hex":"08 00 81 00 11 51 00 7F","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":60.393}
+{"hex":"08 00 45 00 97 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 97 02 00 00))","time":60.424}
+{"hex":"05 00 82 00 0E","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed, discarded])]))","time":60.454}
+{"hex":"08 00 45 00 AA 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AA 02 00 00))","time":60.484}
+{"kind":"note","text":"A turns forward by two turns, stops for a moment, then starts again.|The second movement may be cut short.","time":61.609}
+{"kind":"note","text":"continued","time":71.628}
+{"kind":"note","text":"SetAccTime while the motor runs: buffered, then immediately. Does the second one stop the motor?","time":71.629}
+{"hex":"0E 00 81 00 11 0B D0 02 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(720, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":71.629}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":71.673}
+{"hex":"08 00 45 00 AF 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AF 02 00 00))","time":71.703}
+{"hex":"08 00 45 00 BA 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: BA 02 00 00))","time":71.703}
+{"hex":"08 00 45 00 D1 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D1 02 00 00))","time":71.762}
+{"hex":"09 00 81 00 01 05 F4 01 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 1), command: PortOutputCommand.Command.setAccelerationTime(milliseconds: 500, profile: 0)))","time":71.781}
+{"hex":"08 00 45 00 EB 02 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: EB 02 00 00))","time":71.794}
+{"hex":"05 00 82 00 10","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [busyFull])]))","time":71.853}
+{"hex":"08 00 45 00 06 03 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 06 03 00 00))","time":71.854}
+{"hex":"08 00 45 00 22 03 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 22 03 00 00))","time":71.913}
+{"hex":"08 00 45 00 3E 03 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 3E 03 00 00))","time":71.941}
+{"hex":"08 00 45 00 5B 03 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 5B 03 00 00))","time":72.005}
+{"hex":"08 00 45 00 77 03 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 77 03 00 00))","time":72.063}
+{"hex":"08 00 45 00 95 03 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 95 03 00 00))","time":72.091}
+{"hex":"08 00 45 00 B2 03 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: B2 03 00 00))","time":72.152}
+{"hex":"08 00 45 00 CF 03 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: CF 03 00 00))","time":72.215}
+{"hex":"08 00 45 00 ED 03 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: ED 03 00 00))","time":72.245}
+{"hex":"08 00 45 00 0B 04 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 0B 04 00 00))","time":72.303}
+{"hex":"08 00 45 00 29 04 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 29 04 00 00))","time":72.363}
+{"hex":"08 00 45 00 46 04 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 46 04 00 00))","time":72.392}
+{"hex":"08 00 45 00 64 04 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 64 04 00 00))","time":72.453}
+{"hex":"08 00 45 00 82 04 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 82 04 00 00))","time":72.543}
+{"hex":"08 00 45 00 9F 04 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 9F 04 00 00))","time":72.544}
+{"hex":"08 00 45 00 BD 04 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: BD 04 00 00))","time":72.603}
+{"hex":"08 00 45 00 DB 04 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: DB 04 00 00))","time":72.693}
+{"hex":"08 00 45 00 F8 04 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F8 04 00 00))","time":72.694}
+{"hex":"08 00 45 00 15 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 15 05 00 00))","time":72.754}
+{"hex":"08 00 45 00 33 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 33 05 00 00))","time":72.815}
+{"hex":"08 00 45 00 51 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 51 05 00 00))","time":72.845}
+{"hex":"08 00 45 00 69 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 69 05 00 00))","time":72.903}
+{"hex":"08 00 45 00 77 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 77 05 00 00))","time":72.963}
+{"hex":"08 00 45 00 7E 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 7E 05 00 00))","time":72.991}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":73.115}
+{"hex":"0E 00 81 00 11 0B D0 02 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(720, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":76.201}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":76.263}
+{"hex":"08 00 45 00 83 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 83 05 00 00))","time":76.264}
+{"hex":"08 00 45 00 8F 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 8F 05 00 00))","time":76.295}
+{"hex":"08 00 45 00 A7 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: A7 05 00 00))","time":76.353}
+{"hex":"09 00 81 00 11 05 F4 01 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.setAccelerationTime(milliseconds: 500, profile: 0)))","time":76.359}
+{"hex":"05 00 82 00 0E","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed, discarded])]))","time":76.413}
+{"hex":"08 00 45 00 C0 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C0 05 00 00))","time":76.414}
+{"hex":"08 00 45 00 DB 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: DB 05 00 00))","time":76.445}
+{"hex":"08 00 45 00 F7 05 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F7 05 00 00))","time":76.503}
+{"hex":"08 00 45 00 14 06 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 14 06 00 00))","time":76.565}
+{"hex":"08 00 45 00 31 06 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 31 06 00 00))","time":76.595}
+{"hex":"08 00 45 00 4E 06 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 4E 06 00 00))","time":76.652}
+{"hex":"08 00 45 00 6B 06 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 6B 06 00 00))","time":76.714}
+{"hex":"08 00 45 00 88 06 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 88 06 00 00))","time":76.742}
+{"hex":"08 00 45 00 A6 06 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: A6 06 00 00))","time":76.805}
+{"hex":"08 00 45 00 C3 06 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C3 06 00 00))","time":76.863}
+{"hex":"08 00 45 00 E1 06 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: E1 06 00 00))","time":76.892}
+{"hex":"08 00 45 00 FF 06 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: FF 06 00 00))","time":76.983}
+{"hex":"08 00 45 00 1C 07 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 1C 07 00 00))","time":77.012}
+{"hex":"08 00 45 00 3A 07 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 3A 07 00 00))","time":77.043}
+{"hex":"08 00 45 00 58 07 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 58 07 00 00))","time":77.103}
+{"hex":"08 00 45 00 75 07 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 75 07 00 00))","time":77.163}
+{"hex":"08 00 45 00 93 07 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 93 07 00 00))","time":77.192}
+{"hex":"08 00 45 00 B1 07 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: B1 07 00 00))","time":77.253}
+{"hex":"08 00 45 00 CE 07 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: CE 07 00 00))","time":77.314}
+{"hex":"08 00 45 00 EB 07 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: EB 07 00 00))","time":77.344}
+{"hex":"08 00 45 00 09 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 09 08 00 00))","time":77.403}
+{"hex":"08 00 45 00 27 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 27 08 00 00))","time":77.463}
+{"hex":"08 00 45 00 3C 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 3C 08 00 00))","time":77.492}
+{"hex":"08 00 45 00 49 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 49 08 00 00))","time":77.553}
+{"hex":"08 00 45 00 4D 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 4D 08 00 00))","time":77.613}
+{"kind":"note","text":"A runs forward for about 4 seconds.|It may turn backward in between.","time":80.698}
+{"kind":"note","text":"continued","time":86.45}
+{"kind":"note","text":"Does a buffered command ever start after StartSpeed?","time":86.452}
+{"hex":"09 00 81 00 11 07 1E 32 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeed(30, maxPower: 50, profiles: MotorProfiles(rawValue: 0))))","time":86.452}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":86.495}
+{"hex":"08 00 45 00 52 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 52 08 00 00))","time":86.495}
+{"hex":"08 00 45 00 62 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 62 08 00 00))","time":86.526}
+{"hex":"08 00 45 00 7A 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 7A 08 00 00))","time":86.585}
+{"hex":"08 00 45 00 94 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 94 08 00 00))","time":86.646}
+{"hex":"08 00 45 00 AF 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AF 08 00 00))","time":86.676}
+{"hex":"08 00 45 00 CC 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: CC 08 00 00))","time":86.733}
+{"hex":"08 00 45 00 E8 08 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: E8 08 00 00))","time":86.793}
+{"hex":"08 00 45 00 05 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 05 09 00 00))","time":86.826}
+{"hex":"08 00 45 00 22 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 22 09 00 00))","time":86.884}
+{"hex":"08 00 45 00 3F 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 3F 09 00 00))","time":86.943}
+{"hex":"08 00 45 00 5D 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 5D 09 00 00))","time":86.974}
+{"hex":"08 00 45 00 7A 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 7A 09 00 00))","time":87.034}
+{"hex":"08 00 45 00 98 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 98 09 00 00))","time":87.093}
+{"hex":"08 00 45 00 B5 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: B5 09 00 00))","time":87.122}
+{"hex":"08 00 45 00 D3 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D3 09 00 00))","time":87.183}
+{"hex":"08 00 45 00 F1 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F1 09 00 00))","time":87.244}
+{"hex":"08 00 45 00 0F 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 0F 0A 00 00))","time":87.274}
+{"hex":"08 00 45 00 2C 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 2C 0A 00 00))","time":87.334}
+{"hex":"08 00 45 00 4A 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 4A 0A 00 00))","time":87.393}
+{"hex":"08 00 45 00 67 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 67 0A 00 00))","time":87.422}
+{"hex":"08 00 45 00 85 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 85 0A 00 00))","time":87.484}
+{"hex":"08 00 45 00 A3 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: A3 0A 00 00))","time":87.544}
+{"hex":"08 00 45 00 C0 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C0 0A 00 00))","time":87.602}
+{"hex":"08 00 45 00 DE 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: DE 0A 00 00))","time":87.634}
+{"hex":"0E 00 81 00 01 0B 68 01 00 00 E2 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 1), command: PortOutputCommand.Command.startSpeedForDegrees(360, speed: -30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":87.676}
+{"hex":"08 00 45 00 FB 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: FB 0A 00 00))","time":87.696}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":87.726}
+{"hex":"08 00 45 00 0D 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 0D 0B 00 00))","time":87.726}
+{"hex":"08 00 45 00 FF 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: FF 0A 00 00))","time":87.784}
+{"hex":"08 00 45 00 ED 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: ED 0A 00 00))","time":87.846}
+{"hex":"08 00 45 00 D7 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D7 0A 00 00))","time":87.877}
+{"hex":"08 00 45 00 BF 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: BF 0A 00 00))","time":87.933}
+{"hex":"08 00 45 00 A5 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: A5 0A 00 00))","time":87.994}
+{"hex":"08 00 45 00 89 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 89 0A 00 00))","time":88.023}
+{"hex":"08 00 45 00 6D 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 6D 0A 00 00))","time":88.084}
+{"hex":"08 00 45 00 50 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 50 0A 00 00))","time":88.143}
+{"hex":"08 00 45 00 33 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 33 0A 00 00))","time":88.174}
+{"hex":"08 00 45 00 16 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 16 0A 00 00))","time":88.233}
+{"hex":"08 00 45 00 F9 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F9 09 00 00))","time":88.293}
+{"hex":"08 00 45 00 DB 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: DB 09 00 00))","time":88.322}
+{"hex":"08 00 45 00 BE 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: BE 09 00 00))","time":88.384}
+{"hex":"08 00 45 00 AB 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AB 09 00 00))","time":88.444}
+{"hex":"08 00 45 00 9F 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 9F 09 00 00))","time":88.476}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":88.624}
+{"hex":"08 00 81 00 11 51 00 7F","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":90.894}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":90.934}
+{"kind":"note","text":"The same again.","time":92.117}
+{"kind":"note","text":"continued","time":98.915}
+{"kind":"note","text":"The same after StartPower","time":98.916}
+{"hex":"08 00 81 00 11 51 00 1E","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":98.917}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":98.975}
+{"hex":"08 00 45 00 A4 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: A4 09 00 00))","time":99.037}
+{"hex":"08 00 45 00 AD 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AD 09 00 00))","time":99.037}
+{"hex":"08 00 45 00 C3 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C3 09 00 00))","time":99.066}
+{"hex":"08 00 45 00 DB 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: DB 09 00 00))","time":99.124}
+{"hex":"08 00 45 00 F2 09 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F2 09 00 00))","time":99.184}
+{"hex":"08 00 45 00 09 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 09 0A 00 00))","time":99.214}
+{"hex":"08 00 45 00 21 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 21 0A 00 00))","time":99.276}
+{"hex":"08 00 45 00 38 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 38 0A 00 00))","time":99.335}
+{"hex":"08 00 45 00 50 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 50 0A 00 00))","time":99.363}
+{"hex":"08 00 45 00 67 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 67 0A 00 00))","time":99.424}
+{"hex":"08 00 45 00 7F 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 7F 0A 00 00))","time":99.485}
+{"hex":"08 00 45 00 97 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 97 0A 00 00))","time":99.513}
+{"hex":"08 00 45 00 AF 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AF 0A 00 00))","time":99.575}
+{"hex":"08 00 45 00 C6 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C6 0A 00 00))","time":99.665}
+{"hex":"08 00 45 00 DE 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: DE 0A 00 00))","time":99.666}
+{"hex":"08 00 45 00 F5 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F5 0A 00 00))","time":99.724}
+{"hex":"08 00 45 00 0D 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 0D 0B 00 00))","time":99.753}
+{"hex":"08 00 45 00 25 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 25 0B 00 00))","time":99.814}
+{"hex":"08 00 45 00 3D 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 3D 0B 00 00))","time":99.875}
+{"hex":"08 00 45 00 55 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 55 0B 00 00))","time":99.903}
+{"hex":"08 00 45 00 6D 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 6D 0B 00 00))","time":99.964}
+{"hex":"08 00 45 00 85 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 85 0B 00 00))","time":100.025}
+{"hex":"08 00 45 00 9C 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 9C 0B 00 00))","time":100.054}
+{"hex":"08 00 45 00 B4 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: B4 0B 00 00))","time":100.115}
+{"hex":"0E 00 81 00 01 0B 68 01 00 00 E2 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 1), command: PortOutputCommand.Command.startSpeedForDegrees(360, speed: -30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":100.145}
+{"hex":"08 00 45 00 CC 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: CC 0B 00 00))","time":100.177}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":100.206}
+{"hex":"08 00 45 00 D7 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D7 0B 00 00))","time":100.206}
+{"hex":"08 00 45 00 C7 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C7 0B 00 00))","time":100.265}
+{"hex":"08 00 45 00 B3 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: B3 0B 00 00))","time":100.355}
+{"hex":"08 00 45 00 9B 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 9B 0B 00 00))","time":100.356}
+{"hex":"08 00 45 00 82 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 82 0B 00 00))","time":100.415}
+{"hex":"08 00 45 00 67 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 67 0B 00 00))","time":100.475}
+{"hex":"08 00 45 00 4B 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 4B 0B 00 00))","time":100.507}
+{"hex":"08 00 45 00 2E 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 2E 0B 00 00))","time":100.565}
+{"hex":"08 00 45 00 11 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 11 0B 00 00))","time":100.624}
+{"hex":"08 00 45 00 F5 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F5 0A 00 00))","time":100.655}
+{"hex":"08 00 45 00 D7 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D7 0A 00 00))","time":100.714}
+{"hex":"08 00 45 00 BA 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: BA 0A 00 00))","time":100.775}
+{"hex":"08 00 45 00 9D 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 9D 0A 00 00))","time":100.803}
+{"hex":"08 00 45 00 81 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 81 0A 00 00))","time":100.864}
+{"hex":"08 00 45 00 73 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 73 0A 00 00))","time":100.924}
+{"hex":"08 00 45 00 6C 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 6C 0A 00 00))","time":100.955}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":101.075}
+{"hex":"08 00 81 00 11 51 00 7F","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":103.483}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":103.534}
+{"kind":"note","text":"A and B start forward together. After half a second, A alone is sent BACKWARD.|Watch motor B: does it stop or carry on?","time":104.698}
+{"kind":"note","text":"continued","time":110.138}
+{"kind":"note","text":"A interrupts AB (A7). What does B do?","time":110.138}
+{"hex":"0F 00 81 10 11 0C D0 02 00 00 1E 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x10, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedsForDegrees(720, 30, 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":110.139}
+{"hex":"05 00 82 10 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x10, status: [inProgress])]))","time":110.196}
+{"hex":"08 00 45 01 04 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 04 00 00 00))","time":110.196}
+{"hex":"08 00 45 00 71 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 71 0A 00 00))","time":110.227}
+{"hex":"08 00 45 00 87 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 87 0A 00 00))","time":110.257}
+{"hex":"08 00 45 01 1A 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 1A 00 00 00))","time":110.258}
+{"hex":"08 00 45 00 A0 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: A0 0A 00 00))","time":110.317}
+{"hex":"08 00 45 01 33 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 33 00 00 00))","time":110.346}
+{"hex":"08 00 45 00 BA 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: BA 0A 00 00))","time":110.346}
+{"hex":"08 00 45 01 4D 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 4D 00 00 00))","time":110.346}
+{"hex":"08 00 45 00 D6 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D6 0A 00 00))","time":110.405}
+{"hex":"08 00 45 01 69 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 69 00 00 00))","time":110.407}
+{"hex":"08 00 45 00 F2 0A 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F2 0A 00 00))","time":110.465}
+{"hex":"08 00 45 01 85 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 85 00 00 00))","time":110.466}
+{"hex":"08 00 45 00 0F 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 0F 0B 00 00))","time":110.495}
+{"hex":"08 00 45 01 A2 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: A2 00 00 00))","time":110.496}
+{"hex":"08 00 45 00 2B 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 2B 0B 00 00))","time":110.555}
+{"hex":"08 00 45 01 BF 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: BF 00 00 00))","time":110.556}
+{"hex":"08 00 45 00 49 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 49 0B 00 00))","time":110.615}
+{"hex":"08 00 45 01 DB 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: DB 00 00 00))","time":110.616}
+{"hex":"08 00 45 00 66 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 66 0B 00 00))","time":110.644}
+{"hex":"08 00 45 01 F9 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: F9 00 00 00))","time":110.646}
+{"hex":"08 00 45 00 83 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 83 0B 00 00))","time":110.705}
+{"hex":"08 00 45 01 16 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 16 01 00 00))","time":110.707}
+{"hex":"08 00 45 00 A1 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: A1 0B 00 00))","time":110.765}
+{"hex":"08 00 45 01 34 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 34 01 00 00))","time":110.766}
+{"hex":"08 00 45 00 BE 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: BE 0B 00 00))","time":110.794}
+{"hex":"08 00 45 01 51 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 51 01 00 00))","time":110.795}
+{"hex":"0E 00 81 00 11 0B 5A 00 00 00 E2 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(90, speed: -30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":110.833}
+{"hex":"08 00 45 00 DB 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: DB 0B 00 00))","time":110.855}
+{"hex":"08 00 45 01 6F 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 6F 01 00 00))","time":110.855}
+{"hex":"07 00 82 10 0C 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x10, status: [idle, discarded]), PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":110.884}
+{"hex":"08 00 45 00 E9 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: E9 0B 00 00))","time":110.915}
+{"hex":"08 00 45 01 88 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 88 01 00 00))","time":110.915}
+{"hex":"08 00 45 00 D9 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D9 0B 00 00))","time":110.944}
+{"hex":"08 00 45 01 93 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 93 01 00 00))","time":110.945}
+{"hex":"08 00 45 00 C5 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C5 0B 00 00))","time":111.004}
+{"hex":"08 00 45 00 AD 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AD 0B 00 00))","time":111.065}
+{"hex":"08 00 45 00 96 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 96 0B 00 00))","time":111.094}
+{"hex":"08 00 45 00 8D 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 8D 0B 00 00))","time":111.185}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":111.305}
+{"kind":"note","text":"What did motor B do when A turned back: stop or carry on?","time":115.232}
+{"kind":"note","text":"answer: stop","time":125.497}
+{"kind":"note","text":"A starts forward. After half a second, both are sent BACKWARD by a quarter turn.","time":125.497}
+{"kind":"note","text":"continued","time":133.703}
+{"kind":"note","text":"AB interrupts A (A7)","time":133.704}
+{"hex":"0E 00 81 00 11 0B D0 02 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(720, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":133.704}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":133.746}
+{"hex":"08 00 45 00 92 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 92 0B 00 00))","time":133.779}
+{"hex":"08 00 45 00 97 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 97 0B 00 00))","time":133.779}
+{"hex":"08 00 45 00 AD 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AD 0B 00 00))","time":133.836}
+{"hex":"08 00 45 00 C7 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C7 0B 00 00))","time":133.868}
+{"hex":"08 00 45 00 E1 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: E1 0B 00 00))","time":133.926}
+{"hex":"08 00 45 00 FD 0B 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: FD 0B 00 00))","time":133.986}
+{"hex":"08 00 45 00 19 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 19 0C 00 00))","time":134.015}
+{"hex":"08 00 45 00 36 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 36 0C 00 00))","time":134.076}
+{"hex":"08 00 45 00 53 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 53 0C 00 00))","time":134.136}
+{"hex":"08 00 45 00 70 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 70 0C 00 00))","time":134.165}
+{"hex":"08 00 45 00 8E 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 8E 0C 00 00))","time":134.226}
+{"hex":"08 00 45 00 AB 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AB 0C 00 00))","time":134.286}
+{"hex":"08 00 45 00 C9 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C9 0C 00 00))","time":134.315}
+{"hex":"08 00 45 00 E7 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: E7 0C 00 00))","time":134.376}
+{"hex":"0F 00 81 10 11 0C 5A 00 00 00 E2 E2 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x10, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedsForDegrees(90, -30, -30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":134.383}
+{"hex":"08 00 45 00 04 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 04 0D 00 00))","time":134.436}
+{"hex":"07 00 82 00 0C 10 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, discarded]), PortOutputCommandFeedback.Port(port: 0x10, status: [inProgress])]))","time":134.438}
+{"hex":"08 00 45 01 8E 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 8E 01 00 00))","time":134.438}
+{"hex":"08 00 45 00 01 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 01 0D 00 00))","time":134.468}
+{"hex":"08 00 45 01 89 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 89 01 00 00))","time":134.469}
+{"hex":"08 00 45 00 F1 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F1 0C 00 00))","time":134.526}
+{"hex":"08 00 45 01 75 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 75 01 00 00))","time":134.528}
+{"hex":"08 00 45 00 DD 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: DD 0C 00 00))","time":134.586}
+{"hex":"08 00 45 01 5E 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 5E 01 00 00))","time":134.588}
+{"hex":"08 00 45 00 C6 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: C6 0C 00 00))","time":134.617}
+{"hex":"08 00 45 01 47 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 47 01 00 00))","time":134.617}
+{"hex":"08 00 45 00 AC 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AC 0C 00 00))","time":134.677}
+{"hex":"08 00 45 01 33 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 33 01 00 00))","time":134.679}
+{"hex":"08 00 45 00 A6 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: A6 0C 00 00))","time":134.736}
+{"hex":"05 00 82 10 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x10, status: [idle, completed])]))","time":134.826}
+{"kind":"note","text":"A turns forward by one turn, B BACKWARD by one and a half, at the same time.","time":138.697}
+{"kind":"note","text":"continued","time":146.498}
+{"kind":"note","text":"A and B at the same time, independently","time":146.499}
+{"hex":"0E 00 81 00 11 0B 68 01 00 00 1E 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(360, speed: 30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":146.499}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":146.557}
+{"hex":"08 00 45 00 AB 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: AB 0C 00 00))","time":146.558}
+{"hex":"08 00 45 00 BD 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: BD 0C 00 00))","time":146.617}
+{"hex":"08 00 45 00 D6 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D6 0C 00 00))","time":146.649}
+{"hex":"0E 00 81 01 11 0B 1C 02 00 00 E2 32 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x01, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForDegrees(540, speed: -30, maxPower: 50, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":146.658}
+{"hex":"05 00 82 01 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x01, status: [inProgress])]))","time":146.708}
+{"hex":"08 00 45 00 F1 0C 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F1 0C 00 00))","time":146.708}
+{"hex":"08 00 45 01 2E 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 2E 01 00 00))","time":146.708}
+{"hex":"08 00 45 00 0C 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 0C 0D 00 00))","time":146.767}
+{"hex":"08 00 45 01 1C 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 1C 01 00 00))","time":146.769}
+{"hex":"08 00 45 00 29 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 29 0D 00 00))","time":146.796}
+{"hex":"08 00 45 01 06 01 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 06 01 00 00))","time":146.797}
+{"hex":"08 00 45 00 45 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 45 0D 00 00))","time":146.857}
+{"hex":"08 00 45 01 EE 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: EE 00 00 00))","time":146.859}
+{"hex":"08 00 45 00 62 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 62 0D 00 00))","time":146.917}
+{"hex":"08 00 45 01 D5 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: D5 00 00 00))","time":146.918}
+{"hex":"08 00 45 00 7F 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 7F 0D 00 00))","time":146.977}
+{"hex":"08 00 45 01 B9 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: B9 00 00 00))","time":146.978}
+{"hex":"08 00 45 00 9D 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 9D 0D 00 00))","time":147.006}
+{"hex":"08 00 45 01 9D 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 9D 00 00 00))","time":147.007}
+{"hex":"08 00 45 00 BA 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: BA 0D 00 00))","time":147.067}
+{"hex":"08 00 45 01 81 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 81 00 00 00))","time":147.069}
+{"hex":"08 00 45 00 D7 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: D7 0D 00 00))","time":147.097}
+{"hex":"08 00 45 01 64 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 64 00 00 00))","time":147.098}
+{"hex":"08 00 45 00 F5 0D 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: F5 0D 00 00))","time":147.157}
+{"hex":"08 00 45 01 47 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 47 00 00 00))","time":147.159}
+{"hex":"08 00 45 00 08 0E 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 08 0E 00 00))","time":147.217}
+{"hex":"08 00 45 01 2A 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 2A 00 00 00))","time":147.218}
+{"hex":"08 00 45 00 15 0E 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x00, data: 15 0E 00 00))","time":147.247}
+{"hex":"08 00 45 01 0D 00 00 00","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 0D 00 00 00))","time":147.248}
+{"hex":"08 00 45 01 F0 FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: F0 FF FF FF))","time":147.307}
+{"hex":"08 00 45 01 D2 FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: D2 FF FF FF))","time":147.367}
+{"hex":"05 00 82 00 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [idle, completed])]))","time":147.396}
+{"hex":"08 00 45 01 B5 FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: B5 FF FF FF))","time":147.398}
+{"hex":"08 00 45 01 97 FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 97 FF FF FF))","time":147.457}
+{"hex":"08 00 45 01 79 FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 79 FF FF FF))","time":147.516}
+{"hex":"08 00 45 01 5C FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 5C FF FF FF))","time":147.547}
+{"hex":"08 00 45 01 3F FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 3F FF FF FF))","time":147.607}
+{"hex":"08 00 45 01 2B FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 2B FF FF FF))","time":147.667}
+{"hex":"08 00 45 01 1E FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 1E FF FF FF))","time":147.696}
+{"hex":"08 00 45 01 1A FF FF FF","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x01, data: 1A FF FF FF))","time":147.758}
+{"hex":"05 00 82 01 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x01, status: [idle, completed])]))","time":147.847}
+{"hex":"08 00 81 10 11 51 00 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x10, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":150.884}
+{"hex":"05 00 82 10 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x10, status: [idle, completed])]))","time":150.938}
+{"hex":"0A 00 41 00 02 05 00 00 00 00","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x00, mode: 2, deltaInterval: 5, notificationsEnabled: false))","time":151.041}
+{"hex":"0A 00 47 00 02 05 00 00 00 00","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x00, mode: 2, deltaInterval: 5, notificationsEnabled: false))","time":151.087}
+{"hex":"0A 00 41 01 02 05 00 00 00 00","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x01, mode: 2, deltaInterval: 5, notificationsEnabled: false))","time":151.201}
+{"hex":"0A 00 47 01 02 05 00 00 00 00","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x01, mode: 2, deltaInterval: 5, notificationsEnabled: false))","time":151.236}
+{"kind":"state","text":"disconnected: closed","time":153.453}

@@ -16,6 +16,20 @@ struct CommandFailure: Error, CustomStringConvertible {
             case .timedOut(let type): "The hub did not answer \(type)."
             case .notConnected: "The connection to the hub was lost."
             case .nothingAttached(let port): "Nothing is attached to port \(port)."
+            case .motorNotFound: "The hub has no such motor."
+            }
+    }
+
+    init(_ error: MotorError) {
+        description =
+            switch error {
+            case .interrupted: "Interrupted: the motor was stalled, or another command took over."
+            case .bufferFull: "Another command is already waiting."
+            case .speedOutOfRange(let speed): "The speed cannot be \(speed)."
+            case .powerOutOfRange(let power): "The power cannot be \(power)."
+            case .degreesOutOfRange(let degrees): "Cannot turn by \(degrees) degrees. The sign belongs to the speed."
+            case .positionOutOfRange(let position): "The position cannot be \(position)."
+            case .durationOutOfRange(let duration): "The time cannot be \(duration)."
             }
     }
 

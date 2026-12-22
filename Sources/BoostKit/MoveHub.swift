@@ -80,6 +80,40 @@ public final class MoveHub: Sendable {
             })
     }
 
+    // MARK: Motors
+
+    /// The first of the two built-in motors.
+    public var motorA: Motor {
+        get async throws { Motor(port: try await motorsAB.portA, session: session) }
+    }
+
+    public var motorB: Motor {
+        get async throws { Motor(port: try await motorsAB.portB, session: session) }
+    }
+
+    /// Both built-in motors, synchronized.
+    ///
+    /// Found through the virtual port, which names its motors. Port numbers differ between firmwares. SPEC-A9
+    public var motorsAB: MotorPair {
+        get async throws {
+            for device in await attachedDevices where device.type == .internalMotorWithTacho {
+                if case .virtual(let portA, let portB) = device.kind {
+                    return MotorPair(port: device.port, portA: portA, portB: portB, session: session)
+                }
+            }
+            throw HubError.motorNotFound
+        }
+    }
+
+    /// The motors plugged into ports C and D, in this order. May be empty.
+    public var externalMotors: [Motor] {
+        get async {
+            await attachedDevices.filter { $0.type == .externalMotorWithTacho }.map {
+                Motor(port: $0.port, session: session)
+            }
+        }
+    }
+
     /// Asks the hub for the modes of a port. Takes a few seconds for a device with many modes.
     public func describe(_ port: PortID) async throws -> PortDescription {
         try await session.describe(port)

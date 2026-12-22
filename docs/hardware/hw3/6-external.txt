@@ -1,0 +1,32 @@
+pause THE EXTERNAL MOTOR ON PORT C WILL MOVE in this script, at up to 50 % power. Can it turn freely?|First: 1 second in one direction, then 1 second in the OTHER.
+0A 00 41 02 02 05 00 00 00 01
+0B 00 81 02 11 51 02 00 00 00 00
+wait 0.5
+# StartPower, StartSpeed
+08 00 81 02 11 51 00 1E
+wait 1
+08 00 81 02 11 51 00 7F
+wait 0.5
+09 00 81 02 11 07 E2 32 00
+wait 1
+09 00 81 02 11 07 00 32 00
+wait 1
+08 00 81 02 11 51 00 00
+wait 0.5
+
+pause Three movements: 1 second, then one turn the OTHER way, then to where it was at the start.
+# For time, for degrees, to a position
+0C 00 81 02 11 09 E8 03 1E 32 7F 00
+wait 2
+0E 00 81 02 11 0B 68 01 00 00 E2 32 7F 00
+wait 3
+0E 00 81 02 11 0D 00 00 00 00 1E 32 7F 00
+wait 4
+
+pause THE MOTOR WILL PUSH AGAINST YOUR HAND for up to 5 seconds, at up to 30 % power.|Hold its wheel or axle FIRMLY with one hand, then press Return with the other. Keep holding until the next prompt.|Watch: does it give up earlier?
+# HOLD ...
+0E 00 81 02 11 0B 68 01 00 00 14 1E 7F 00
+wait 5
+08 00 81 02 11 51 00 00
+ask LET GO. Did the motor stop pushing by itself, and after how long, roughly?
+0A 00 41 02 02 05 00 00 00 00

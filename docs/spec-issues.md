@@ -40,6 +40,9 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A25 | 3.7.4 | The hub announces port **0x46** with type **0x0042**, which is not in the spec. Modes `TRIGGER`, `CANVAS`, `VAR`, neither input nor output (HW-1). Purpose unknown. | Not known to them | Report as `.unknown(0x42)`, never write to it | Not needed for Phase 1 |
 | A26 | 3.26 | One Port Value (Single) message may carry several ports, but the sizes needed to split it depend on their modes. | Not checked for this | Treat everything after the port ID as the value of that port; a wrong size then fails when reading it | Never seen in HW-1. Look for it whenever several ports report at once |
 | A27 | 3.20, 3.27 | A value request (0x21, type 0x00) in combined mode was answered with a complete 0x46 eight times, but once not at all within 160 ms, until a reset was sent (HW-2, motor A). | – | In combined mode, never wait for a reply to a value request; rely on notifications | Send several value requests in combined mode with 1 s between them, with and without changes in between |
+| A28 | 3.38.1, 4.2 | Feedback is a bit field, but the tables cover only some combinations. Not covered, for example: idle alone, or in progress together with completed while only one command is known. | Not checked for this | Take the bits literally and never report a command as completed without the completed bit (`PortCommandTracker`) | Look for unlisted combinations in all of HW-3 |
+| A29 | 3.32.3, 4.1 | What SetAccTime does while a movement is running is not described. | Not checked for this | Send it buffered (0x01), never immediately | Send both ways during a movement |
+| A30 | 4.1 | "Not allowed": a command for the buffer while the buffer is full. What the hub does is not stated. | Not checked for this | BoostKit never sends one and throws `MotorError.bufferFull` | Send three in a row |
 
 ### Results of HW-1
 
@@ -83,6 +86,32 @@ mode dump (`HubSessionTests`).
 | A23 | confirmed, meaning unknown | 0x02 follows each 0x01 within 2 ms, both for a 0.15 s press and a 1.56 s press. Releasing sends 0x00 only. So it does not signal a long press (`hw2-6`) |
 | A26 | open | Not seen in HW-2 either |
 | C2, C3 | partly | Mode 8 (SPEC 1) of the Color & Distance Sensor: colour (0xFF = none), distance (10 = nothing in range, 0 = closest), always 0xFF, and a fourth value whose meaning is unknown; it differs between notifications and replies to value requests. A red brick at 2 cm reads as 9; blue read as 0, 3 or 5 (`hw2-5`) |
+
+### Results of HW-3
+
+2026-12-22, same hub and firmware as HW-1. `PortCommandReplayTests` follows every command of these sessions. The hub
+answered commands within 34 to 92 ms and sent no error.
+
+| ID | Status | Evidence |
+|---|---|---|
+| A4 | confirmed | Three starts through 0x01 were answered within 63 ms, none late. The delay seen in HW-1 did not come back; its cause remains unknown (`hw3-1`) |
+| A5 | confirmed | Plain 0x02 drives both motors, each with its own power (`hw3-2`) |
+| A6 | confirmed | **Stall:** "discarded, idle" (0x0C) 1.3 to 1.6 s after the start, for movements by degrees and by time, and on the external motor. The motor then stops pushing. **Endless:** StartPower and StartSpeed complete at once (0x0A). When blocked, StartSpeed keeps pushing and nothing is reported. A buffered command after one of them starts immediately (`hw3-3`, `hw3-4`, `hw3-6`) |
+| A7 | confirmed | A during AB: `07 00 82 10 0C 00 01`, and **B stops**. AB during A: `07 00 82 00 0C 10 01`. A and B on their own do not affect each other (`hw3-3`) |
+| A18 | confirmed for 0x15 and 0x54, open for the PIDs | **No effect.** After InvertMotorDirection the motor turned the same way as before. After StallEnableDisable 0 a blocked motor gave up after 1.35 s, as with stall detection on. BoostKit does not offer them (`hw3-4`, `hw3-5`) |
+| A24 | confirmed | The sub-command 0x7F, which does not exist, also gets 0x0A. Nothing moves (`hw3-5`) |
+| A28 | confirmed as far as seen | Only combinations from the tables occurred: 0x01, 0x03, 0x05, 0x0A, 0x0C, 0x0E, 0x10 |
+| A29 | confirmed | **Immediately:** the hub reports the movement as discarded (0x0E), but the motor carries on to its target, and the end is never reported. **Buffered:** 0x10, then one 0x0A for both at the end of the movement (`hw3-3`) |
+| A30 | confirmed | The third command is dropped **without feedback or error**; the other two are unaffected (`hw3-3`) |
+| B10 | confirmed | Absolute: from 90, a target of 180 ended at 183 (`hw3-1`) |
+| B16 | **spec is wrong** | PresetEncoder(100, 200) set the virtual encoder too, to the average, 150. PresetEncoder(500) on AB set all three (`hw3-2`) |
+| C6 | partly | Profile 0 works: with 2 s for each, a 3 s run at speed 50 covered 1811 degrees instead of 2425 (`hw3-1`) |
+| C9 | partly | The encoder position survives a disconnect: after a turn of 360 and a new connection, going to 0 took as long as the turn (0.84 s). The position itself was not logged (`hw3-7a`, `hw3-7b`). Still unknown: whether running motors stop when the connection is lost |
+
+Also seen: without bit 0 of the execution byte the hub sends no feedback at all (`hw3-1`). Commands for single motors
+work on AB and drive both (`hw3-2`). The position of AB is the average of A and B, and 3.36 is right about the split:
+360 degrees at speeds 40 and 20 turned A by 485 and B by 243 (`hw3-2`). Cancelling a `boostctl motor` command braked the
+motor as decided in D2 (`hw3-7d`).
 
 ## B. Contradictions where one reading is clearly right
 

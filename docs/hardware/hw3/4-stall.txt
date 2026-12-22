@@ -1,0 +1,38 @@
+pause MOTOR A WILL PUSH AGAINST YOUR HAND, four times, at up to 30 % power. Fingers away from gears.|You get a prompt before each time, and the motor is released after it.
+0A 00 41 00 02 05 00 00 00 01
+
+# StartSpeedForDegrees, blocked (A6, D3)
+pause Hold the wheel on motor A FIRMLY with one hand, then press Return with the other.|The motor pushes for up to 5 seconds. Keep holding until the next prompt.|Watch: does it give up earlier?
+# HOLD ...
+0E 00 81 00 11 0B 68 01 00 00 14 1E 7F 00
+wait 5
+08 00 81 00 11 51 00 00
+ask LET GO. Did the motor stop pushing by itself, and after how long, roughly?
+
+# StartSpeedForTime, blocked
+pause Hold the wheel again, then press Return. Up to 4 seconds this time.
+# HOLD ...
+0C 00 81 00 11 09 D0 07 14 1E 7F 00
+wait 4
+08 00 81 00 11 51 00 00
+ask LET GO. Did the motor stop pushing by itself, and after how long, roughly?
+
+# StartSpeed, blocked
+pause Hold the wheel again, then press Return. 4 seconds.
+# HOLD ...
+09 00 81 00 11 07 14 1E 00
+wait 4
+08 00 81 00 11 51 00 00
+ask LET GO. Did the motor stop pushing by itself, and after how long, roughly?
+
+# StallEnableDisable (A18): the first movement again, with stall detection off
+pause Last time: hold the wheel again, then press Return. 5 seconds.|Watch: is it different from the first time?
+# HOLD ...
+08 00 81 00 11 54 00 00
+0E 00 81 00 11 0B 68 01 00 00 14 1E 7F 00
+wait 5
+08 00 81 00 11 51 00 00
+# On again
+08 00 81 00 11 54 00 01
+ask LET GO for good. Did it stop pushing by itself, and was it different from the first time?
+0A 00 41 00 02 05 00 00 00 00

@@ -1,0 +1,78 @@
+pause MOTORS A AND B WILL MOVE in this script, at up to 50 % power. Wheels off the ground?|You are asked before every movement, so take your time.|First: A and B turn in OPPOSITE directions for 1 second.
+# Position updates from A, B and AB
+0A 00 41 00 02 05 00 00 00 01
+0A 00 41 01 02 05 00 00 00 01
+0A 00 41 10 02 05 00 00 00 01
+
+# StartPower for both (A5): opposite directions, then brake
+08 00 81 10 11 02 1E E2
+wait 1
+08 00 81 10 11 02 7F 7F
+wait 1
+
+pause Both motors run FORWARD for 1 second, stop, then are released.
+# StartSpeed for both, then hold, then float
+0A 00 81 10 11 08 1E 1E 32 00
+wait 1
+0A 00 81 10 11 08 00 00 32 00
+wait 1
+08 00 81 10 11 02 00 00
+wait 0.5
+
+pause A and B turn in OPPOSITE directions for 1 second.
+# StartSpeedForTime for both: 1 s, opposite directions
+0D 00 81 10 11 0A E8 03 1E E2 32 7F 00
+wait 2
+
+pause Both turn forward: A more than one turn, B HALF as far.
+# StartSpeedForDegrees for both: 360 degrees, B at half speed. By the formula in 3.36, A turns 480 and B 240.
+0B 00 81 10 11 51 02 00 00 00 00
+wait 0.5
+05 00 21 00 00
+05 00 21 01 00
+05 00 21 10 00
+0F 00 81 10 11 0C 68 01 00 00 28 14 32 7F 00
+wait 4
+05 00 21 00 00
+05 00 21 01 00
+05 00 21 10 00
+
+pause A turns forward by half a turn, B BACKWARD by a quarter.|Watch: do they arrive at the same time?
+# GotoPosition for both, from 0: A to 180, B to -90. Do they arrive together?
+0B 00 81 10 11 51 02 00 00 00 00
+wait 0.5
+12 00 81 10 11 0E B4 00 00 00 A6 FF FF FF 1E 32 7F 00
+wait 3
+05 00 21 00 00
+05 00 21 01 00
+05 00 21 10 00
+
+ask Did A and B arrive at the same time?
+# PresetEncoder (B16): first for A and B only, then for all three
+0E 00 81 10 11 14 64 00 00 00 C8 00 00 00
+wait 0.5
+05 00 21 00 00
+05 00 21 01 00
+05 00 21 10 00
+0B 00 81 10 11 51 02 F4 01 00 00
+wait 0.5
+05 00 21 00 00
+05 00 21 01 00
+05 00 21 10 00
+
+pause Three short movements with short stops between them.|Watch: do BOTH motors move each time?
+# Commands for single motors, sent to AB
+09 00 81 10 11 07 1E 32 00
+wait 1
+08 00 81 10 11 51 00 7F
+wait 0.5
+0C 00 81 10 11 09 F4 01 E2 32 7F 00
+wait 1.5
+0E 00 81 10 11 0B B4 00 00 00 1E 32 7F 00
+wait 2
+
+08 00 81 10 11 51 00 00
+ask Did both motors move all three times?
+0A 00 41 00 02 05 00 00 00 00
+0A 00 41 01 02 05 00 00 00 00
+0A 00 41 10 02 05 00 00 00 00

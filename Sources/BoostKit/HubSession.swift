@@ -22,6 +22,25 @@ actor HubSession {
         var continuation: CheckedContinuation<Message, any Error>?
     }
 
+    /// How far a motor command has to get before its caller continues.
+    enum Milestone: Sendable {
+        /// The hub is executing it, or has it in its buffer.
+        case accepted
+        case completed
+    }
+
+    private struct Output {
+        var port: PortID
+        var milestone: Milestone
+        /// Whether the motor has to be stopped if nobody waits for this command any more. Decision D2 in `plan.md`
+        var needsBrake: Bool
+        /// Nil once the caller has been answered. The hub's feedback is still needed to follow the port.
+        var continuation: CheckedContinuation<Void, any Error>?
+        var isAbandoned = false
+        /// Runs until the hub accepts the command.
+        var timer: Task<Void, Never>?
+    }
+
     /// Devices with equal keys have the same modes.
     private struct DeviceKey: Hashable {
         var type: IOType
@@ -41,6 +60,11 @@ actor HubSession {
     private var timer: Task<Void, Never>?
     private var waiting: [Request] = []
     private var nextID = 0
+
+    /// Motor commands that the hub is not done with, by ID. The IDs are in the order of sending.
+    private var outputs: [Int: Output] = [:]
+    private var trackers: [PortID: PortCommandTracker] = [:]
+    private let (outbox, outboxContinuation) = AsyncStream.makeStream(of: (id: Int, message: Message).self)
 
     private(set) var devices: [PortID: AttachedDevice] = [:]
     /// As last confirmed by the hub.
@@ -70,6 +94,10 @@ actor HubSession {
             for await message in messages { await self?.handle(message) }
             await self?.linkDidClose()
         }
+        // One task sends all of them, so that they reach the hub in the order in which the trackers know them.
+        Task { [weak self, outbox] in
+            for await output in outbox { await self?.transmit(output.message, id: output.id) }
+        }
         try await link.open(hub: id, timeout: timeout)
         do {
             // The hub switches off if it receives nothing (SPEC-A11), and it answers this only after announcing its
@@ -82,7 +110,15 @@ actor HubSession {
         }
     }
 
+    /// Waits for the brakes of cancelled commands first. Without a connection nobody could stop those motors.
     func disconnect() async {
+        for id in outputs.keys.sorted() {
+            guard let output = outputs[id], output.milestone == .accepted, output.continuation == nil,
+                isUnanswered(id, on: output.port)
+            else { continue }
+            // Ends when the hub answers, or when its time is up.
+            try? await withCheckedThrowingContinuation { outputs[id]?.continuation = $0 }
+        }
         await link.disconnect()
         linkDidClose()
     }
@@ -96,6 +132,9 @@ actor HubSession {
         waiting = []
         late = []
         for request in requests { request.continuation?.resume(throwing: HubError.notConnected) }
+        outboxContinuation.finish()
+        for id in outputs.keys.sorted() { finishOutput(id, with: .failure(HubError.notConnected)) }
+        trackers = [:]
         devices = [:]
         inputFormats = [:]
         readingBroadcaster.finish()
@@ -168,6 +207,10 @@ actor HubSession {
         switch message {
         case .hubAttachedIO(let event): update(event)
         case .portInputFormatSingle(let format): inputFormats[format.port] = format
+        case .portOutputCommandFeedback(let feedback):
+            for port in feedback.ports { update(port) }
+        case .genericError(let error) where error.command == .portOutputCommand && error.code != .ack:
+            rejectOldestOutput(error.code)
         case .portValueSingle(let value):
             // A hub starts in mode 0. Several ports in one message have never been seen. SPEC-A26
             let mode = inputFormats[value.port]?.mode ?? 0
@@ -214,9 +257,141 @@ actor HubSession {
         case .detached(let port):
             devices[port] = nil
             inputFormats[port] = nil
+            trackers[port] = nil
+            for (id, output) in outputs where output.port == port {
+                finishOutput(id, with: .failure(HubError.nothingAttached(port)))
+            }
         case .unknown:
             break
         }
+    }
+
+    // MARK: Motor commands
+
+    /// Sends a command and waits until it has reached the milestone. Never repeats it.
+    ///
+    /// Throws `MotorError.interrupted` if another command takes over, or if the motor is stalled (decision D3 in
+    /// `plan.md`). If the task is cancelled, or the hub does not react, the motor is stopped if `needsBrake` is set.
+    func perform(
+        _ command: PortOutputCommand.Command, on port: PortID, immediately: Bool, until milestone: Milestone,
+        needsBrake: Bool
+    ) async throws {
+        try Task.checkCancellation()
+        guard isOpen else { throw HubError.notConnected }
+        guard devices[port] != nil else { throw HubError.nothingAttached(port) }
+        // The hub has room for one more command than the one in progress. Counting those it has not answered yet is
+        // cautious: some of them may be over by the time this one arrives.
+        if !immediately, trackers[port, default: PortCommandTracker()].commands.count >= 2 {
+            throw MotorError.bufferFull
+        }
+        let id = nextID
+        nextID += 1
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation {
+                enqueue(
+                    command, id: id, immediately: immediately,
+                    Output(port: port, milestone: milestone, needsBrake: needsBrake, continuation: $0))
+            }
+        } onCancel: {
+            Task { await self.abandon(id) }
+        }
+    }
+
+    private func enqueue(
+        _ command: PortOutputCommand.Command, id: Int, immediately: Bool, _ output: Output
+    ) {
+        outputs[id] = output
+        trackers[output.port, default: PortCommandTracker()].send(.init(id: id, isImmediate: immediately))
+        let message = PortOutputCommand(
+            port: output.port, execution: .init(immediately: immediately, feedback: true), command: command)
+        outboxContinuation.yield((id, .portOutputCommand(message)))
+    }
+
+    private func transmit(_ message: Message, id: Int) async {
+        do {
+            try await link.send(message)
+        } catch {
+            if let port = outputs[id]?.port { trackers[port]?.remove(id) }
+            finishOutput(id, with: .failure(error))
+            return
+        }
+        // The feedback may have been faster.
+        guard let output = outputs[id], isUnanswered(id, on: output.port) else { return }
+        outputs[id]?.timer = Task {
+            do { try await sleep(requestTimeout) } catch { return }
+            timeOutOutput(id)
+        }
+    }
+
+    private func isUnanswered(_ id: Int, on port: PortID) -> Bool {
+        trackers[port]?.unanswered.contains { $0.id == id } ?? false
+    }
+
+    /// The command may have reached the hub all the same.
+    private func timeOutOutput(_ id: Int) {
+        guard let output = outputs[id], isUnanswered(id, on: output.port) else { return }
+        let isReplaced = trackers[output.port]?.isReplaced(id) ?? false
+        trackers[output.port]?.remove(id)
+        finishOutput(id, with: .failure(HubError.timedOut(.portOutputCommand)))
+        if output.needsBrake, !isReplaced { brake(output.port) }
+    }
+
+    /// The error does not name the port. The oldest command without an answer is the best guess. SPEC-A12
+    private func rejectOldestOutput(_ code: ErrorCode) {
+        let unanswered = trackers.values.flatMap { $0.unanswered.map(\.id) }
+        guard let id = unanswered.min(), let port = outputs[id]?.port else { return }
+        trackers[port]?.remove(id)
+        finishOutput(id, with: .failure(HubError.rejected(.portOutputCommand, code)))
+    }
+
+    private func update(_ feedback: PortOutputCommandFeedback.Port) {
+        let port = feedback.port
+        for outcome in trackers[port]?.receive(feedback.status) ?? [] {
+            switch outcome.fate {
+            case .completed: finishOutput(outcome.id, with: .success(()))
+            case .discarded: finishOutput(outcome.id, with: .failure(MotorError.interrupted))
+            }
+        }
+        for command in trackers[port]?.accepted ?? [] {
+            outputs[command.id]?.timer?.cancel()
+            outputs[command.id]?.timer = nil
+            if outputs[command.id]?.milestone == .accepted {
+                outputs[command.id]?.continuation?.resume()
+                outputs[command.id]?.continuation = nil
+            }
+        }
+        stopAbandonedCommand(on: port)
+    }
+
+    private func finishOutput(_ id: Int, with result: Result<Void, any Error>) {
+        guard let output = outputs.removeValue(forKey: id) else { return }
+        output.timer?.cancel()
+        output.continuation?.resume(with: result)
+    }
+
+    /// Does nothing for a command that has already reached its milestone.
+    private func abandon(_ id: Int) {
+        guard let output = outputs[id], let continuation = output.continuation else { return }
+        outputs[id]?.continuation = nil
+        outputs[id]?.isAbandoned = true
+        continuation.resume(throwing: CancellationError())
+        stopAbandonedCommand(on: output.port)
+    }
+
+    /// A command in the buffer cannot be taken back by itself: any immediate command also stops the one in progress,
+    /// which may belong to somebody else. So a buffered command is stopped as soon as it is its turn.
+    private func stopAbandonedCommand(on port: PortID) {
+        guard let tracker = trackers[port], let first = tracker.commands.first, let output = outputs[first.id],
+            output.isAbandoned, output.needsBrake, !tracker.isReplaced(first.id)
+        else { return }
+        brake(port)
+    }
+
+    private func brake(_ port: PortID) {
+        let id = nextID
+        nextID += 1
+        enqueue(
+            .startPower(.brake), id: id, immediately: true, Output(port: port, milestone: .accepted, needsBrake: false))
     }
 
     // MARK: Hub properties

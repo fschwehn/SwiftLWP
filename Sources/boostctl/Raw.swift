@@ -13,6 +13,11 @@ struct Raw: AsyncParsableCommand {
               # text      a note for the log
               wait 2.5    wait for this many seconds
               pause text  show the text and wait for Return
+              ask text    show the text, wait for an answer and log it
+            In the last two, | starts a new line.
+
+            A script shows only its notes and prompts. The messages go to the log, and to the screen with \
+            --show-messages.
             """)
 
     @Argument(help: "Messages to send, each in quotes.")
@@ -20,6 +25,9 @@ struct Raw: AsyncParsableCommand {
 
     @Option(help: "Read the input from this file.", completion: .file())
     var script: String?
+
+    @Flag(help: "With a script, also print every message.")
+    var showMessages = false
 
     @OptionGroup var options: ConnectionOptions
 
@@ -42,7 +50,8 @@ struct Raw: AsyncParsableCommand {
     func run() async throws {
         // Before connecting, so that a typing error costs no time with the hub.
         let inputs = try scriptedInputs()
-        let transcript = try Transcript(logPath: options.log, redacts: !options.showIdentity)
+        let transcript = try Transcript(
+            logPath: options.log, redacts: !options.showIdentity, showsMessages: script == nil || showMessages)
         let connection = HubConnection()
 
         let events = connection.events()
@@ -60,6 +69,9 @@ struct Raw: AsyncParsableCommand {
             throw error
         }
         try await session.value
+        if script != nil {
+            print("\nFinished. " + (options.log.map { "The log is in \($0)." } ?? "Nothing was logged."))
+        }
     }
 
     private func runSession(
@@ -74,7 +86,10 @@ struct Raw: AsyncParsableCommand {
             }
 
             if let inputs {
-                for input in inputs { try await perform(input, on: connection, transcript) }
+                let prompts = Prompt.prompts(in: inputs)
+                for (index, input) in inputs.enumerated() {
+                    try await perform(input, prompt: prompts[index], on: connection, transcript)
+                }
             } else {
                 try await readKeyboard(connection, transcript)
             }
@@ -108,14 +123,18 @@ struct Raw: AsyncParsableCommand {
         while let line = await readLineInBackground() {
             try Task.checkCancellation()
             do {
-                if let input = try RawInput(line: line) { try await perform(input, on: connection, transcript) }
+                if let input = try RawInput(line: line) {
+                    try await perform(input, prompt: Prompt(input), on: connection, transcript)
+                }
             } catch let error as RawInput.SyntaxError {
                 print("Cannot read this line: \(error.line)")
             }
         }
     }
 
-    private func perform(_ input: RawInput, on connection: HubConnection, _ transcript: Transcript) async throws {
+    private func perform(
+        _ input: RawInput, prompt: Prompt?, on connection: HubConnection, _ transcript: Transcript
+    ) async throws {
         switch input {
         case .send(let data):
             try await connection.send(data)
@@ -124,13 +143,28 @@ struct Raw: AsyncParsableCommand {
             try await Task.sleep(for: .seconds(seconds))
         case .note(let text):
             try await transcript.note(text)
-        case .pause(let text):
-            try await transcript.note("\(text)  [press Return]")
+        case .pause(let text), .ask(let text):
+            try await transcript.note(text, isShown: false)
             // Without input there is nobody to confirm, for example that the wheels are off the ground.
-            guard await readLineInBackground() != nil else { throw CommandFailure("Input ended at a pause.") }
+            guard let answer = await show(prompt ?? Prompt(kind: .pause, text: text)) else {
+                throw CommandFailure("Input ended at a prompt.")
+            }
             try Task.checkCancellation()
-            try await transcript.note("continued")
+            if case .ask = input {
+                try await transcript.note("answer: \(answer.isEmpty ? "(none)" : answer)", isShown: false)
+            } else {
+                try await transcript.note("continued", isShown: false)
+            }
         }
+    }
+
+    private func show(_ prompt: Prompt) async -> String? {
+        // A Return pressed too early must not confirm a prompt that nobody has read yet.
+        if isatty(STDIN_FILENO) == 1 { tcflush(STDIN_FILENO, TCIFLUSH) }
+        let isColored = isatty(STDOUT_FILENO) == 1 && ProcessInfo.processInfo.environment["NO_COLOR"] == nil
+        print(prompt.rendered(colored: isColored), terminator: "")
+        fflush(stdout)
+        return await readLineInBackground()
     }
 }
 

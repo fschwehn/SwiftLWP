@@ -1,0 +1,27 @@
+pause MOTOR A WILL MOVE in this script, at up to 50 % power. Wheels off the ground?|First comes a command that does not exist. NOTHING should move for 1 second.
+0A 00 41 00 02 05 00 00 00 01
+# A sub-command that does not exist (A24). Should not move anything.
+06 00 81 00 11 7F
+wait 1
+
+ask Did anything move?
+pause Motor A turns by half a turn, THREE times.|Watch the direction each time: does the second one go the other way?
+# InvertMotorDirection (A18): the same movement normal, inverted, normal
+0B 00 81 00 11 51 02 00 00 00 00
+wait 0.5
+0E 00 81 00 11 0B B4 00 00 00 1E 32 7F 00
+wait 2
+07 00 81 00 11 15 01
+wait 0.5
+05 00 21 00 00
+0E 00 81 00 11 0B B4 00 00 00 1E 32 7F 00
+wait 2
+07 00 81 00 11 15 00
+wait 0.5
+05 00 21 00 00
+0E 00 81 00 11 0B B4 00 00 00 1E 32 7F 00
+wait 2
+
+08 00 81 00 11 51 00 00
+ask Which way did the three half turns go? For example: same, other, same
+0A 00 41 00 02 05 00 00 00 00

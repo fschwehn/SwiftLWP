@@ -16,6 +16,9 @@ import Testing
         return (files ?? []).filter { $0.pathExtension == "jsonl" }
     }()
 
+    /// Sent without parameters on purpose, see `docs/hardware/hw1/4-probes.txt`. The hub never sent a malformed frame.
+    private static let malformedOnPurpose = ["06 00 81 00 11 52", "06 00 81 00 11 53"]
+
     @Test func findsCaptures() {
         #expect(!Self.captures.isEmpty)
     }
@@ -30,6 +33,7 @@ import Testing
             frameCount += 1
             let data = Data(try hex.split(separator: " ").map { try #require(UInt8($0, radix: 16)) })
             #expect(entry.error == nil)
+            if entry.kind == "sent", Self.malformedOnPurpose.contains(hex) { continue }
             #expect(try Message(decoding: data).encoded() == data, "\(hex)")
         }
         #expect(frameCount > 0)
