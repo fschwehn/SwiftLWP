@@ -8,6 +8,8 @@ enum RawInput: Equatable {
     case note(String)
     /// Printed and logged, then waits for the Return key.
     case pause(String)
+    /// Printed and logged, then waits for an answer, which is logged too.
+    case ask(String)
 
     struct SyntaxError: Error, Equatable {
         var line: String
@@ -32,6 +34,9 @@ enum RawInput: Equatable {
             self = .wait(seconds: seconds)
         case "pause":
             self = .pause(argument)
+        case "ask":
+            guard !argument.isEmpty else { throw SyntaxError(line: line) }
+            self = .ask(argument)
         default:
             // Anything after a # is a comment.
             guard let data = parseHexBytes(String(line.prefix { $0 != "#" })) else { throw SyntaxError(line: line) }

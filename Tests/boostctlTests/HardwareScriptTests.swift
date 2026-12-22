@@ -38,6 +38,8 @@ import Testing
 
         for input in try RawInput.parse(script: String(contentsOf: script, encoding: .utf8)) {
             if case .pause = input { hasPaused = true }
+            // Nobody knows how long the answer takes.
+            if Prompt(input) != nil { #expect(endless.isEmpty, "Waits for input while a motor runs: \(input)") }
             guard case .send(let data) = input, !Self.malformedOnPurpose.contains(hexString(data)),
                 case .portOutputCommand(let output) = try Message(decoding: data)
             else { continue }
