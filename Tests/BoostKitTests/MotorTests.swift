@@ -5,8 +5,7 @@ import Testing
 
 @testable import BoostKit
 
-/// The feedback here follows LWP 4.1. What the real hub sends is untested on hardware except for `[.idle, .completed]`
-/// after StartPower.
+/// The feedback here is what the hub sent in HW-3 in the same situations, unless a test says otherwise.
 @Suite(.timeLimit(.minutes(1))) struct MotorTests {
     private let hub: FakeHub
 
@@ -111,7 +110,7 @@ import Testing
         try await second.value
     }
 
-    /// The frame that pylgbst has seen. SPEC-A7
+    /// As in hw3-3-buffer. SPEC-A7
     @Test func aSingleMotorInterruptsThePair() async throws {
         let moveHub = try await connect()
         let (pair, motor) = (try await moveHub.motorsAB, try await moveHub.motorA)
@@ -255,6 +254,36 @@ import Testing
         }
         await settle()
         #expect(hub.sent.count == 2)
+    }
+
+    /// Sent immediately, they would end the running command as far as the hub's feedback goes. SPEC-A29
+    @Test(arguments: [true, false])
+    func settingsDoNotInterrupt(isPair: Bool) async throws {
+        let moveHub = try await connect()
+        let (motor, pair) = (try await moveHub.motorA, try await moveHub.motorsAB)
+        let port: PortID = isPair ? pair.port : motor.port
+        let run = Task {
+            if isPair {
+                try await pair.run(degrees: 720, speedA: 30, speedB: 30)
+            } else {
+                try await motor.run(degrees: 720, speed: 30)
+            }
+        }
+        await hub.waitForSent(2)
+        feedback(port, .inProgress)
+        let setting = Task {
+            if isPair {
+                try await pair.setDecelerationTime(.milliseconds(500))
+            } else {
+                try await motor.setAccelerationTime(.milliseconds(500))
+            }
+        }
+        await hub.waitForSent(3)
+        #expect(lastCommand?.execution.rawValue == 0x01)
+        feedback(port, .busyFull)
+        try await setting.value
+        feedback(port, [.idle, .completed])
+        try await run.value
     }
 
     /// The error names no port. SPEC-A12

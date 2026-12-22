@@ -61,29 +61,42 @@ final class Timeouts: Sendable {
     }
 }
 
-/// Requests and replies taken from `Tests/Fixtures/captures`.
-struct Recording: Sendable {
+/// A message recorded in `Tests/Fixtures/captures`.
+struct RecordedFrame {
     private struct Entry: Decodable {
+        var time: Double
         var kind: String
         var hex: String?
     }
 
+    /// In seconds.
+    var time: Double
+    var isSent: Bool
+    var message: Message
+
+    static func all(in capture: String) throws -> [RecordedFrame] {
+        let folder = URL(filePath: #filePath).appending(path: "../../Fixtures/captures").standardizedFileURL
+        let text = try String(contentsOf: folder.appending(path: "\(capture).jsonl"), encoding: .utf8)
+        return try text.split(separator: "\n").compactMap { line in
+            let entry = try JSONDecoder().decode(Entry.self, from: Data(line.utf8))
+            guard let hex = entry.hex else { return nil }
+            let data = Data(hex.split(separator: " ").compactMap { UInt8($0, radix: 16) })
+            return RecordedFrame(
+                time: entry.time, isSent: entry.kind == "sent", message: try Message(decoding: data))
+        }
+    }
+}
+
+/// Requests and replies taken from `Tests/Fixtures/captures`.
+struct Recording: Sendable {
     var startup: [Message] = []
     var replies: [Message: Message] = [:]
 
     static let hw1 = Result { try Recording(captures: ["hw1-2-properties", "hw1-3-modes", "hw1-3b-modes-rest"]) }
 
     init(captures: [String]) throws {
-        let folder = URL(filePath: #filePath).appending(path: "../../Fixtures/captures").standardizedFileURL
         for capture in captures {
-            let text = try String(contentsOf: folder.appending(path: "\(capture).jsonl"), encoding: .utf8)
-            var frames: [(isSent: Bool, message: Message)] = []
-            for line in text.split(separator: "\n") {
-                let entry = try JSONDecoder().decode(Entry.self, from: Data(line.utf8))
-                guard let hex = entry.hex else { continue }
-                let data = Data(hex.split(separator: " ").compactMap { UInt8($0, radix: 16) })
-                frames.append((entry.kind == "sent", try Message(decoding: data)))
-            }
+            let frames = try RecordedFrame.all(in: capture)
             startup = frames.map(\.message).filter { $0.type == .hubAttachedIO }
             for (index, frame) in frames.enumerated() where frame.isSent && replies[frame.message] == nil {
                 replies[frame.message] =

@@ -5,8 +5,8 @@ import LWPCodec
 /// Speeds and powers are in percent. Positive values turn clockwise.
 ///
 /// - `run` and `go` return when the hub reports that the target has been reached. They throw
-///   `MotorError.interrupted` if another command takes over or the motor is stalled. Cancelling the task brakes the
-///   motor.
+///   `MotorError.interrupted` if another command takes over or the motor is stalled, which the hub notices after about
+///   1.5 seconds. Cancelling the task brakes the motor.
 /// - The other methods return as soon as the hub has accepted the command.
 ///
 /// No command is ever repeated automatically.
@@ -22,6 +22,8 @@ public struct Motor: Sendable {
     }
 
     /// Keeps turning until the next command, at a regulated speed.
+    ///
+    /// The hub does not notice if the motor is blocked, and keeps pushing. SPEC-A6
     public func start(speed: Int, maxPower: Int = 100, profiles: MotorProfiles = []) async throws {
         try await perform(
             .startSpeed(checkedSpeed(speed), maxPower: checkedMaxPower(maxPower), profiles: profiles),
@@ -64,7 +66,7 @@ public struct Motor: Sendable {
     }
 
     /// Turns to a position, in degrees from where the motor was when the hub was switched on, or from the last
-    /// `resetPosition`. SPEC-B10
+    /// `resetPosition`. The hub keeps counting when the connection ends. SPEC-B10, SPEC-C9
     ///
     /// - Parameter speed: Above 0. The motor finds the direction itself.
     public func go(
@@ -85,21 +87,31 @@ public struct Motor: Sendable {
     }
 
     /// The time from standstill to full speed, up to 10 s. Used by commands with `profiles: .acceleration`.
+    ///
+    /// Waits in the hub for the command in progress, so it throws `MotorError.bufferFull` if another one is waiting.
     public func setAccelerationTime(_ duration: Duration) async throws {
         // Profile 0 is the only one known to exist. SPEC-C6
-        try await perform(
+        try await setProfile(
             .setAccelerationTime(milliseconds: checkedMilliseconds(duration, max: 10_000), profile: 0))
     }
 
     /// The time from full speed to standstill, up to 10 s. Used by commands with `profiles: .deceleration`.
+    ///
+    /// Waits in the hub for the command in progress, so it throws `MotorError.bufferFull` if another one is waiting.
     public func setDecelerationTime(_ duration: Duration) async throws {
-        try await perform(
+        try await setProfile(
             .setDecelerationTime(milliseconds: checkedMilliseconds(duration, max: 10_000), profile: 0))
     }
 
     private func perform(_ command: PortOutputCommand.Command, needsBrake: Bool = false) async throws {
         try await session.perform(
             command, on: port, immediately: true, until: .accepted, needsBrake: needsBrake)
+    }
+
+    /// Not immediately: the hub would report the command in progress as discarded, although the motor carries on, and
+    /// would not say when it is done. SPEC-A29
+    private func setProfile(_ command: PortOutputCommand.Command) async throws {
+        try await session.perform(command, on: port, immediately: false, until: .accepted, needsBrake: false)
     }
 
     private func run(_ command: PortOutputCommand.Command, _ start: MotorCommandStart) async throws {

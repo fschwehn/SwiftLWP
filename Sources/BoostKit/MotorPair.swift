@@ -2,7 +2,8 @@ import LWPCodec
 
 /// Two motors that the hub keeps in step. Behaves like `Motor` in all other respects.
 ///
-/// A command to the pair interrupts commands to its single motors, and the other way round. SPEC-A7
+/// A command to the pair interrupts commands to its single motors, and the other way round: a command to one motor also
+/// stops the other one. SPEC-A7
 public struct MotorPair: Sendable {
     /// The virtual port that drives both motors.
     public let port: PortID
@@ -84,28 +85,38 @@ public struct MotorPair: Sendable {
         try await perform(.presetEncoder(checkedPosition(position)))
     }
 
-    /// Declares the current positions of both motors, but not that of the pair, to be these. Stops the motors.
-    /// SPEC-B16
+    /// Declares the current positions of both motors to be these, and that of the pair to be their average. Stops the
+    /// motors. SPEC-B16
     public func resetPositions(a positionA: Int = 0, b positionB: Int = 0) async throws {
         try await perform(.presetEncoders(checkedPosition(positionA), checkedPosition(positionB)))
     }
 
     /// The time from standstill to full speed, up to 10 s. Used by commands with `profiles: .acceleration`.
+    ///
+    /// Waits in the hub for the command in progress, so it throws `MotorError.bufferFull` if another one is waiting.
     public func setAccelerationTime(_ duration: Duration) async throws {
         // Profile 0 is the only one known to exist. SPEC-C6
-        try await perform(
+        try await setProfile(
             .setAccelerationTime(milliseconds: checkedMilliseconds(duration, max: 10_000), profile: 0))
     }
 
     /// The time from full speed to standstill, up to 10 s. Used by commands with `profiles: .deceleration`.
+    ///
+    /// Waits in the hub for the command in progress, so it throws `MotorError.bufferFull` if another one is waiting.
     public func setDecelerationTime(_ duration: Duration) async throws {
-        try await perform(
+        try await setProfile(
             .setDecelerationTime(milliseconds: checkedMilliseconds(duration, max: 10_000), profile: 0))
     }
 
     private func perform(_ command: PortOutputCommand.Command, needsBrake: Bool = false) async throws {
         try await session.perform(
             command, on: port, immediately: true, until: .accepted, needsBrake: needsBrake)
+    }
+
+    /// Not immediately: the hub would report the command in progress as discarded, although the motor carries on, and
+    /// would not say when it is done. SPEC-A29
+    private func setProfile(_ command: PortOutputCommand.Command) async throws {
+        try await session.perform(command, on: port, immediately: false, until: .accepted, needsBrake: false)
     }
 
     private func run(_ command: PortOutputCommand.Command, _ start: MotorCommandStart) async throws {

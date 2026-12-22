@@ -7,8 +7,8 @@ import LWPCodec
 struct PortCommandTracker {
     enum Fate: Hashable, Sendable {
         case completed
-        /// Interrupted while running, or removed from the buffer. Also what the hub reports for a stalled motor, as far
-        /// as we know. SPEC-A6
+        /// Interrupted while running, or removed from the buffer. Also what the hub reports for a stalled motor.
+        /// SPEC-A6
         case discarded
     }
 
