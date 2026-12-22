@@ -1,5 +1,7 @@
 # HW-3: Motors
 
+**Done on 2026-12-22.** Results are in `docs/spec-issues.md`, logs in `Tests/Fixtures/captures/hw3-*.jsonl`.
+
 **Purpose:** find out what every motor command does, and what feedback the hub sends when commands are buffered,
 interrupted or blocked. Settles A5–A7, A18 (in part), A24, A28 and B10 in `docs/spec-issues.md`, and repeats A4.
 
@@ -75,7 +77,8 @@ This one is meant to fail: it should brake after 2 seconds and report that the m
 
 ## Afterwards
 
-Tell me that the files are there, and what you noticed in step 7. MAC address and custom name are already replaced in the logs.
+Tell me that the files are there, and what you noticed in step 7. MAC address and custom name are already replaced in
+the logs.
 
 Not tested on purpose: SetSpeedPIDs and SetPositionPIDs (A18), because we do not know safe values (C7). BoostKit does not
-offer them, nor InvertMotorDirection and StallEnableDisable, until this session has shown what they do.
+offer them, nor InvertMotorDirection and StallEnableDisable, which had no effect.

@@ -1,6 +1,6 @@
 # Implementation plan, Phase 1 (Move Hub)
 
-Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented; M2 is implemented and works on hardware (HW 1, 2026-12-19; results in `spec-issues.md`). M3 is implemented and works on hardware (HW 2, 2026-12-20); combined mode in BoostKit is still to do. M4 is implemented but its motor commands are untested on hardware, except StartPower; the session is prepared in `hardware/HW-3.md`. IDs such as A6 or C1 refer to `spec-issues.md`.
+Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented; M2 is implemented and works on hardware (HW 1, 2026-12-19; results in `spec-issues.md`). M3 is implemented and works on hardware (HW 2, 2026-12-20); combined mode in BoostKit is still to do. M4 is implemented and works on hardware (HW 3, 2026-12-22). IDs such as A6 or C1 refer to `spec-issues.md`.
 
 ## What shapes the order
 
