@@ -29,12 +29,36 @@ private let powerVectors: [Vector] = [
     output(0x00, [0x51, 0x00, 0x7F], .startPower(.brake), .capture("hw1-4-probes"), isOpenEnded: true),
     output(
         0x10, [0x02, 0x1E, 0xE2],
-        .startPowers(MotorPower(rawValue: 30), MotorPower(rawValue: -30)), .derived("3.32.2")),
+        .startPowers(MotorPower(rawValue: 30), MotorPower(rawValue: -30)), .capture("hw3-2-pair")),
     // Undocumented, but the hub knows it. SPEC-A4
     output(0x00, [0x01, 0x1E], .unknown(0x01, payload: Data([0x1E])), .capture("hw1-4-probes"), isOpenEnded: true),
 ]
 
 private let speedVectors: [Vector] = [
+    output(
+        0x00, [0x05, 0xD0, 0x07, 0x00], .setAccelerationTime(milliseconds: 2000, profile: 0),
+        .capture("hw3-1-single")),
+    output(
+        0x00, [0x07, 0x1E, 0x32, 0x00], .startSpeed(30, maxPower: 50, profiles: []), .capture("hw3-1-single")),
+    output(
+        0x10, [0x08, 0x1E, 0x1E, 0x32, 0x00], .startSpeeds(30, 30, maxPower: 50, profiles: []),
+        .capture("hw3-2-pair")),
+    output(
+        0x00, [0x09, 0xE8, 0x03, 0xE2, 0x32, 0x7F, 0x00],
+        .startSpeedForTime(milliseconds: 1000, speed: -30, maxPower: 50, endState: .brake, profiles: []),
+        .capture("hw3-1-single")),
+    output(
+        0x10, [0x0A, 0xE8, 0x03, 0x1E, 0xE2, 0x32, 0x7F, 0x00],
+        .startSpeedsForTime(milliseconds: 1000, 30, -30, maxPower: 50, endState: .brake, profiles: []),
+        .capture("hw3-2-pair")),
+    output(
+        0x00, [0x0B, 0x68, 0x01, 0x00, 0x00, 0x1E, 0x32, 0x7E, 0x00],
+        .startSpeedForDegrees(360, speed: 30, maxPower: 50, endState: .hold, profiles: []),
+        .capture("hw3-1-single")),
+    output(
+        0x10, [0x0C, 0x68, 0x01, 0x00, 0x00, 0x28, 0x14, 0x32, 0x7F, 0x00],
+        .startSpeedsForDegrees(360, 40, 20, maxPower: 50, endState: .brake, profiles: []),
+        .capture("hw3-2-pair")),
     output(0x00, [0x05, 0xE8, 0x03, 0x00], .setAccelerationTime(milliseconds: 1000, profile: 0), .derived("3.32.3")),
     output(0x00, [0x06, 0x10, 0x27, 0x01], .setDecelerationTime(milliseconds: 10000, profile: 1), .derived("3.32.4")),
     output(
@@ -68,6 +92,15 @@ private let speedVectors: [Vector] = [
 ]
 
 private let positionVectors: [Vector] = [
+    output(
+        0x00, [0x0D, 0xA6, 0xFF, 0xFF, 0xFF, 0x1E, 0x32, 0x7F, 0x00],
+        .goToPosition(-90, speed: 30, maxPower: 50, endState: .brake, profiles: []), .capture("hw3-1-single")),
+    output(
+        0x10, [0x0E, 0xB4, 0x00, 0x00, 0x00, 0xA6, 0xFF, 0xFF, 0xFF, 0x1E, 0x32, 0x7F, 0x00],
+        .goToPositions(180, -90, speed: 30, maxPower: 50, endState: .brake, profiles: []), .capture("hw3-2-pair")),
+    output(
+        0x10, [0x14, 0x64, 0x00, 0x00, 0x00, 0xC8, 0x00, 0x00, 0x00], .presetEncoders(100, 200),
+        .capture("hw3-2-pair")),
     output(
         0x00, [0x0D, 0xA6, 0xFF, 0xFF, 0xFF, 0x32, 0x64, 0x7E, 0x00],
         .goToPosition(-90, speed: 50, maxPower: 100, endState: .hold, profiles: []), .derived("3.32.11")),
@@ -108,9 +141,15 @@ private let feedbackVectors: [Vector] = [
         .portOutputCommandFeedback(PortOutputCommandFeedback(ports: [.init(port: 0x00, status: [.idle, .completed])])),
         .capture("hw1-4-probes")),
     Vector(
-        [0x05, 0x00, 0x82, 0x02, 0x10],
-        .portOutputCommandFeedback(PortOutputCommandFeedback(ports: [.init(port: 0x02, status: .busyFull)])),
-        .derived("3.38.1")),
+        [0x05, 0x00, 0x82, 0x00, 0x10],
+        .portOutputCommandFeedback(PortOutputCommandFeedback(ports: [.init(port: 0x00, status: .busyFull)])),
+        .capture("hw3-3-buffer")),
+    // A brake that interrupted a movement
+    Vector(
+        [0x05, 0x00, 0x82, 0x00, 0x0E],
+        .portOutputCommandFeedback(
+            PortOutputCommandFeedback(ports: [.init(port: 0x00, status: [.idle, .discarded, .completed])])),
+        .capture("hw3-3-buffer")),
     // SPEC-A7
     Vector(
         [0x07, 0x00, 0x82, 0x10, 0x0C, 0x00, 0x01],
@@ -118,5 +157,5 @@ private let feedbackVectors: [Vector] = [
             PortOutputCommandFeedback(ports: [
                 .init(port: 0x10, status: [.idle, .discarded]), .init(port: 0x00, status: .inProgress),
             ])),
-        .thirdparty("pylgbst"), isOpenEnded: true),
+        .capture("hw3-3-buffer"), isOpenEnded: true),
 ]

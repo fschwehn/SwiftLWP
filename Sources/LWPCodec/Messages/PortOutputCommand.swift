@@ -47,14 +47,14 @@ public struct PortOutputCommand: Hashable, Sendable {
         /// both motors, see LWP 3.36.
         case startSpeedsForDegrees(
             Int32, Int8, Int8, maxPower: UInt8, endState: MotorEndState, profiles: MotorProfiles)
-        /// LWP 3.32.11, GotoPosition. Taken to be absolute. SPEC-B10
+        /// LWP 3.32.11, GotoPosition. The target is absolute. SPEC-B10
         case goToPosition(
             Int32, speed: Int8, maxPower: UInt8, endState: MotorEndState, profiles: MotorProfiles)
         /// LWP 3.32.12, GotoPosition(Pos1, Pos2). Only for virtual ports. SPEC-B9
         case goToPositions(
             Int32, Int32, speed: Int8, maxPower: UInt8, endState: MotorEndState, profiles: MotorProfiles)
-        /// LWP 3.32.14, PresetEncoder(LeftPosition, RightPosition). Only for virtual ports, whose own encoder is left
-        /// alone. SPEC-B16
+        /// LWP 3.32.14, PresetEncoder(LeftPosition, RightPosition). Only for virtual ports, whose own encoder
+        /// is set to the average, unlike the spec says. SPEC-B16
         case presetEncoders(Int32, Int32)
         /// LWP 3.32.15, InvertMotorDirection. 0 is normal, everything else inverted. SPEC-A18
         case invertMotorDirection(UInt8)
