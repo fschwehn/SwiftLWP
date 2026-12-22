@@ -20,42 +20,39 @@ whether the motors stop when the connection is lost.
 Start each command, then press the green button. Logs are never overwritten, so delete or rename one before repeating a
 step.
 
+## How the scripts talk to you
+
+The screen shows only what concerns you; all messages go to the log. There are two kinds of numbered prompts:
+
+- **READY?** says what is about to happen and what to watch for. Nothing moves until you press Return.
+- **QUESTION** asks what you saw. Type a few words and press Return. The answer is saved in the log, so you need not
+  remember or write down anything. "Not sure" is a fine answer.
+
+Take as long as you like at a prompt: no motor is running then. Return pressed too early does not count.
+
 ## Steps
 
-### 1. Motor A, every command (A4, A6, B10)
+### 1. Motor A, every command (A4, A6, B10): DONE on 2026-12-22
 
-    swift run boostctl raw --script docs/hardware/hw3/1-single.txt --log Tests/Fixtures/captures/hw3-1-single.jsonl
-
-Please watch and note:
-- Does the motor hold against your hand when asked?
-- Is there a visible difference between the two long runs near the end (first with slow start and stop, then without)?
-- Of the three short runs after that, does any start late?
+Recorded in `hw3-1-single.jsonl`. No need to repeat it.
 
 ### 2. Motors A and B together (A5, B16)
 
     swift run boostctl raw --script docs/hardware/hw3/2-pair.txt --log Tests/Fixtures/captures/hw3-2-pair.jsonl
 
-When A turns forward and B backward by half as much: do they arrive at the same time?
-
 ### 3. Buffering and interruption (A6, A7, A28)
 
     swift run boostctl raw --script docs/hardware/hw3/3-buffer.txt --log Tests/Fixtures/captures/hw3-3-buffer.jsonl
 
-One `genericError` is expected near the start. Please note what motor **B** does when A alone gets a new command ("A
-interrupts AB"): does it stop or carry on?
-
-### 4. Blocked motor (A6, A18) – THE MOTOR PUSHES AGAINST YOUR HAND
+### 4. Blocked motor (A6, A18): THE MOTOR PUSHES AGAINST YOUR HAND
 
     swift run boostctl raw --script docs/hardware/hw3/4-stall.txt --log Tests/Fixtures/captures/hw3-4-stall.jsonl
 
-At most 30 % power. **Hold the wheel, not a gear.** If you cannot hold it, let go; the movement is short. Please note each
-time whether the motor gives up before you are asked to let go.
+At most 30 % power. **Hold the wheel, not a gear.** If you cannot hold it, let go; the movement is short.
 
 ### 5. New commands (A18, A24)
 
     swift run boostctl raw --script docs/hardware/hw3/5-new.txt --log Tests/Fixtures/captures/hw3-5-new.jsonl
-
-Three half turns: does the second one go the other way?
 
 ### 6. External motor
 
@@ -78,7 +75,7 @@ This one is meant to fail: it should brake after 2 seconds and report that the m
 
 ## Afterwards
 
-Tell me that the files are there, and what you noticed. MAC address and custom name are already replaced in the logs.
+Tell me that the files are there, and what you noticed in step 7. MAC address and custom name are already replaced in the logs.
 
 Not tested on purpose: SetSpeedPIDs and SetPositionPIDs (A18), because we do not know safe values (C7). BoostKit does not
 offer them, nor InvertMotorDirection and StallEnableDisable, until this session has shown what they do.
