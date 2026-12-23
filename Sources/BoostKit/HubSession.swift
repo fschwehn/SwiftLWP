@@ -2,13 +2,6 @@ import Foundation
 import LWPCodec
 import LWPTransport
 
-/// A value as received, with the mode that was set up when it arrived. SPEC-A21
-struct PortReading: Hashable, Sendable {
-    var port: PortID
-    var mode: UInt8
-    var data: Data
-}
-
 /// Matches replies to requests and keeps track of what is attached.
 ///
 /// Errors name only the type of the message that caused them (SPEC-A12), so only one request is sent at a time.
@@ -47,10 +40,23 @@ actor HubSession {
         var kind: AttachedDevice.Kind
     }
 
+    private struct Subscription {
+        var port: PortID
+        var mode: UInt8
+        /// Ends the stream if the value cannot be read.
+        var deliver: @Sendable (Data) -> Void
+        var fail: @Sendable (any Error) -> Void
+    }
+
+    /// Something that can be set up in only one way at a time.
+    private enum Resource: Hashable {
+        case port(PortID)
+        case button
+    }
+
     private let link: any HubLink
     private let requestTimeout: Duration
     private let sleep: @Sendable (Duration) async throws -> Void
-    private nonisolated let readingBroadcaster = Broadcaster<PortReading>()
 
     private var hasStarted = false
     private var isOpen = false
@@ -69,7 +75,15 @@ actor HubSession {
     private(set) var devices: [PortID: AttachedDevice] = [:]
     /// As last confirmed by the hub.
     private(set) var inputFormats: [PortID: PortInputFormat] = [:]
-    private var knownModes: [DeviceKey: [ModeDescription]] = [:]
+    private var knownModes: [DeviceKey: [UInt8: ModeDescription]] = [:]
+    private var knownModeNames: [DeviceKey: [UInt8: String]] = [:]
+
+    private var subscriptions: [Int: Subscription] = [:]
+    private var buttonSubscriptions: [Int: AsyncThrowingStream<Bool, any Error>.Continuation] = [:]
+    /// Nil as long as the hub does not report changes.
+    private var isButtonPressed: Bool?
+    /// Ends when the most recent user of the resource is done with it.
+    private var lastUses: [Resource: Task<Void, Never>] = [:]
 
     /// The hub answers within about 0.1 s.
     init(
@@ -137,7 +151,10 @@ actor HubSession {
         trackers = [:]
         devices = [:]
         inputFormats = [:]
-        readingBroadcaster.finish()
+        for subscription in subscriptions.values { subscription.fail(HubError.notConnected) }
+        subscriptions = [:]
+        for continuation in buttonSubscriptions.values { continuation.finish(throwing: HubError.notConnected) }
+        buttonSubscriptions = [:]
     }
 
     // MARK: Requests
@@ -214,7 +231,12 @@ actor HubSession {
         case .portValueSingle(let value):
             // A hub starts in mode 0. Several ports in one message have never been seen. SPEC-A26
             let mode = inputFormats[value.port]?.mode ?? 0
-            readingBroadcaster.send(PortReading(port: value.port, mode: mode, data: value.data))
+            // Values that arrive before the hub confirms a new mode still belong to the old one. SPEC-A21
+            for subscription in subscriptions.values
+            where subscription.port == value.port && subscription.mode == mode {
+                subscription.deliver(value.data)
+            }
+        case .hubProperties(.update(.button(let state))): updateButton(state)
         default: break
         }
 
@@ -261,6 +283,7 @@ actor HubSession {
             for (id, output) in outputs where output.port == port {
                 finishOutput(id, with: .failure(HubError.nothingAttached(port)))
             }
+            endSubscriptions(on: port, with: HubError.nothingAttached(port)) { _ in true }
         case .unknown:
             break
         }
@@ -406,13 +429,171 @@ actor HubSession {
 
     // MARK: Input
 
-    /// Readings of all ports, from now on. Ends when the connection does.
-    nonisolated func readings() -> AsyncStream<PortReading> {
-        readingBroadcaster.stream()
+    /// Values of a sensor, from the current one on. If they are not consumed in time, only the latest is kept.
+    ///
+    /// A port has one mode at a time, so this ends the streams of its other modes with `SensorError.interrupted`.
+    func values<Value>(
+        of mode: SensorMode<Value>, on port: PortID
+    ) async throws -> AsyncThrowingStream<Value, any Error> {
+        try await exclusively(.port(port)) { session in
+            let description = try await session.mode(named: mode.name, of: port)
+            session.endSubscriptions(on: port, with: SensorError.interrupted) { $0 != description.number }
+
+            let (stream, continuation) = AsyncThrowingStream.makeStream(
+                of: Value.self, throwing: (any Error).self, bufferingPolicy: .bufferingNewest(1))
+            // Before the setup, because the current value follows the hub's confirmation immediately.
+            let id = session.add(
+                Subscription(
+                    port: port, mode: description.number,
+                    deliver: { data in
+                        do {
+                            continuation.yield(try mode.value(from: data, description))
+                        } catch {
+                            continuation.finish(throwing: error)
+                        }
+                    },
+                    fail: { continuation.finish(throwing: $0) }))
+            continuation.onTermination = { [weak session] _ in Task { await session?.unsubscribe(id) } }
+            do {
+                // The hub sends the current value after every setup, even if nothing has changed (HW-1, HW-2).
+                try await session.setInputFormat(
+                    PortInputFormat(
+                        port: port, mode: description.number, deltaInterval: 1, notificationsEnabled: true))
+            } catch {
+                session.subscriptions[id] = nil
+                throw error
+            }
+            return stream
+        }
+    }
+
+    /// Asks for the current value. Ends the streams of other modes, like `values`.
+    func value<Value>(of mode: SensorMode<Value>, on port: PortID) async throws -> Value {
+        try await exclusively(.port(port)) { session in
+            let description = try await session.mode(named: mode.name, of: port)
+            try await session.select(description.number, on: port)
+            let reply = try await session.request(
+                .portInformationRequest(PortInformationRequest(port: port, type: .value))
+            ) {
+                if case .portValueSingle(let value) = $0 { value.port == port } else { false }
+            }
+            guard case .portValueSingle(let value) = reply else { throw SensorError.unreadableValue }
+            return try mode.value(from: value.data, description)
+        }
+    }
+
+    /// Sends a command that belongs to a mode, such as the colour of a light, once the port is in this mode. LWP 6.1
+    /// warns that others may have no effect. SPEC-A31
+    ///
+    /// Ends the streams of other modes, like `values`.
+    func write(_ command: PortOutputCommand.Command, on port: PortID) async throws {
+        try await exclusively(.port(port)) { session in
+            if case .writeDirectModeData(let mode, _) = command { try await session.select(mode, on: port) }
+            try await session.perform(command, on: port, immediately: true, until: .accepted, needsBrake: false)
+        }
+    }
+
+    /// Whether the button is pressed, from the current state on.
+    func buttonStates() async throws -> AsyncThrowingStream<Bool, any Error> {
+        try await exclusively(.button) { session in
+            guard session.isOpen else { throw HubError.notConnected }
+            // Unlike with sensors every change matters, and there are few of them.
+            let (stream, continuation) = AsyncThrowingStream.makeStream(of: Bool.self, throwing: (any Error).self)
+            let id = session.nextID
+            session.nextID += 1
+            session.buttonSubscriptions[id] = continuation
+            continuation.onTermination = { [weak session] _ in Task { await session?.unsubscribeFromButton(id) } }
+            if let isPressed = session.isButtonPressed {
+                continuation.yield(isPressed)
+                return stream
+            }
+            do {
+                // Answered with the current state. SPEC-A20
+                _ = try await session.request(.hubProperties(.enableUpdates(.button))) {
+                    if case .hubProperties(.update(.button)) = $0 { true } else { false }
+                }
+            } catch {
+                session.buttonSubscriptions[id] = nil
+                throw error
+            }
+            return stream
+        }
+    }
+
+    /// Runs the work once all earlier work with the same resource is done.
+    private func exclusively<Result: Sendable>(
+        _ resource: Resource, _ work: @escaping @Sendable (isolated HubSession) async throws -> Result
+    ) async throws -> Result {
+        let previous = lastUses[resource]
+        let task = Task {
+            await previous?.value
+            try Task.checkCancellation()
+            return try await work(self)
+        }
+        lastUses[resource] = Task { _ = await task.result }
+        return try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: {
+            task.cancel()
+        }
+    }
+
+    private func add(_ subscription: Subscription) -> Int {
+        let id = nextID
+        nextID += 1
+        subscriptions[id] = subscription
+        return id
+    }
+
+    private func endSubscriptions(on port: PortID, with error: any Error, where isAffected: (UInt8) -> Bool) {
+        for (id, subscription) in subscriptions where subscription.port == port && isAffected(subscription.mode) {
+            subscriptions[id] = nil
+            subscription.fail(error)
+        }
+    }
+
+    private func unsubscribe(_ id: Int) async {
+        guard let port = subscriptions.removeValue(forKey: id)?.port else { return }
+        try? await exclusively(.port(port)) { session in
+            // Somebody else may be using the port by now.
+            guard !session.subscriptions.values.contains(where: { $0.port == port }),
+                var format = session.inputFormats[port], format.notificationsEnabled
+            else { return }
+            format.notificationsEnabled = false
+            try await session.setInputFormat(format)
+        }
+    }
+
+    private func unsubscribeFromButton(_ id: Int) async {
+        guard buttonSubscriptions.removeValue(forKey: id) != nil else { return }
+        try? await exclusively(.button) { session in
+            guard session.buttonSubscriptions.isEmpty, session.isOpen else { return }
+            session.isButtonPressed = nil
+            // Not answered.
+            try await session.link.send(.hubProperties(.disableUpdates(.button)))
+        }
+    }
+
+    private func updateButton(_ state: ButtonState) {
+        guard !buttonSubscriptions.isEmpty else { return }
+        // The hub sends 2 right after 1. SPEC-A23
+        let isPressed = state != .released
+        guard isPressed != isButtonPressed else { return }
+        isButtonPressed = isPressed
+        for continuation in buttonSubscriptions.values { continuation.yield(isPressed) }
+    }
+
+    /// Does nothing if the port is in this mode already.
+    private func select(_ mode: UInt8, on port: PortID) async throws {
+        guard devices[port] != nil else { throw HubError.nothingAttached(port) }
+        guard inputFormats[port]?.mode != mode else { return }
+        endSubscriptions(on: port, with: SensorError.interrupted) { $0 != mode }
+        try await setInputFormat(
+            PortInputFormat(port: port, mode: mode, deltaInterval: 1, notificationsEnabled: false))
     }
 
     /// Returns once the hub has confirmed the format.
-    func setInputFormat(_ format: PortInputFormat) async throws {
+    private func setInputFormat(_ format: PortInputFormat) async throws {
         _ = try await request(.portInputFormatSetupSingle(format)) {
             if case .portInputFormatSingle(let reply) = $0 {
                 reply.port == format.port && reply.mode == format.mode
@@ -427,31 +608,54 @@ actor HubSession {
     /// Asks the hub for everything it knows about a port. Modes are remembered for other devices of the same kind.
     func describe(_ port: PortID) async throws -> PortDescription {
         guard let device = devices[port] else { throw HubError.nothingAttached(port) }
-        guard
-            case .modeInfo(_, let capabilities, let modeCount, let inputModes, let outputModes) =
-                try await portInformation(.modeInfo, of: port)
-        else { throw HubError.timedOut(.portInformationRequest) }
+        let info = try await modeInfo(of: port)
 
         var combinations: [ModeMask] = []
-        if capabilities.contains(.combinable),
+        if info.capabilities.contains(.combinable),
             case .possibleModeCombinations(_, let masks) = try await portInformation(
                 .possibleModeCombinations, of: port)
         {
             combinations = Array(masks.prefix { $0.rawValue != 0 })
         }
 
+        var modes: [ModeDescription] = []
+        for mode in 0..<info.modeCount { modes.append(try await describe(mode, of: device, info)) }
+        return PortDescription(
+            device: device, capabilities: info.capabilities, combinations: combinations, modes: modes)
+    }
+
+    /// Asks only for as much as is needed to find the mode, because a sensor may have many.
+    private func mode(named name: String, of port: PortID) async throws -> ModeDescription {
+        guard let device = devices[port] else { throw HubError.nothingAttached(port) }
         let key = DeviceKey(type: device.type, kind: device.kind)
-        var modes = knownModes[key] ?? []
-        if modes.count != Int(modeCount) {
-            modes = []
-            for mode in 0..<modeCount {
-                modes.append(
-                    try await describe(
-                        mode, of: port, isInput: inputModes.contains(mode), isOutput: outputModes.contains(mode)))
+        if let known = knownModes[key]?.values.first(where: { $0.name == name }) { return known }
+
+        let info = try await modeInfo(of: port)
+        for mode in 0..<info.modeCount {
+            if knownModeNames[key]?[mode] == nil,
+                case .name(let found) = try await modeInformation(.name, of: mode, on: port)
+            {
+                knownModeNames[key, default: [:]][mode] = found
             }
-            knownModes[key] = modes
+            if knownModeNames[key]?[mode] == name { return try await describe(mode, of: device, info) }
         }
-        return PortDescription(device: device, capabilities: capabilities, combinations: combinations, modes: modes)
+        throw SensorError.modeNotFound(name)
+    }
+
+    private struct ModeInfo {
+        var capabilities: PortCapabilities
+        var modeCount: UInt8
+        var inputModes: ModeMask
+        var outputModes: ModeMask
+    }
+
+    private func modeInfo(of port: PortID) async throws -> ModeInfo {
+        guard
+            case .modeInfo(_, let capabilities, let modeCount, let inputModes, let outputModes) =
+                try await portInformation(.modeInfo, of: port)
+        else { throw HubError.timedOut(.portInformationRequest) }
+        return ModeInfo(
+            capabilities: capabilities, modeCount: modeCount, inputModes: inputModes, outputModes: outputModes)
     }
 
     private func portInformation(_ type: PortInformationType, of port: PortID) async throws -> PortInformation? {
@@ -462,28 +666,35 @@ actor HubSession {
         return information
     }
 
+    private func modeInformation(
+        _ type: ModeInformationType, of mode: UInt8, on port: PortID
+    ) async throws -> ModeInformationValue? {
+        let message = Message.portModeInformationRequest(PortModeInformationRequest(port: port, mode: mode, type: type))
+        let reply = try await request(message) {
+            if case .portModeInformation(let reply) = $0 {
+                reply.port == port && reply.mode == mode && reply.value.type == type
+            } else {
+                false
+            }
+        }
+        guard case .portModeInformation(let information) = reply else { return nil }
+        return information.value
+    }
+
     private func describe(
-        _ mode: UInt8, of port: PortID, isInput: Bool, isOutput: Bool
+        _ mode: UInt8, of device: AttachedDevice, _ info: ModeInfo
     ) async throws -> ModeDescription {
+        let key = DeviceKey(type: device.type, kind: device.kind)
+        if let known = knownModes[key]?[mode] { return known }
         var description = ModeDescription(
-            number: mode, isInput: isInput, isOutput: isOutput, name: "", rawRange: ValueRange(min: 0, max: 0),
-            percentRange: ValueRange(min: 0, max: 0), siRange: ValueRange(min: 0, max: 0), symbol: "",
-            inputMapping: [], outputMapping: [],
+            number: mode, isInput: info.inputModes.contains(mode), isOutput: info.outputModes.contains(mode), name: "",
+            rawRange: ValueRange(min: 0, max: 0), percentRange: ValueRange(min: 0, max: 0),
+            siRange: ValueRange(min: 0, max: 0), symbol: "", inputMapping: [], outputMapping: [],
             format: ValueFormat(dataSetCount: 0, type: .int8, figures: 0, decimals: 0))
         for type in [.name, .rawRange, .percentRange, .siRange, .symbol, .mapping, .valueFormat]
             as [ModeInformationType]
         {
-            let message = Message.portModeInformationRequest(
-                PortModeInformationRequest(port: port, mode: mode, type: type))
-            let reply = try await request(message) {
-                if case .portModeInformation(let reply) = $0 {
-                    reply.port == port && reply.mode == mode && reply.value.type == type
-                } else {
-                    false
-                }
-            }
-            guard case .portModeInformation(let information) = reply else { continue }
-            switch information.value {
+            switch try await modeInformation(type, of: mode, on: device.port) {
             case .name(let name): description.name = name
             case .rawRange(let range): description.rawRange = range
             case .percentRange(let range): description.percentRange = range
@@ -493,9 +704,10 @@ actor HubSession {
                 description.inputMapping = input
                 description.outputMapping = output
             case .valueFormat(let format): description.format = format
-            case .motorBias, .capabilityBits, .unknown: break
+            case .motorBias, .capabilityBits, .unknown, nil: break
             }
         }
+        knownModes[key, default: [:]][mode] = description
         return description
     }
 }

@@ -114,6 +114,48 @@ public final class MoveHub: Sendable {
         }
     }
 
+    // MARK: Sensors and light
+
+    /// The light around the green button.
+    public var led: HubLED {
+        get async throws { HubLED(port: try await port(of: .rgbLight), session: session) }
+    }
+
+    /// Built into the hub.
+    public var tiltSensor: TiltSensor {
+        get async throws { TiltSensor(port: try await port(of: .internalTilt), session: session) }
+    }
+
+    public var voltageSensor: VoltageSensor {
+        get async throws { VoltageSensor(port: try await port(of: .voltage), session: session) }
+    }
+
+    public var currentSensor: CurrentSensor {
+        get async throws { CurrentSensor(port: try await port(of: .current), session: session) }
+    }
+
+    /// The sensors plugged into ports C and D, in this order. May be empty.
+    public var colorDistanceSensors: [ColorDistanceSensor] {
+        get async {
+            await attachedDevices.filter { $0.type == .visionSensor }.map {
+                ColorDistanceSensor(port: $0.port, session: session)
+            }
+        }
+    }
+
+    /// Whether the green button is pressed, from the current state on. Holding it for several seconds turns the hub off.
+    public func buttonStates() async throws -> AsyncThrowingStream<Bool, any Error> {
+        try await session.buttonStates()
+    }
+
+    /// For devices that are built in once. Port numbers differ between firmwares. SPEC-A9
+    private func port(of type: IOType) async throws -> PortID {
+        guard let device = await attachedDevices.first(where: { $0.type == type }) else {
+            throw HubError.deviceNotFound(type)
+        }
+        return device.port
+    }
+
     /// Asks the hub for the modes of a port. Takes a few seconds for a device with many modes.
     public func describe(_ port: PortID) async throws -> PortDescription {
         try await session.describe(port)

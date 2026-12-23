@@ -60,12 +60,16 @@ import Testing
         }
         #expect(hub.sent.count == 1)
 
-        let readings = session.readings()
-        hub.emit(.portValueSingle(PortValueSingle(port: 0x3A, data: Data([0x00]))))
+        let states = Task { try await session.buttonStates() }
+        await hub.waitForSent(2)
+        hub.emit(.hubProperties(.update(.button(.released))))
+        var received: [Bool] = []
+        let stream = try await states.value
         await hub.disconnect()
-        var received: [PortReading] = []
-        for await reading in readings { received.append(reading) }
-        #expect(received == [PortReading(port: 0x3A, mode: 0, data: Data([0x00]))])
+        await #expect(throws: HubError.notConnected) {
+            for try await isPressed in stream { received.append(isPressed) }
+        }
+        #expect(received == [false])
     }
 
     // MARK: Requests
@@ -244,32 +248,6 @@ import Testing
         #expect(hub.sent.count == count + 2)
         #expect(motorB.modes == motorA.modes)
         #expect(motorB.device.port == 0x01)
-    }
-
-    // MARK: Input
-
-    @Test func labelsReadingsWithTheConfirmedMode() async throws {
-        _ = try await session.connect(to: nil, timeout: .seconds(1))
-        hub.stopAnswering()
-        let readings = session.readings()
-        let format = PortInputFormat(port: 0x3A, mode: 1, deltaInterval: 1, notificationsEnabled: true)
-        let setup = Task { try await session.setInputFormat(format) }
-        await hub.waitForSent(2)
-        #expect(hub.sent.last == .portInputFormatSetupSingle(format))
-        // The order recorded in hw2-2-switching after 23.6 s: one more ANGLE value, the confirmation, then TILT
-        hub.emit(.portValueSingle(PortValueSingle(port: 0x3A, data: Data([0x03, 0x0B]))))
-        hub.emit(.portInputFormatSingle(format))
-        hub.emit(.portValueSingle(PortValueSingle(port: 0x3A, data: Data([0x00]))))
-        try await setup.value
-        await hub.disconnect()
-
-        var received: [PortReading] = []
-        for await reading in readings { received.append(reading) }
-        #expect(
-            received == [
-                PortReading(port: 0x3A, mode: 0, data: Data([0x03, 0x0B])),
-                PortReading(port: 0x3A, mode: 1, data: Data([0x00])),
-            ])
     }
 
     // MARK: MoveHub

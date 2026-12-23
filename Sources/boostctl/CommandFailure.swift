@@ -17,6 +17,19 @@ struct CommandFailure: Error, CustomStringConvertible {
             case .notConnected: "The connection to the hub was lost."
             case .nothingAttached(let port): "Nothing is attached to port \(port)."
             case .motorNotFound: "The hub has no such motor."
+            case .deviceNotFound(let type): "The hub has no device of type \(type)."
+            }
+    }
+
+    init(_ error: SensorError) {
+        description =
+            switch error {
+            case .interrupted: "Interrupted: something else was requested from the same sensor."
+            case .modeNotFound(let name): "The sensor has no mode \(name)."
+            case .unreadableValue: "The hub sent a value that does not match the announced format."
+            case .countOutOfRange(let count): "The count cannot be \(count)."
+            case .thresholdOutOfRange(let threshold): "The threshold cannot be \(threshold)."
+            case .holdoffOutOfRange(let duration): "The holdoff time cannot be \(duration)."
             }
     }
 
