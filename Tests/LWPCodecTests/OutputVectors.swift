@@ -118,8 +118,16 @@ private let otherCommandVectors: [Vector] = [
     output(0x01, [0x50, 0x44, 0x11, 0xAA], .resetHardware, .derived("6.2.2"), isOpenEnded: true),
     // The payload of the LED example
     output(
-        0x32, [0x51, 0x01, 0x30, 0x47, 0x55], .writeDirectModeData(mode: 1, Data([0x30, 0x47, 0x55])),
+        0x32, [0x51, 0x01, 0x30, 0x47, 0x55], .setLightColor(red: 0x30, green: 0x47, blue: 0x55),
         .derived("6.1"), isOpenEnded: true),
+    output(0x32, [0x51, 0x00, 0x09], .setLightColor(9), .derived("3.32.21, 6.1"), isOpenEnded: true),
+    output(
+        0x3A, [0x51, 0x03, 0x02, 0x01, 0x00, 0x00], .presetImpactCount(258), .derived("3.32.16, 6.1"),
+        isOpenEnded: true),
+    output(0x3A, [0x51, 0x05, 0x06], .setTiltOrientation(6), .derived("3.32.17, 6.1"), isOpenEnded: true),
+    output(
+        0x3A, [0x51, 0x06, 0x14, 0x32], .setImpactDetection(threshold: 20, holdoff: 50), .derived("3.32.18, 6.1"),
+        isOpenEnded: true),
     output(
         0x00, [0x52, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00],
         .setSpeedPIDs(p: 1, i: 2, d: 3), .derived("3.37.1")),
