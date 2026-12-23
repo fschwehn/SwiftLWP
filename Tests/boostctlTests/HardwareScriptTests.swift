@@ -15,6 +15,10 @@ import Testing
     /// HW-1 sent SetSpeedPIDs and SetPositionPIDs without parameters on purpose.
     private static let malformedOnPurpose = ["06 00 81 00 11 52", "06 00 81 00 11 53"]
 
+    /// Light and tilt sensor of the hub that the scripts are written for. WriteDirectModeData sets a colour or a setting
+    /// there, not the power of a motor.
+    private static let motorlessPorts: Set<PortID> = [0x32, 0x3A]
+
     @Test func findsScripts() {
         #expect(!Self.scripts.isEmpty)
     }
@@ -43,6 +47,9 @@ import Testing
             guard case .send(let data) = input, !Self.malformedOnPurpose.contains(hexString(data)),
                 case .portOutputCommand(let output) = try Message(decoding: data)
             else { continue }
+            if Self.motorlessPorts.contains(output.port) {
+                if case .writeDirectModeData = output.command { continue }
+            }
             let motion = try #require(Motion(output.command), "Unchecked motor command: \(hexString(data))")
             #expect(motion.powers.allSatisfy { (-50...50).contains($0) }, "Above 50 %: \(hexString(data))")
             #expect(hasPaused || motion.kind == .none, "Moves without a warning: \(hexString(data))")

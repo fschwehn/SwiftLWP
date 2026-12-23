@@ -1,0 +1,53 @@
+# Bumps, mode 3 (A33). Nothing moves.
+0A 00 41 3A 03 01 00 00 00 01
+wait 0.5
+pause Knock on the table next to the hub, or tap the hub with a finger, five times with a second in between
+wait 8
+ask How many times did you knock, and how hard?
+# Reset the count while in mode 3
+0B 00 81 3A 11 51 03 00 00 00 00
+wait 0.5
+05 00 21 3A 00
+wait 0.3
+# Set the count to 100 while in mode 0. Does the hub change the mode by itself?
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+0B 00 81 3A 11 51 03 64 00 00 00
+wait 0.5
+05 00 21 3A 00
+wait 0.3
+0A 00 41 3A 03 01 00 00 00 01
+wait 0.5
+
+# Normal orientation, mode 5. The value is read first and set back to 0, the default, at the end.
+0A 00 41 3A 05 01 00 00 00 01
+wait 0.4
+05 00 21 3A 00
+wait 0.3
+pause Put the hub on its side, on motor A or B, and keep it there until the next prompt
+08 00 81 3A 11 51 05 06
+wait 0.4
+05 00 21 3A 00
+wait 0.3
+0A 00 41 3A 02 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.4
+pause Put the hub down normally again
+0A 00 41 3A 02 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 05 01 00 00 00 01
+wait 0.4
+08 00 81 3A 11 51 05 00
+wait 0.4
+05 00 21 3A 00
+wait 0.3
+0A 00 41 3A 02 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 00

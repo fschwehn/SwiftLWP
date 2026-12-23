@@ -1,6 +1,6 @@
 # Implementation plan, Phase 1 (Move Hub)
 
-Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented; M2 is implemented and works on hardware (HW 1, 2026-12-19; results in `spec-issues.md`). M3 is implemented and works on hardware (HW 2, 2026-12-20); combined mode in BoostKit is still to do. M4 is implemented and works on hardware (HW 3, 2026-12-22). IDs such as A6 or C1 refer to `spec-issues.md`.
+Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented; M2 is implemented and works on hardware (HW 1, 2026-12-19; results in `spec-issues.md`). M3 is implemented and works on hardware (HW 2, 2026-12-20); combined mode in BoostKit is still to do. M4 is implemented and works on hardware (HW 3, 2026-12-22). M5 is implemented but untested on hardware (HW 4). IDs such as A6 or C1 refer to `spec-issues.md`.
 
 ## What shapes the order
 
@@ -90,7 +90,9 @@ Also the late start through sub-command 0x01 (A4) and the sub-commands that are 
 
 ### M5 – Sensors and LED
 Color & Distance, tilt (including presets), LED by number and RGB, voltage, current, button; `led` and `sensor-stream`.
-**HW 4:** known colours and distances, all orientations, voltage against a multimeter (C3, C4).
+A sensor has one mode at a time, so asking for another one ends the streams of the first with `SensorError.interrupted`.
+**HW 4:** light, known colours and distances, all orientations, voltage against a multimeter.
+*Settles* A31–A33, C2–C4 and C11.
 
 ### M6 – Reconnect and release
 Backoff, restored subscriptions, clear errors for interrupted commands, API documentation, README, 0.1.0.

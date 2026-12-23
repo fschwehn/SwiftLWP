@@ -43,6 +43,9 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A28 | 3.38.1, 4.2 | Feedback is a bit field, but the tables cover only some combinations. Not covered, for example: idle alone, or in progress together with completed while only one command is known. | Not checked for this | Take the bits literally and never report a command as completed without the completed bit (`PortCommandTracker`) | Look for unlisted combinations in all of HW-3 |
 | A29 | 3.32.3, 4.1 | What SetAccTime does while a movement is running is not described. | Not checked for this | Send it buffered (0x01), never immediately | Send both ways during a movement |
 | A30 | 4.1 | "Not allowed": a command for the buffer while the buffer is full. What the hub does is not stated. | Not checked for this | BoostKit never sends one and throws `MotorError.bufferFull` | Send three in a row |
+| A31 | 6.1, 3.32.21 | Whether the light has to be in the mode of a colour command. Note [M] says so for RGB, but the command names the mode itself. Also unknown: whether a port that is only an output confirms 0x41, and whether lights and tilt sensor send feedback at all. | node-poweredup and pylgbst select the mode first | Select the mode with 0x41, wait for 0x47, write, wait for feedback | HW-4 step 1: colours with and without the mode |
+| A32 | 3.32.17 | What the tilt modes report. The spec lists sides only for the setting (0 bottom … 5 top). Seen in mode TILT: 0, 3, 5, 7, 9 (`hw2-2`): 3 = y positive, 5 = x negative, 7 = x positive, 9 = y negative. | pylgbst calls them horizontal, down, left, right, up. For ORINT it has two contradicting lists | Names of pylgbst for TILT, the spec's list for ORINT | HW-4 step 2: all sides of the hub |
+| A33 | 6.1, 3.32.16–18 | "Set the Tilt into … mode and change the value" can mean that the command switches the mode by itself. Unknown as well: whether the settings survive switching the hub off, and the hub's default for impacts. | Not checked for this | Select the mode first, as in A31; this ends the streams of other modes, so nothing is misread either way | HW-4 steps 3 and 4 |
 
 ### Results of HW-1
 
@@ -148,6 +151,7 @@ motor as decided in D2 (`hw3-7d`).
 | C8 | Any timing: reply latency, maximum command rate, feedback delay. | Configurable timeouts, write-without-response with CoreBluetooth back-pressure |
 | C9 | What the hub keeps after a disconnect (input formats, encoder positions, running motors). | Assume nothing is kept; set everything up again |
 | C10 | Mode information type 0x06 ("used internally" in 2019, now gone) and WriteDirect header bytes such as 0x44. | Zero-set only, as given in 6.2.1 |
+| C11 | What distinguishes `VLT L` from `VLT S` and `CUR L` from `CUR S`. Both pairs have the same ranges. | Use the L modes; compare in HW-4 step 6 |
 
 ## D. Noted, outside Phase 1
 

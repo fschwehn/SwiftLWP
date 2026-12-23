@@ -1,0 +1,27 @@
+# Sensitivity to bumps, mode 6 (A33). The old values have to be written back afterwards, see HW-4.md.
+0A 00 41 3A 06 01 00 00 00 01
+wait 0.4
+05 00 21 3A 00
+wait 0.3
+# Threshold 5, holdoff 1 s
+09 00 81 3A 11 51 06 05 64
+wait 0.4
+05 00 21 3A 00
+wait 0.3
+0A 00 41 3A 03 01 00 00 00 01
+wait 0.4
+pause Tap the hub gently, about three times a second
+wait 6
+# Threshold 120, holdoff 0.1 s
+0A 00 41 3A 06 01 00 00 00 01
+wait 0.4
+09 00 81 3A 11 51 06 78 0A
+wait 0.4
+05 00 21 3A 00
+wait 0.3
+0A 00 41 3A 03 01 00 00 00 01
+wait 0.4
+pause Tap the hub the same way again
+wait 6
+ask Did you tap about the same both times?
+0A 00 41 3A 03 01 00 00 00 00
