@@ -23,6 +23,8 @@ func withHub(_ options: ConnectionOptions, _ body: (MoveHub) async throws -> Voi
         result = .failure(CommandFailure(error))
     } catch let error as MotorError {
         result = .failure(CommandFailure(error))
+    } catch let error as SensorError {
+        result = .failure(CommandFailure(error))
     } catch {
         result = .failure(error)
     }
