@@ -1,0 +1,98 @@
+{"kind":"start","text":"boostctl transcript, 2026-12-23T21:45:00Z","time":0}
+{"kind":"state","text":"scanning","time":0.045}
+{"kind":"state","text":"connecting, -67 dBm","time":1.687}
+{"kind":"state","text":"connected, writes up to 20 bytes","time":2.447}
+{"hex":"05 00 01 01 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.advertisingName))","time":2.447}
+{"kind":"note","text":"Colour without setting a mode first (A31)","time":2.449}
+{"hex":"0F 00 04 00 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x00, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":2.449}
+{"hex":"0F 00 04 01 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x01, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":2.449}
+{"hex":"08 00 81 32 11 51 00 09","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":2.449}
+{"hex":"0F 00 04 02 01 26 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x02, type: IOType.externalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":2.478}
+{"hex":"0F 00 04 03 01 25 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x03, type: IOType.visionSensor, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":2.478}
+{"hex":"09 00 04 10 02 27 00 00 01","kind":"received","text":"hubAttachedIO(HubAttachedIO.attachedVirtual(port: 0x10, type: IOType.internalMotorWithTacho, portA: 0x00, portB: 0x01))","time":2.478}
+{"hex":"0F 00 04 32 01 17 00 00 00 00 01 06 00 00 20","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x32, type: IOType.rgbLight, hardwareRevision: 0.1.00.0000, softwareRevision: 2.0.00.0006))","time":2.479}
+{"hex":"0F 00 04 3A 01 28 00 00 00 00 10 00 00 01 02","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3A, type: IOType.internalTilt, hardwareRevision: 1.0.00.0000, softwareRevision: 0.2.01.0000))","time":2.479}
+{"hex":"0F 00 04 3B 01 15 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3B, type: IOType.current, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":2.48}
+{"hex":"0F 00 04 3C 01 14 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3C, type: IOType.voltage, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":2.48}
+{"hex":"0F 00 04 46 01 42 00 01 00 00 00 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x46, type: IOType.unknown(66), hardwareRevision: 0.0.00.0001, softwareRevision: 1.0.00.0000))","time":2.481}
+{"hex":"0D 00 01 01 06 4D 6F 76 65 20 48 75 62","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.advertisingName(\"Move Hub\")))","time":2.509}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":2.509}
+{"kind":"note","text":"Which colour does the light show now? (red is expected)","time":2.606}
+{"kind":"note","text":"answer: red","time":9.828}
+{"kind":"note","text":"RGB green, still without setting mode 1","time":9.828}
+{"hex":"0A 00 81 32 11 51 01 00 FF 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 1, 3 bytes)))","time":9.829}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":9.888}
+{"kind":"note","text":"And now? (green if the hub does not need the mode, otherwise probably red)","time":9.989}
+{"kind":"note","text":"answer: red","time":26.072}
+{"kind":"note","text":"Mode 1, then RGB blue","time":26.072}
+{"hex":"0A 00 41 32 01 01 00 00 00 00","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x32, mode: 1, deltaInterval: 1, notificationsEnabled: false))","time":26.072}
+{"hex":"0A 00 47 32 01 01 00 00 00 00","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x32, mode: 1, deltaInterval: 1, notificationsEnabled: false))","time":26.118}
+{"kind":"note","text":"And now? (something may have changed, or the light may be off)","time":26.229}
+{"kind":"note","text":"answer: green","time":29.854}
+{"hex":"0A 00 81 32 11 51 01 00 00 FF","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 1, 3 bytes)))","time":29.855}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":29.898}
+{"kind":"note","text":"And now? (blue is expected)","time":30.015}
+{"kind":"note","text":"answer: blue","time":33.723}
+{"kind":"note","text":"Colour number while in mode 1","time":33.723}
+{"hex":"08 00 81 32 11 51 00 09","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":33.723}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":33.768}
+{"kind":"note","text":"And now? (red, blue or off)","time":33.878}
+{"kind":"note","text":"answer: blue","time":37.609}
+{"kind":"note","text":"Back to mode 0","time":37.609}
+{"hex":"0A 00 41 32 00 01 00 00 00 00","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x32, mode: 0, deltaInterval: 1, notificationsEnabled: false))","time":37.61}
+{"hex":"0A 00 47 32 00 01 00 00 00 00","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x32, mode: 0, deltaInterval: 1, notificationsEnabled: false))","time":37.669}
+{"kind":"note","text":"And now? (red would mean that the hub remembered the colour)","time":37.767}
+{"kind":"note","text":"answer: red","time":41.87}
+{"kind":"note","text":"All colour numbers (C3)","time":41.87}
+{"hex":"08 00 81 32 11 51 00 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":41.871}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":41.929}
+{"kind":"note","text":"Colour 0 of 10: what do you see?","time":42.023}
+{"kind":"note","text":"answer: 0","time":53.119}
+{"hex":"08 00 81 32 11 51 00 01","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":53.12}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":53.18}
+{"kind":"note","text":"Colour 1 of 10: what do you see?","time":53.28}
+{"kind":"note","text":"answer: pink","time":66.591}
+{"hex":"08 00 81 32 11 51 00 02","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":66.591}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":66.65}
+{"kind":"note","text":"Colour 2 of 10: what do you see?","time":66.744}
+{"kind":"note","text":"answer: more staurated pink","time":74.314}
+{"hex":"08 00 81 32 11 51 00 03","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":74.315}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":74.363}
+{"kind":"note","text":"Colour 3 of 10: what do you see?","time":74.471}
+{"kind":"note","text":"answer: blue","time":76.37}
+{"hex":"08 00 81 32 11 51 00 04","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":76.37}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":76.43}
+{"kind":"note","text":"Colour 4 of 10: what do you see?","time":76.525}
+{"kind":"note","text":"answer: cyan","time":79.521}
+{"hex":"08 00 81 32 11 51 00 05","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":79.521}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":79.581}
+{"kind":"note","text":"Colour 5 of 10: what do you see?","time":79.682}
+{"kind":"note","text":"answer: light green","time":83.298}
+{"hex":"08 00 81 32 11 51 00 06","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":83.299}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":83.363}
+{"kind":"note","text":"Colour 6 of 10: what do you see?","time":83.456}
+{"kind":"note","text":"answer: light green","time":89.63}
+{"hex":"08 00 81 32 11 51 00 07","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":89.63}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":89.691}
+{"kind":"note","text":"Colour 7 of 10: what do you see?","time":89.787}
+{"kind":"note","text":"answer: yellow","time":93.305}
+{"hex":"08 00 81 32 11 51 00 08","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":93.305}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":93.351}
+{"kind":"note","text":"Colour 8 of 10: what do you see?","time":93.462}
+{"kind":"note","text":"answer: orange","time":103.957}
+{"hex":"08 00 81 32 11 51 00 09","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":103.958}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":104.002}
+{"kind":"note","text":"Colour 9 of 10: what do you see?","time":104.118}
+{"kind":"note","text":"answer: red","time":105.475}
+{"hex":"08 00 81 32 11 51 00 0A","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":105.476}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":105.532}
+{"kind":"note","text":"Colour 10 of 10: what do you see?","time":105.632}
+{"kind":"note","text":"answer: desaturated cyan or white","time":121.922}
+{"kind":"note","text":"A number that does not exist","time":121.923}
+{"hex":"08 00 81 32 11 51 00 0B","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":121.923}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":121.975}
+{"kind":"note","text":"And now? (probably unchanged)","time":122.083}
+{"kind":"note","text":"answer: nothing","time":131.124}
+{"hex":"08 00 81 32 11 51 00 03","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x32, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.writeDirectModeData(mode: 0, 1 bytes)))","time":131.124}
+{"hex":"05 00 82 32 0A","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x32, status: [idle, completed])]))","time":131.183}
+{"kind":"state","text":"disconnected: closed","time":133.406}

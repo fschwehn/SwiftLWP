@@ -1,0 +1,51 @@
+{"kind":"start","text":"boostctl transcript, 2026-12-23T22:21:48Z","time":0}
+{"kind":"state","text":"scanning","time":0.033}
+{"kind":"state","text":"connecting, -61 dBm","time":2.183}
+{"kind":"state","text":"connected, writes up to 20 bytes","time":2.931}
+{"hex":"0F 00 04 00 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x00, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":2.932}
+{"hex":"0F 00 04 01 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x01, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":2.932}
+{"hex":"05 00 01 01 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.advertisingName))","time":2.933}
+{"hex":"09 00 04 10 02 27 00 00 01","kind":"received","text":"hubAttachedIO(HubAttachedIO.attachedVirtual(port: 0x10, type: IOType.internalMotorWithTacho, portA: 0x00, portB: 0x01))","time":2.961}
+{"hex":"0F 00 04 32 01 17 00 00 00 00 01 06 00 00 20","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x32, type: IOType.rgbLight, hardwareRevision: 0.1.00.0000, softwareRevision: 2.0.00.0006))","time":2.961}
+{"hex":"0F 00 04 3A 01 28 00 00 00 00 10 00 00 01 02","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3A, type: IOType.internalTilt, hardwareRevision: 1.0.00.0000, softwareRevision: 0.2.01.0000))","time":2.961}
+{"hex":"0F 00 04 3B 01 15 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3B, type: IOType.current, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":2.962}
+{"hex":"0F 00 04 3C 01 14 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3C, type: IOType.voltage, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":2.962}
+{"hex":"0F 00 04 46 01 42 00 01 00 00 00 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x46, type: IOType.unknown(66), hardwareRevision: 0.0.00.0001, softwareRevision: 1.0.00.0000))","time":2.963}
+{"hex":"0D 00 01 01 06 4D 6F 76 65 20 48 75 62","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.advertisingName(\"Move Hub\")))","time":2.992}
+{"hex":"05 00 21 3C 01","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3C, type: PortInformationType.modeInfo))","time":2.992}
+{"hex":"0B 00 43 3C 01 02 02 03 00 00 00","kind":"received","text":"portInformation(PortInformation.modeInfo(port: 0x3C, capabilities: PortCapabilities(rawValue: 2), modeCount: 2, inputModes: [0, 1], outputModes: []))","time":3.05}
+{"hex":"06 00 22 3C 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.name))","time":3.05}
+{"hex":"11 00 44 3C 00 00 56 4C 54 20 4C 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.name(\"VLT L\")))","time":3.109}
+{"hex":"06 00 22 3C 00 00","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.name))","time":3.11}
+{"hex":"11 00 44 3C 00 00 56 4C 54 20 4C 00 00 00 00 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.name(\"VLT L\")))","time":3.169}
+{"hex":"06 00 22 3C 00 01","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.rawRange))","time":3.17}
+{"hex":"0E 00 44 3C 00 01 00 00 00 00 00 50 73 45","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.rawRange(ValueRange(min: 0.0, max: 3893.0))))","time":3.23}
+{"hex":"06 00 22 3C 00 02","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.percentRange))","time":3.23}
+{"hex":"0E 00 44 3C 00 02 00 00 00 00 00 00 C8 42","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.percentRange(ValueRange(min: 0.0, max: 100.0))))","time":3.289}
+{"hex":"06 00 22 3C 00 03","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.siRange))","time":3.29}
+{"hex":"0E 00 44 3C 00 03 00 00 00 00 00 00 16 46","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.siRange(ValueRange(min: 0.0, max: 9600.0))))","time":3.349}
+{"hex":"06 00 22 3C 00 04","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.symbol))","time":3.35}
+{"hex":"0A 00 44 3C 00 04 6D 56 00 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.symbol(\"mV\")))","time":3.41}
+{"hex":"06 00 22 3C 00 05","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.mapping))","time":3.41}
+{"hex":"08 00 44 3C 00 05 10 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.mapping(input: ModeMapping(rawValue: 16), output: ModeMapping(rawValue: 0))))","time":3.47}
+{"hex":"06 00 22 3C 00 80","kind":"sent","text":"portModeInformationRequest(PortModeInformationRequest(port: 0x3C, mode: 0, type: ModeInformationType.valueFormat))","time":3.47}
+{"hex":"0A 00 44 3C 00 80 01 01 04 00","kind":"received","text":"portModeInformation(PortModeInformation(port: 0x3C, mode: 0, value: ModeInformationValue.valueFormat(ValueFormat(dataSetCount: 1, type: DataSetType.int16, figures: 4, decimals: 0))))","time":3.53}
+{"hex":"0A 00 41 3C 00 01 00 00 00 00","kind":"sent","text":"portInputFormatSetupSingle(PortInputFormat(port: 0x3C, mode: 0, deltaInterval: 1, notificationsEnabled: false))","time":3.531}
+{"hex":"0A 00 47 3C 00 01 00 00 00 00","kind":"received","text":"portInputFormatSingle(PortInputFormat(port: 0x3C, mode: 0, deltaInterval: 1, notificationsEnabled: false))","time":3.592}
+{"hex":"05 00 21 3C 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3C, type: PortInformationType.value))","time":3.592}
+{"hex":"06 00 45 3C DA 0B","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x3C, data: DA 0B))","time":3.649}
+{"hex":"05 00 21 3C 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3C, type: PortInformationType.value))","time":4.162}
+{"hex":"06 00 45 3C DA 0B","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x3C, data: DA 0B))","time":4.22}
+{"hex":"05 00 21 3C 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3C, type: PortInformationType.value))","time":4.755}
+{"hex":"06 00 45 3C D7 0B","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x3C, data: D7 0B))","time":4.792}
+{"hex":"05 00 21 3C 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3C, type: PortInformationType.value))","time":5.325}
+{"hex":"06 00 45 3C D7 0B","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x3C, data: D7 0B))","time":5.359}
+{"hex":"05 00 21 3C 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3C, type: PortInformationType.value))","time":5.885}
+{"hex":"06 00 45 3C D7 0B","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x3C, data: D7 0B))","time":5.93}
+{"hex":"05 00 21 3C 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3C, type: PortInformationType.value))","time":6.453}
+{"hex":"06 00 45 3C D7 0B","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x3C, data: D7 0B))","time":6.5}
+{"hex":"05 00 21 3C 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3C, type: PortInformationType.value))","time":7.023}
+{"hex":"06 00 45 3C D6 0B","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x3C, data: D6 0B))","time":7.07}
+{"hex":"05 00 21 3C 00","kind":"sent","text":"portInformationRequest(PortInformationRequest(port: 0x3C, type: PortInformationType.value))","time":7.586}
+{"hex":"06 00 45 3C D6 0B","kind":"received","text":"portValueSingle(PortValueSingle(port: 0x3C, data: D6 0B))","time":7.64}
+{"kind":"state","text":"disconnected: closed","time":8.166}
