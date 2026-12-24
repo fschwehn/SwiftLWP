@@ -10,6 +10,8 @@ public enum HubError: Error, Hashable, Sendable {
     case nothingAttached(PortID)
     /// The hub has not announced such a motor.
     case motorNotFound
+    /// The hub has not announced a device of this type.
+    case deviceNotFound(IOType)
 }
 
 public enum MotorError: Error, Hashable, Sendable {
@@ -22,4 +24,16 @@ public enum MotorError: Error, Hashable, Sendable {
     case degreesOutOfRange(Int)
     case positionOutOfRange(Int)
     case durationOutOfRange(Duration)
+}
+
+public enum SensorError: Error, Hashable, Sendable {
+    /// Something else was requested from the same sensor. It can measure only one thing at a time.
+    case interrupted
+    /// The sensor does not have the mode with this name.
+    case modeNotFound(String)
+    /// The hub sent a value that does not match the format it has announced.
+    case unreadableValue
+    case countOutOfRange(Int)
+    case thresholdOutOfRange(Int)
+    case holdoffOutOfRange(Duration)
 }

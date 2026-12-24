@@ -1,0 +1,45 @@
+# Colour without setting a mode first (A31)
+08 00 81 32 11 51 00 09
+ask Which colour does the light show now? (red is expected)
+# RGB green, still without setting mode 1
+0A 00 81 32 11 51 01 00 FF 00
+ask And now? (green if the hub does not need the mode, otherwise probably red)
+# Mode 1, then RGB blue
+0A 00 41 32 01 01 00 00 00 00
+ask And now? (something may have changed, or the light may be off)
+0A 00 81 32 11 51 01 00 00 FF
+ask And now? (blue is expected)
+# Colour number while in mode 1
+08 00 81 32 11 51 00 09
+ask And now? (red, blue or off)
+# Back to mode 0
+0A 00 41 32 00 01 00 00 00 00
+ask And now? (red would mean that the hub remembered the colour)
+
+# All colour numbers (C3)
+08 00 81 32 11 51 00 00
+ask Colour 0 of 10: what do you see?
+08 00 81 32 11 51 00 01
+ask Colour 1 of 10: what do you see?
+08 00 81 32 11 51 00 02
+ask Colour 2 of 10: what do you see?
+08 00 81 32 11 51 00 03
+ask Colour 3 of 10: what do you see?
+08 00 81 32 11 51 00 04
+ask Colour 4 of 10: what do you see?
+08 00 81 32 11 51 00 05
+ask Colour 5 of 10: what do you see?
+08 00 81 32 11 51 00 06
+ask Colour 6 of 10: what do you see?
+08 00 81 32 11 51 00 07
+ask Colour 7 of 10: what do you see?
+08 00 81 32 11 51 00 08
+ask Colour 8 of 10: what do you see?
+08 00 81 32 11 51 00 09
+ask Colour 9 of 10: what do you see?
+08 00 81 32 11 51 00 0A
+ask Colour 10 of 10: what do you see?
+# A number that does not exist
+08 00 81 32 11 51 00 0B
+ask And now? (probably unchanged)
+08 00 81 32 11 51 00 03

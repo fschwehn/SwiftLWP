@@ -107,6 +107,39 @@ extension PortOutputCommand.Command {
         return .writeDirectModeData(mode: 2, data)
     }
 
+    // The modes of the following commands are fixed by LWP 6.1.
+
+    /// LWP 3.32.16, TiltImpactPreset. From 0 to the maximum.
+    public static func presetImpactCount(_ count: Int32) -> Self {
+        var data = Data()
+        data.append(integer: count)
+        return .writeDirectModeData(mode: 3, data)
+    }
+
+    /// LWP 3.32.17, TiltConfigOrientation. From 0 to 5, or 6 to use the current orientation as "bottom".
+    public static func setTiltOrientation(_ orientation: UInt8) -> Self {
+        .writeDirectModeData(mode: 5, Data([orientation]))
+    }
+
+    /// LWP 3.32.18, TiltConfigImpact
+    ///
+    /// - Parameters:
+    ///   - threshold: From 0 to 127, without a unit.
+    ///   - holdoff: The shortest time between two impacts, from 1 to 127, in steps of 10 ms. SPEC-B8
+    public static func setImpactDetection(threshold: Int8, holdoff: Int8) -> Self {
+        .writeDirectModeData(mode: 6, Data([byte(threshold), byte(holdoff)]))
+    }
+
+    /// LWP 3.32.21, SetRgbColorNo(ColorNo). From 0 to 10. SPEC-A31
+    public static func setLightColor(_ number: UInt8) -> Self {
+        .writeDirectModeData(mode: 0, Data([number]))
+    }
+
+    /// LWP 3.32.22, SetRgbColors. SPEC-A31
+    public static func setLightColor(red: UInt8, green: UInt8, blue: UInt8) -> Self {
+        .writeDirectModeData(mode: 1, Data([red, green, blue]))
+    }
+
     /// LWP 3.32.20, GenericZeroSetHardware
     public static let resetHardware = Self.writeDirect(Data([0x44, 0x11, 0xAA]))
 

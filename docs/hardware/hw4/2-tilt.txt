@@ -1,0 +1,55 @@
+# Every side of the hub in modes 2, 1 and 0 (A32). Nothing moves.
+pause Position 1 of 6: Put the hub down normally, with the button on top, and let go
+0A 00 41 3A 02 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+ask Position 2 of 6: Turn the hub so that it rests on a side you have not used yet, and hold it still. Which side is it resting on? (long side with motor A, long side with motor B, motor end, end away from the motors, or button)
+0A 00 41 3A 02 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+ask Position 3 of 6: Turn the hub so that it rests on a side you have not used yet, and hold it still. Which side is it resting on? (long side with motor A, long side with motor B, motor end, end away from the motors, or button)
+0A 00 41 3A 02 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+ask Position 4 of 6: Turn the hub so that it rests on a side you have not used yet, and hold it still. Which side is it resting on? (long side with motor A, long side with motor B, motor end, end away from the motors, or button)
+0A 00 41 3A 02 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+ask Position 5 of 6: Turn the hub so that it rests on a side you have not used yet, and hold it still. Which side is it resting on? (long side with motor A, long side with motor B, motor end, end away from the motors, or button)
+0A 00 41 3A 02 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+ask Position 6 of 6: Turn the hub so that it rests on a side you have not used yet, and hold it still. Which side is it resting on? (long side with motor A, long side with motor B, motor end, end away from the motors, or button)
+0A 00 41 3A 02 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+# Tilting slightly
+ask Hub flat, button on top. Now lift the end AWAY from the motors by about 30 degrees, so that the motor end is lower. Hold it until 2 seconds after Return. Which end is lower?
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+ask Hub flat again. Now lift the long side with motor B by about 30 degrees, so that the side with motor A is lower. Hold it until 2 seconds after Return. Which side is lower?
+0A 00 41 3A 01 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 01
+wait 0.4
+0A 00 41 3A 00 01 00 00 00 00

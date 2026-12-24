@@ -27,6 +27,11 @@ final class FakeHub: HubLink, Sendable {
     /// Returns once this many messages have been sent.
     func waitForSent(_ count: Int) async { while sent.count < count { await Task.yield() } }
 
+    /// Returns once this message has been sent, as often as given.
+    func waitForSent(_ message: Message, times: Int = 1) async {
+        while sent.count(where: { $0 == message }) < times { await Task.yield() }
+    }
+
     func messages() -> AsyncStream<Message> { broadcaster.stream() }
 
     func open(hub id: UUID?, timeout: Duration) async throws {

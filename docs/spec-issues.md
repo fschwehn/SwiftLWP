@@ -43,6 +43,9 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A28 | 3.38.1, 4.2 | Feedback is a bit field, but the tables cover only some combinations. Not covered, for example: idle alone, or in progress together with completed while only one command is known. | Not checked for this | Take the bits literally and never report a command as completed without the completed bit (`PortCommandTracker`) | Look for unlisted combinations in all of HW-3 |
 | A29 | 3.32.3, 4.1 | What SetAccTime does while a movement is running is not described. | Not checked for this | Send it buffered (0x01), never immediately | Send both ways during a movement |
 | A30 | 4.1 | "Not allowed": a command for the buffer while the buffer is full. What the hub does is not stated. | Not checked for this | BoostKit never sends one and throws `MotorError.bufferFull` | Send three in a row |
+| A31 | 6.1, 3.32.21 | Whether the light has to be in the mode of a colour command. Note [M] says so for RGB, but the command names the mode itself. Also unknown: whether a port that is only an output confirms 0x41, and whether lights and tilt sensor send feedback at all. | node-poweredup and pylgbst select the mode first | Select the mode with 0x41, wait for 0x47, write, wait for feedback | HW-4 step 1: colours with and without the mode |
+| A32 | 3.32.17 | What the tilt modes report. The spec lists sides only for the setting (0 bottom … 5 top). Seen in mode TILT: 0, 3, 5, 7, 9 (`hw2-2`): 3 = y positive, 5 = x negative, 7 = x positive, 9 = y negative. | pylgbst calls them horizontal, down, left, right, up. For ORINT it has two contradicting lists | Names of pylgbst for TILT, the spec's list for ORINT | HW-4 step 2: all sides of the hub |
+| A33 | 6.1, 3.32.16–18 | "Set the Tilt into … mode and change the value" can mean that the command switches the mode by itself. Unknown as well: whether the settings survive switching the hub off, and the hub's default for impacts. | Not checked for this | Select the mode first, as in A31; this ends the streams of other modes, so nothing is misread either way | HW-4 steps 3 and 4 |
 
 ### Results of HW-1
 
@@ -113,6 +116,21 @@ work on AB and drive both (`hw3-2`). The position of AB is the average of A and 
 360 degrees at speeds 40 and 20 turned A by 485 and B by 243 (`hw3-2`). Cancelling a `boostctl motor` command braked the
 motor as decided in D2 (`hw3-7d`).
 
+### Results of HW-4
+
+2026-12-23 and 24, same hub and firmware as HW-1. Commands were answered within 90 ms.
+
+| ID | Status | Evidence |
+|---|---|---|
+| A31 | confirmed | RGB sent in mode 0 is not shown, but remembered: it appeared when mode 1 was selected. The same with a colour number sent in mode 1. The output-only port confirms 0x41 with 0x47, and every colour command gets 0x0A (`hw4-1`, `hw4-7a`) |
+| A32 | confirmed | ORINT uses the spec's numbers. The "front" is the end with motors A and B, "left" is motor A's side, "right" motor B's. TILT: 9 = front lower, 3 = back, 5 = left, 7 = right; still 0 at 16 degrees, 5 at 26 degrees. **Resting on the left side (x = −90) or on its top, the hub reports TILT 0**, although it reports 7, 9 and 3 for the other three (`hw4-2`) |
+| A33 | confirmed, except the rest of the orientations | TiltImpactPreset works in mode 0 and does not change the mode. Orientation 6 makes ANGLE and TILT relative to the current position, but not ORINT; 0 undoes it. The impact settings start at threshold 127, holdoff 20 (200 ms), and are back at these values after the hub was off. Gentle taps were counted at threshold 5, none at 120. Orientations 1 to 5 were not tried, nor whether the orientation survives switching off (`hw4-3`, `hw4-4a` to `hw4-4d`) |
+| A23 | confirmed again | 0x02 follows each 0x01, in all presses (`hw4-7e`) |
+| C2 | confirmed for mode 8 | **Distance** of a white brick held by hand: touching 2, 1 cm 1, 2 cm 0, 3 cm 1, 5 cm 2, 8 cm 4, 12 cm 6, 20 cm 8, nothing 10. A black brick at 1 cm reads 5, so it depends on the brightness. **Fourth value** = reflected light: replies to requests carry percent (78, 84, 10, 13, 79, 6 where mode REFLT gave 83, 80, 10, 13, 77, 6), notifications about a tenth of that. So it is not a fraction of the distance, as node-poweredup uses it. The first value after switching to mode 8 can be wrong: distance 0, and 30 ms later 10 (`hw4-5c`, `hw4-7b`) |
+| C3 | confirmed for this set of bricks | The sensor, at about 1 cm: white 10, green **5**, yellow 7, black 0, blue 3, red 9, orange **9**. A white brick gives 7 at 2 cm and 0 at 3 to 5 cm. BoostKit reports 5 as green (`hw4-5c`). The light shows, as described by the user: 0 off, 1 pink, 2 more saturated pink, 3 blue, 4 cyan, 5 and 6 light green, 7 yellow, 8 orange, 9 red, 10 white or pale cyan, 11 off. The names of the reference projects stay (`hw4-1`) |
+| C4 | open | Plausible, 3040 raw = 7.5 V, but not compared with a multimeter (`hw4-6`) |
+| C11 | confirmed | S follows changes at once, with peaks (current up to 509 raw at the start of the motor, 98 messages). L is smoothed (at most 260, 39 messages). At rest they agree (`hw4-6`) |
+
 ## B. Contradictions where one reading is clearly right
 
 | ID | Where | Problem | Decision |
@@ -148,6 +166,7 @@ motor as decided in D2 (`hw3-7d`).
 | C8 | Any timing: reply latency, maximum command rate, feedback delay. | Configurable timeouts, write-without-response with CoreBluetooth back-pressure |
 | C9 | What the hub keeps after a disconnect (input formats, encoder positions, running motors). | Assume nothing is kept; set everything up again |
 | C10 | Mode information type 0x06 ("used internally" in 2019, now gone) and WriteDirect header bytes such as 0x44. | Zero-set only, as given in 6.2.1 |
+| C11 | What distinguishes `VLT L` from `VLT S` and `CUR L` from `CUR S`. Both pairs have the same ranges. | Use the L modes; compare in HW-4 step 6 |
 
 ## D. Noted, outside Phase 1
 

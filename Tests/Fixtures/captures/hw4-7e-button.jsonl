@@ -1,0 +1,114 @@
+{"kind":"start","text":"boostctl transcript, 2026-12-23T22:20:57Z","time":0}
+{"kind":"state","text":"scanning","time":0.034}
+{"kind":"state","text":"connecting, -59 dBm","time":3.39}
+{"kind":"state","text":"connected, writes up to 20 bytes","time":4.427}
+{"hex":"0F 00 04 00 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x00, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":4.427}
+{"hex":"0F 00 04 01 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x01, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":4.428}
+{"hex":"09 00 04 10 02 27 00 00 01","kind":"received","text":"hubAttachedIO(HubAttachedIO.attachedVirtual(port: 0x10, type: IOType.internalMotorWithTacho, portA: 0x00, portB: 0x01))","time":4.428}
+{"hex":"0F 00 04 32 01 17 00 00 00 00 01 06 00 00 20","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x32, type: IOType.rgbLight, hardwareRevision: 0.1.00.0000, softwareRevision: 2.0.00.0006))","time":4.428}
+{"hex":"0F 00 04 3A 01 28 00 00 00 00 10 00 00 01 02","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3A, type: IOType.internalTilt, hardwareRevision: 1.0.00.0000, softwareRevision: 0.2.01.0000))","time":4.429}
+{"hex":"0F 00 04 3B 01 15 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3B, type: IOType.current, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":4.429}
+{"hex":"0F 00 04 3C 01 14 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3C, type: IOType.voltage, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":4.429}
+{"hex":"05 00 01 01 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.advertisingName))","time":4.429}
+{"hex":"0F 00 04 46 01 42 00 01 00 00 00 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x46, type: IOType.unknown(66), hardwareRevision: 0.0.00.0001, softwareRevision: 1.0.00.0000))","time":4.458}
+{"hex":"0D 00 01 01 06 4D 6F 76 65 20 48 75 62","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.advertisingName(\"Move Hub\")))","time":4.487}
+{"hex":"05 00 01 02 02","kind":"sent","text":"hubProperties(HubProperties.enableUpdates(HubProperty.button))","time":4.488}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":4.545}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":4.966}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":4.967}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":5.145}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":5.385}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":5.386}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":5.598}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":6.016}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":6.017}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":6.616}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":7.066}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":7.067}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":7.398}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":7.966}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":7.967}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":8.056}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":8.145}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":8.176}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":8.266}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":8.956}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":8.958}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":9.828}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":11.325}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":11.326}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":11.476}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":11.746}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":11.747}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":11.835}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":11.956}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":11.957}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":12.076}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":12.166}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":12.166}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":12.256}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":12.345}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":12.346}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":12.438}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":12.496}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":12.497}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":12.585}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":12.676}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":12.677}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":12.768}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":12.856}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":12.857}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":12.946}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":13.276}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":13.277}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":13.455}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":13.696}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":13.724}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":13.906}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":14.116}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":14.117}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":14.266}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":14.386}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":14.387}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":14.476}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":14.566}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":14.567}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":14.686}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":14.926}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":14.927}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":15.046}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":15.376}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":15.377}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":15.526}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":15.676}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":15.677}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":15.796}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":15.886}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":15.915}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":16.008}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":16.096}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":16.097}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":16.216}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":16.336}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":16.338}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":16.459}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":16.786}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":16.787}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":16.966}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":17.297}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":17.325}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":17.506}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":17.866}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":17.868}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":18.046}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":20.867}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":20.867}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":21.166}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":21.346}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":21.347}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":21.496}
+{"hex":"06 00 01 02 06 01","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.pressed)))","time":21.557}
+{"hex":"06 00 01 02 06 02","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.unknown(2))))","time":21.558}
+{"hex":"06 00 01 02 06 00","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.button(ButtonState.released)))","time":21.736}
+{"hex":"05 00 01 02 03","kind":"sent","text":"hubProperties(HubProperties.disableUpdates(HubProperty.button))","time":24.585}
+{"kind":"state","text":"disconnected: closed","time":24.591}

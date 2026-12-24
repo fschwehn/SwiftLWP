@@ -1,0 +1,64 @@
+# Voltage in both modes at rest (C4, C11)
+0A 00 41 3C 00 01 00 00 00 00
+wait 0.3
+05 00 21 3C 00
+wait 0.3
+05 00 21 3C 00
+wait 0.3
+05 00 21 3C 00
+wait 0.3
+0A 00 41 3C 01 01 00 00 00 00
+wait 0.3
+05 00 21 3C 00
+wait 0.3
+05 00 21 3C 00
+wait 0.3
+05 00 21 3C 00
+wait 0.3
+# Current in both modes at rest
+0A 00 41 3B 00 01 00 00 00 00
+wait 0.3
+05 00 21 3B 00
+wait 0.3
+05 00 21 3B 00
+wait 0.3
+05 00 21 3B 00
+wait 0.3
+0A 00 41 3B 01 01 00 00 00 00
+wait 0.3
+05 00 21 3B 00
+wait 0.3
+05 00 21 3B 00
+wait 0.3
+05 00 21 3B 00
+wait 0.3
+ask What does the multimeter say, in volts? (type "none" without one)
+pause MOTOR A WILL MOVE four times for 3 seconds, at up to 50 % power. Wheels off the ground?
+# Current in mode 0 while the motor runs
+0A 00 41 3B 00 01 00 00 00 01
+wait 0.3
+0C 00 81 00 11 09 B8 0B 1E 32 7F 00
+wait 4
+0A 00 41 3B 00 01 00 00 00 00
+wait 0.3
+# Current in mode 1 while the motor runs
+0A 00 41 3B 01 01 00 00 00 01
+wait 0.3
+0C 00 81 00 11 09 B8 0B 1E 32 7F 00
+wait 4
+0A 00 41 3B 01 01 00 00 00 00
+wait 0.3
+# Voltage in mode 0 while the motor runs
+0A 00 41 3C 00 01 00 00 00 01
+wait 0.3
+0C 00 81 00 11 09 B8 0B 1E 32 7F 00
+wait 4
+0A 00 41 3C 00 01 00 00 00 00
+wait 0.3
+# Voltage in mode 1 while the motor runs
+0A 00 41 3C 01 01 00 00 00 01
+wait 0.3
+0C 00 81 00 11 09 B8 0B 1E 32 7F 00
+wait 4
+0A 00 41 3C 01 01 00 00 00 00
+wait 0.3

@@ -1,4 +1,5 @@
 import Foundation
+import LWPCodec
 
 /// One line of input for `boostctl raw`.
 enum RawInput: Equatable {
@@ -10,6 +11,8 @@ enum RawInput: Equatable {
     case pause(String)
     /// Printed and logged, then waits for an answer, which is logged too.
     case ask(String)
+    /// Finds the device of this type. What the script then sends to `scriptPort` goes to the port where it really is.
+    case device(IOType, scriptPort: PortID, name: String)
 
     struct SyntaxError: Error, Equatable {
         var line: String
@@ -37,6 +40,12 @@ enum RawInput: Equatable {
         case "ask":
             guard !argument.isEmpty else { throw SyntaxError(line: line) }
             self = .ask(argument)
+        case "device":
+            let parts = argument.split(separator: " ", maxSplits: 2).map(String.init)
+            guard parts.count == 3, let type = UInt16(parts[0], radix: 16), let port = UInt8(parts[1], radix: 16) else {
+                throw SyntaxError(line: line)
+            }
+            self = .device(IOType(rawValue: type), scriptPort: PortID(rawValue: port), name: parts[2])
         default:
             // Anything after a # is a comment.
             guard let data = parseHexBytes(String(line.prefix { $0 != "#" })) else { throw SyntaxError(line: line) }

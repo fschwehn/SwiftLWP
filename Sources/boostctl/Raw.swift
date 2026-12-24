@@ -14,7 +14,9 @@ struct Raw: AsyncParsableCommand {
               wait 2.5    wait for this many seconds
               pause text  show the text and wait for Return
               ask text    show the text, wait for an answer and log it
-            In the last two, | starts a new line.
+              device 25 02 name   find the device of this type (hex), and send to its port whatever the script \
+            sends to port 02. Stops if it is not plugged in.
+            In pause and ask, | starts a new line.
 
             A script shows only its notes and prompts. The messages go to the log, and to the screen with \
             --show-messages.
@@ -77,6 +79,11 @@ struct Raw: AsyncParsableCommand {
     private func runSession(
         _ inputs: [RawInput]?, on connection: HubConnection, _ transcript: Transcript
     ) async throws {
+        let devices = DeviceFinder()
+        let messages = connection.messages()
+        let listener = Task { for await message in messages { await devices.handle(message) } }
+        defer { listener.cancel() }
+
         print("Press the green button on the hub.")
         do {
             if greeting {
@@ -88,10 +95,10 @@ struct Raw: AsyncParsableCommand {
             if let inputs {
                 let prompts = Prompt.prompts(in: inputs)
                 for (index, input) in inputs.enumerated() {
-                    try await perform(input, prompt: prompts[index], on: connection, transcript)
+                    try await perform(input, prompt: prompts[index], on: connection, devices, transcript)
                 }
             } else {
-                try await readKeyboard(connection, transcript)
+                try await readKeyboard(connection, devices, transcript)
             }
             try await Task.sleep(for: .seconds(listen))
         } catch {
@@ -119,12 +126,14 @@ struct Raw: AsyncParsableCommand {
         }
     }
 
-    private func readKeyboard(_ connection: HubConnection, _ transcript: Transcript) async throws {
+    private func readKeyboard(
+        _ connection: HubConnection, _ devices: DeviceFinder, _ transcript: Transcript
+    ) async throws {
         while let line = await readLineInBackground() {
             try Task.checkCancellation()
             do {
                 if let input = try RawInput(line: line) {
-                    try await perform(input, prompt: Prompt(input), on: connection, transcript)
+                    try await perform(input, prompt: Prompt(input), on: connection, devices, transcript)
                 }
             } catch let error as RawInput.SyntaxError {
                 print("Cannot read this line: \(error.line)")
@@ -133,14 +142,24 @@ struct Raw: AsyncParsableCommand {
     }
 
     private func perform(
-        _ input: RawInput, prompt: Prompt?, on connection: HubConnection, _ transcript: Transcript
+        _ input: RawInput, prompt: Prompt?, on connection: HubConnection, _ devices: DeviceFinder,
+        _ transcript: Transcript
     ) async throws {
         switch input {
         case .send(let data):
-            try await connection.send(data)
+            try await connection.send(await devices.redirect(data))
             try await Task.sleep(for: .seconds(gap))
         case .wait(let seconds):
             try await Task.sleep(for: .seconds(seconds))
+        case .device(let type, let scriptPort, let name):
+            // The hub announces its ports within 0.1 s of connecting. SPEC-A10
+            for _ in 0..<20 where await devices.find(type, as: scriptPort) == nil {
+                try await Task.sleep(for: .milliseconds(100))
+            }
+            guard let port = await devices.find(type, as: scriptPort) else {
+                throw CommandFailure("\(name) not found. Plug it in and start again.")
+            }
+            try await transcript.note("\(name) found on port \(port)")
         case .note(let text):
             try await transcript.note(text)
         case .pause(let text), .ask(let text):

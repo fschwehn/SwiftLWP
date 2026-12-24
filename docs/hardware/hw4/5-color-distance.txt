@@ -1,0 +1,172 @@
+device 25 02 Color & Distance Sensor
+# Distances in mode 8 (C2). Nothing moves.
+0A 00 41 02 08 01 00 00 00 01
+wait 0.4
+pause Hold a WHITE brick, its flat side towards the sensor, touching the sensor, and keep it still
+# touching the sensor
+wait 0.5
+05 00 21 02 00
+wait 0.5
+05 00 21 02 00
+wait 0.3
+pause Hold a WHITE brick, its flat side towards the sensor, 1 cm away, and keep it still
+# 1 cm away
+wait 0.5
+05 00 21 02 00
+wait 0.5
+05 00 21 02 00
+wait 0.3
+pause Hold a WHITE brick, its flat side towards the sensor, 2 cm away, and keep it still
+# 2 cm away
+wait 0.5
+05 00 21 02 00
+wait 0.5
+05 00 21 02 00
+wait 0.3
+pause Hold a WHITE brick, its flat side towards the sensor, 3 cm away, and keep it still
+# 3 cm away
+wait 0.5
+05 00 21 02 00
+wait 0.5
+05 00 21 02 00
+wait 0.3
+pause Hold a WHITE brick, its flat side towards the sensor, 5 cm away, and keep it still
+# 5 cm away
+wait 0.5
+05 00 21 02 00
+wait 0.5
+05 00 21 02 00
+wait 0.3
+pause Hold a WHITE brick, its flat side towards the sensor, 8 cm away, and keep it still
+# 8 cm away
+wait 0.5
+05 00 21 02 00
+wait 0.5
+05 00 21 02 00
+wait 0.3
+pause Hold a WHITE brick, its flat side towards the sensor, 12 cm away, and keep it still
+# 12 cm away
+wait 0.5
+05 00 21 02 00
+wait 0.5
+05 00 21 02 00
+wait 0.3
+pause Hold a WHITE brick, its flat side towards the sensor, 20 cm away, and keep it still
+# 20 cm away
+wait 0.5
+05 00 21 02 00
+wait 0.5
+05 00 21 02 00
+wait 0.3
+
+# Colours at 1 cm (C3), then what the other modes say
+ask Hold a brick of a new colour 1 cm away and keep it still. Which colour is it? (black, blue, green, yellow, red, white, orange; type "none" if you have no more)
+wait 0.5
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 06 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 03 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 08 01 00 00 00 01
+wait 0.4
+ask Hold a brick of a new colour 1 cm away and keep it still. Which colour is it? (black, blue, green, yellow, red, white, orange; type "none" if you have no more)
+wait 0.5
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 06 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 03 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 08 01 00 00 00 01
+wait 0.4
+ask Hold a brick of a new colour 1 cm away and keep it still. Which colour is it? (black, blue, green, yellow, red, white, orange; type "none" if you have no more)
+wait 0.5
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 06 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 03 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 08 01 00 00 00 01
+wait 0.4
+ask Hold a brick of a new colour 1 cm away and keep it still. Which colour is it? (black, blue, green, yellow, red, white, orange; type "none" if you have no more)
+wait 0.5
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 06 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 03 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 08 01 00 00 00 01
+wait 0.4
+ask Hold a brick of a new colour 1 cm away and keep it still. Which colour is it? (black, blue, green, yellow, red, white, orange; type "none" if you have no more)
+wait 0.5
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 06 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 03 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 08 01 00 00 00 01
+wait 0.4
+ask Hold a brick of a new colour 1 cm away and keep it still. Which colour is it? (black, blue, green, yellow, red, white, orange; type "none" if you have no more)
+wait 0.5
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 06 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 03 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 08 01 00 00 00 01
+wait 0.4
+ask Hold a brick of a new colour 1 cm away and keep it still. Which colour is it? (black, blue, green, yellow, red, white, orange; type "none" if you have no more)
+wait 0.5
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 06 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 03 01 00 00 00 01
+wait 0.4
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 08 01 00 00 00 01
+wait 0.4
+# Brightness of the surroundings
+0A 00 41 02 04 01 00 00 00 01
+wait 0.4
+pause Cover the sensor with your hand
+wait 0.5
+05 00 21 02 00
+wait 0.3
+pause Point the sensor at a lamp or a window
+wait 0.5
+05 00 21 02 00
+wait 0.3
+0A 00 41 02 04 01 00 00 00 00

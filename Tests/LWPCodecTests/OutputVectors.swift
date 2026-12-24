@@ -118,8 +118,20 @@ private let otherCommandVectors: [Vector] = [
     output(0x01, [0x50, 0x44, 0x11, 0xAA], .resetHardware, .derived("6.2.2"), isOpenEnded: true),
     // The payload of the LED example
     output(
-        0x32, [0x51, 0x01, 0x30, 0x47, 0x55], .writeDirectModeData(mode: 1, Data([0x30, 0x47, 0x55])),
+        0x32, [0x51, 0x01, 0x30, 0x47, 0x55], .setLightColor(red: 0x30, green: 0x47, blue: 0x55),
         .derived("6.1"), isOpenEnded: true),
+    output(
+        0x32, [0x51, 0x01, 0xFF, 0x80, 0x00], .setLightColor(red: 255, green: 128, blue: 0), .capture("hw4-7a-led"),
+        isOpenEnded: true),
+    output(0x32, [0x51, 0x00, 0x09], .setLightColor(9), .capture("hw4-1-led"), isOpenEnded: true),
+    output(
+        0x3A, [0x51, 0x03, 0x64, 0x00, 0x00, 0x00], .presetImpactCount(100), .capture("hw4-3-tilt-settings"),
+        isOpenEnded: true),
+    output(0x3A, [0x51, 0x05, 0x06], .setTiltOrientation(6), .capture("hw4-3-tilt-settings"), isOpenEnded: true),
+    output(
+        0x3A, [0x51, 0x06, 0x05, 0x64], .setImpactDetection(threshold: 5, holdoff: 100),
+        .capture("hw4-4b-impact-settings"),
+        isOpenEnded: true),
     output(
         0x00, [0x52, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00],
         .setSpeedPIDs(p: 1, i: 2, d: 3), .derived("3.37.1")),
