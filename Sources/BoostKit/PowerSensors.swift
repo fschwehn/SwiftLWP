@@ -10,7 +10,7 @@ public struct VoltageSensor: Sendable {
         try await session.value(of: Self.mode, on: port)
     }
 
-    /// There is also "VLT S". The difference is unknown. SPEC-C11
+    /// "VLT S" would react faster, but also to short peaks. SPEC-C11
     static let mode = SensorMode(name: "VLT L", dataSetCount: 1) { values, mode in mode.siValue(fromRaw: values[0]) }
 }
 
@@ -24,6 +24,6 @@ public struct CurrentSensor: Sendable {
         try await session.value(of: Self.mode, on: port)
     }
 
-    /// There is also "CUR S". The difference is unknown. SPEC-C11
+    /// "CUR S" would react faster, but also to short peaks. SPEC-C11
     static let mode = SensorMode(name: "CUR L", dataSetCount: 1) { values, mode in mode.siValue(fromRaw: values[0]) }
 }

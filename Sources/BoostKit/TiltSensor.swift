@@ -5,7 +5,7 @@ import LWPCodec
 /// `angles`, `directions`, `orientations` and `impactCounts` return streams that start with the current value. If you
 /// are slower than the sensor, you get only the latest one. The sensor can measure only one thing at a time, so calling
 /// a different method ends the streams of the previous one with `SensorError.interrupted`. This includes the methods
-/// that change settings, except that `resetImpactCount` leaves `impactCounts` alone.
+/// that change settings, except `resetImpactCount`.
 public struct TiltSensor: Sendable {
     /// In degrees, from -90 to 90. Both are 0 when the hub lies flat.
     public struct Angles: Hashable, Sendable {
@@ -27,7 +27,8 @@ public struct TiltSensor: Sendable {
         try await session.values(of: Self.anglesMode, on: port)
     }
 
-    /// In which direction the hub is tilted, if at all.
+    /// Which side of the hub is lower, if any. A hub that rests on one of its sides may count as level; use
+    /// `orientations` for that. SPEC-A32
     public func directions() async throws -> AsyncThrowingStream<TiltDirection, any Error> {
         try await session.values(of: Self.directionMode, on: port)
     }
@@ -42,24 +43,30 @@ public struct TiltSensor: Sendable {
         try await session.values(of: Self.impactMode, on: port)
     }
 
-    // MARK: Settings. Untested on hardware. SPEC-A33
+    // MARK: Settings
 
     /// - Parameter count: From 0 to 2 147 483 647.
     public func resetImpactCount(to count: Int = 0) async throws {
         guard count >= 0, let value = Int32(exactly: count) else { throw SensorError.countOutOfRange(count) }
-        try await session.write(.presetImpactCount(value), on: port)
+        // Works in every mode, so no stream has to end. SPEC-A33
+        try await session.perform(
+            .presetImpactCount(value), on: port, immediately: true, until: .accepted, needsBrake: false)
     }
 
     /// Declares which side is normally at the bottom. The hub's own default is `.bottom`.
+    ///
+    /// `angles` and `directions` are relative to it, `orientations` are not. Only `.bottom` has been tested. SPEC-A33
     public func setNormalOrientation(_ orientation: HubOrientation) async throws {
         try await session.write(.setTiltOrientation(orientation.rawValue), on: port)
     }
 
-    /// Declares the side that is at the bottom now to be the normal one.
+    /// Declares the side that is at the bottom now to be the normal one, for `angles` and `directions`. SPEC-A33
     public func useCurrentOrientationAsNormal() async throws {
         try await session.write(.setTiltOrientation(6), on: port)
     }
 
+    /// The hub starts with a threshold of 127 and 200 ms, and returns to them when it is turned off. SPEC-A33
+    ///
     /// - Parameters:
     ///   - threshold: How strong a bump has to be, from 0 to 127. The unit is not known.
     ///   - holdoff: The shortest time between two bumps, from 10 ms to 1.27 s, in steps of 10 ms.
@@ -84,42 +91,46 @@ public struct TiltSensor: Sendable {
     static let impactMode = SensorMode(name: "IMPCT", dataSetCount: 1) { values, _ in integer(values[0]) }
 }
 
-/// The numbers and their relation to `TiltSensor.Angles` come from HW-2. The names are those of pylgbst; which edge of
-/// the hub they refer to is still to be checked. SPEC-A32
+/// The side of the hub that is lower than the others. Named like those of `HubOrientation`. SPEC-A32
 public enum TiltDirection: OpenEnum {
     case level
-    /// `y` is positive.
-    case down
-    /// `x` is negative.
+    /// The end with motors A and B. `y` is negative.
+    case front
+    /// The end away from the motors. `y` is positive.
+    case back
+    /// The side of motor A. `x` is negative.
     case left
-    /// `x` is positive.
+    /// The side of motor B. `x` is positive.
     case right
-    /// `y` is negative.
-    case up
     case unknown(UInt8)
 
-    public static let known: [Self] = [.level, .down, .left, .right, .up]
+    public static let known: [Self] = [.level, .front, .back, .left, .right]
 
     public var rawValue: UInt8 {
         switch self {
         case .level: 0
-        case .down: 3
+        case .back: 3
         case .left: 5
         case .right: 7
-        case .up: 9
+        case .front: 9
         case .unknown(let rawValue): rawValue
         }
     }
 }
 
-/// The side of the hub that is at the bottom. Names from LWP 3.32.17; the sensor is assumed to report the same numbers.
-/// SPEC-A32
+/// The side of the hub that is at the bottom. Names from LWP 3.32.17. SPEC-A32
 public enum HubOrientation: OpenEnum {
+    /// The batteries.
     case bottom
+    /// The end with motors A and B.
     case front
+    /// The end away from the motors.
     case back
+    /// The side of motor A.
     case left
+    /// The side of motor B.
     case right
+    /// The button.
     case top
     case unknown(UInt8)
 

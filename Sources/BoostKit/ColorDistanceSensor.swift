@@ -36,6 +36,9 @@ public struct ColorDistanceSensor: Sendable {
 
     /// Colour and distance together.
     ///
+    /// The first reading may be wrong if the sensor was measuring something else before; the next one follows at once.
+    /// SPEC-C2
+    ///
     /// Not from the modes COLOR and PROX, because the Move Hub garbles them when they are combined. SPEC-A15
     public func readings() async throws -> AsyncThrowingStream<Reading, any Error> {
         try await session.values(of: Self.readingMode, on: port)

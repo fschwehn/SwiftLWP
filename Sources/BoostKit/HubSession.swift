@@ -483,7 +483,7 @@ actor HubSession {
     }
 
     /// Sends a command that belongs to a mode, such as the colour of a light, once the port is in this mode. LWP 6.1
-    /// warns that others may have no effect. SPEC-A31
+    /// warns that others may have no effect, and the light shows a colour only in its mode. SPEC-A31
     ///
     /// Ends the streams of other modes, like `values`.
     func write(_ command: PortOutputCommand.Command, on port: PortID) async throws {

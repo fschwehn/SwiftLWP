@@ -1,6 +1,6 @@
 import LWPCodec
 
-/// The light around the green button. Untested on hardware. SPEC-A31
+/// The light around the green button.
 public struct HubLED: Sendable {
     public let port: PortID
     let session: HubSession

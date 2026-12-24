@@ -143,7 +143,9 @@ public final class MoveHub: Sendable {
         }
     }
 
-    /// Whether the green button is pressed, from the current state on. Holding it for several seconds turns the hub off.
+    /// Whether the green button is pressed, from the current state on.
+    ///
+    /// Holding it for several seconds turns the hub off.
     public func buttonStates() async throws -> AsyncThrowingStream<Bool, any Error> {
         try await session.buttonStates()
     }

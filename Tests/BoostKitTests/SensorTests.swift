@@ -4,7 +4,7 @@ import Testing
 
 @testable import BoostKit
 
-/// Values and their order are those recorded in HW-1 and HW-2, unless a test says otherwise.
+/// Values and their order are those recorded in HW-1, HW-2 and HW-4, unless a test says otherwise.
 @Suite(.timeLimit(.minutes(1))) struct SensorTests {
     private let hub: FakeHub
 
@@ -34,7 +34,7 @@ import Testing
         if !value.isEmpty { hub.emit(.portValueSingle(PortValueSingle(port: format.port, data: Data(value)))) }
     }
 
-    /// Feedback for commands that are done at once. That a light or tilt sensor sends it is an assumption. SPEC-A31
+    /// Feedback for commands that are done at once, as recorded for the light and the tilt sensor in HW-4. SPEC-A31
     private func complete(_ command: PortOutputCommand.Command, on port: PortID) async {
         await hub.waitForSent(
             .portOutputCommand(
@@ -108,7 +108,7 @@ import Testing
         var directions = try await directionStream.makeAsyncIterator()
         #expect(try await directions.next() == .level)
         emit(0x3A, 0x03)
-        #expect(try await directions.next() == .down)
+        #expect(try await directions.next() == .back)
         await #expect(throws: SensorError.interrupted) { try await angles.next() }
     }
 
@@ -116,12 +116,14 @@ import Testing
         let sensor = try await connect().tiltSensor
         async let firstStream = sensor.angles()
         await confirm(format(0x3A, 0), value: 0x00, 0x00)
-        var first: AsyncThrowingStream<TiltSensor.Angles, any Error>.Iterator? = try await firstStream
+        var first: AsyncThrowingStream<TiltSensor.Angles, any Error>.Iterator? =
+            try await firstStream
             .makeAsyncIterator()
         _ = try await first?.next()
         async let secondStream = sensor.angles()
         await confirm(format(0x3A, 0), times: 2, value: 0xFE, 0x00)
-        var second: AsyncThrowingStream<TiltSensor.Angles, any Error>.Iterator? = try await secondStream
+        var second: AsyncThrowingStream<TiltSensor.Angles, any Error>.Iterator? =
+            try await secondStream
             .makeAsyncIterator()
         #expect(try await first?.next() == .init(x: -2, y: 0))
         #expect(try await second?.next() == .init(x: -2, y: 0))
@@ -214,10 +216,10 @@ import Testing
             case .portValueSingle(let value) where value.port == 0x3A && direction != .level:
                 let (x, y) = (Int8(bitPattern: value.data[0]), Int8(bitPattern: value.data[1]))
                 switch direction {
-                case .down: #expect(y > 0)
+                case .back: #expect(y > 0)
                 case .left: #expect(x < 0)
                 case .right: #expect(x > 0)
-                case .up: #expect(y < 0)
+                case .front: #expect(y < 0)
                 case .level, .unknown: Issue.record("Unexpected \(direction)")
                 }
                 checked.insert(direction)
@@ -226,7 +228,24 @@ import Testing
             default: break
             }
         }
-        #expect(checked == [.down, .left, .right, .up])
+        #expect(checked == [.front, .back, .left, .right])
+    }
+
+    /// The hub rested on each side in turn, in the order that the user noted. SPEC-A32
+    @Test func namesTheSidesAsRecorded() throws {
+        var mode: UInt8 = 0
+        var isNew = false
+        var orientations: [HubOrientation] = []
+        for frame in try RecordedFrame.all(in: "hw4-2-tilt") {
+            switch frame.message {
+            case .portInputFormatSingle(let format): (mode, isNew) = (format.mode, true)
+            case .portValueSingle(let value) where mode == 2 && isNew:
+                orientations.append(HubOrientation(rawValue: try #require(value.data.first)))
+                isNew = false
+            default: break
+            }
+        }
+        #expect(orientations == [.bottom, .front, .back, .right, .left, .top])
     }
 
     // MARK: Single values
@@ -267,6 +286,42 @@ import Testing
         await confirm(format(0x32, 1, notifies: false))
         await complete(.setLightColor(red: 255, green: 128, blue: 0), on: 0x32)
         try await orange
+    }
+
+    /// hw4-1-led and hw4-7a-led: what `boostctl led red green blue 255,128,0 black` sent, and the light showed it.
+    @Test func setsTheLightAsRecorded() async throws {
+        let frames = try RecordedFrame.all(in: "hw4-7a-led").filter {
+            $0.message.type != .hubAttachedIO && $0.message.type != .hubProperties
+        }
+        let led = try await connect().led
+        let running = Task {
+            for color in [LegoColor.red, .green, .blue] { try await led.setColor(color) }
+            try await led.setColor(red: 255, green: 128, blue: 0)
+            try await led.setColor(.black)
+        }
+        for (index, frame) in frames.enumerated() {
+            if frame.isSent {
+                await hub.waitForSent(2 + frames[..<index].count { $0.isSent })
+                #expect(hub.sent.last == frame.message)
+            } else {
+                hub.emit(frame.message)
+            }
+        }
+        try await running.value
+    }
+
+    /// hw4-3-tilt-settings: the count changes in any mode, and the mode stays as it is. SPEC-A33
+    @Test func resettingImpactsKeepsOtherStreams() async throws {
+        let sensor = try await connect().tiltSensor
+        async let stream = sensor.angles()
+        await confirm(format(0x3A, 0), value: 0x00, 0x00)
+        var angles = try await stream.makeAsyncIterator()
+        _ = try await angles.next()
+        async let reset: Void = sensor.resetImpactCount(to: 100)
+        await complete(.presetImpactCount(100), on: 0x3A)
+        try await reset
+        emit(0x3A, 0x01, 0x00)
+        #expect(try await angles.next() == .init(x: 1, y: 0))
     }
 
     @Test func resettingImpactsKeepsTheirStream() async throws {
