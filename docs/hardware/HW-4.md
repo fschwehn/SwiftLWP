@@ -1,7 +1,7 @@
 # HW-4: Light and sensors
 
-**Done on 2026-12-23 and 24, except step 5**, which has to be repeated: its first version addressed port D, but the sensor
-was on port C. Results are in `docs/spec-issues.md`, logs in `Tests/Fixtures/captures/hw4-*.jsonl`.
+**Done on 2026-12-23 and 24.** Results are in `docs/spec-issues.md`, logs in `Tests/Fixtures/captures/hw4-*.jsonl`. Not
+done: comparing the voltage with a multimeter (C4).
 
 **Purpose:** find out how the light and the tilt settings have to be addressed, and what the numbers of the sensors
 mean. Settles A31–A33, C2–C4 and C11 in `docs/spec-issues.md`, and tries out `led` and `sensor-stream`.
@@ -13,7 +13,7 @@ might keep when it is off; each step says how they are undone.
 
 ## Setup
 
-- Hub on a table. Color & Distance Sensor on port **C** (step 5 addresses this port), motors as they are.
+- Hub on a table. Color & Distance Sensor on port **C** or **D**, motors as they are.
 - Bricks in white and as many of these as you have: black, blue, green, yellow, red, orange. A ruler.
 - For step 6, if you have one: a multimeter on the battery contacts. **Do not bridge the contacts with the probes.** The
   step works without it.
@@ -65,7 +65,7 @@ Turn the hub off (hold the green button), then see whether it has kept the new s
 
 ### 5. Color & Distance Sensor (C2, C3)
 
-    swift run boostctl raw --script docs/hardware/hw4/5-color-distance.txt --log Tests/Fixtures/captures/hw4-5b-color-distance.jsonl
+    swift run boostctl raw --script docs/hardware/hw4/5-color-distance.txt --log Tests/Fixtures/captures/hw4-5c-color-distance.jsonl
 
 Eight distances with a white brick, then up to seven colours. Measure from the front of the sensor.
 

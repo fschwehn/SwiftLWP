@@ -77,6 +77,29 @@ import Testing
         #expect(try await readings.next() == .init(color: .red, distance: 1))
     }
 
+    /// hw4-5c-color-distance: a white brick from 0 to 20 cm, then bricks in the order that the user noted. SPEC-C2, C3
+    @Test func readsBricksAsRecorded() async throws {
+        let mode = try await connect().describe(0x03).modes[8]
+        var isColorMode = false
+        var isWaiting = false
+        var readings: [ColorDistanceSensor.Reading] = []
+        for frame in try RecordedFrame.all(in: "hw4-5c-color-distance") {
+            switch frame.message {
+            case .portInputFormatSingle(let format): isColorMode = format.mode == 8
+            case .portInformationRequest: isWaiting = isColorMode
+            case .portValueSingle(let value) where isWaiting:
+                readings.append(try ColorDistanceSensor.readingMode.value(from: value.data, mode))
+                isWaiting = false
+            default: break
+            }
+        }
+        // Touching, 1, 2, 3, 5, 8, 12 and 20 cm, each read twice
+        #expect(readings.prefix(16).map(\.distance) == [2, 2, 1, 1, 0, 0, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8])
+        #expect(readings[2].color == .white)
+        // Green, orange, yellow, black, blue, red, nothing
+        #expect(readings.dropFirst(16).map(\.color) == [.green, .red, .yellow, .black, .blue, .red, nil])
+    }
+
     /// Reading all modes of this sensor would take about 80 requests.
     @Test func asksOnlyForTheModeItNeeds() async throws {
         let sensor = try #require(await connect().colorDistanceSensors.first)

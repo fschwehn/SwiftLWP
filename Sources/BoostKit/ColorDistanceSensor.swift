@@ -7,9 +7,15 @@ import LWPCodec
 /// the previous one with `SensorError.interrupted`. Calling the same method again is fine.
 public struct ColorDistanceSensor: Sendable {
     public struct Reading: Hashable, Sendable {
-        /// Nil if the sensor does not recognize one. Works only for objects that are closer than about 2 cm.
+        /// Nil if the sensor does not recognize one.
+        ///
+        /// Reliable only for objects about 1 cm away; a white brick is taken for yellow, blue and black as it moves
+        /// further away. The sensor calls an orange brick red. SPEC-C3
         public var color: LegoColor?
-        /// From 0 (closest) to 10 (nothing in range). The unit is not known. SPEC-C2
+        /// From 0 (closest) to 10 (nothing in range), very roughly in inches for a white brick.
+        ///
+        /// The sensor judges by the light it gets back, so dark objects seem to be further away, and an object that
+        /// touches the sensor may give 2 or more. SPEC-C2
         public var distance: Int
 
         public init(color: LegoColor?, distance: Int) {
@@ -59,11 +65,21 @@ public struct ColorDistanceSensor: Sendable {
         try await session.values(of: Self.componentsMode, on: port)
     }
 
-    /// Colour, distance, always 0xFF, and a value whose meaning is unknown. SPEC-C2
+    /// Colour, distance, always 0xFF, and the reflected light: in percent in the reply to a request, but only about a
+    /// tenth of it in notifications. SPEC-C2
     static let readingMode = SensorMode(name: "SPEC 1", dataSetCount: 4) { values, _ in
         let color = UInt8(clamping: integer(values[0]))
-        return Reading(color: color == 0xFF ? nil : LegoColor(rawValue: color), distance: integer(values[1]))
+        return Reading(color: Self.color(color), distance: integer(values[1]))
     }
+    /// A green brick is reported as 5, although 6 is the number of green. SPEC-C3
+    private static func color(_ number: UInt8) -> LegoColor? {
+        switch number {
+        case 0xFF: nil
+        case LegoColor.cyan.rawValue: .green
+        default: LegoColor(rawValue: number)
+        }
+    }
+
     static let reflectedLightMode = SensorMode(name: "REFLT", dataSetCount: 1) { values, _ in integer(values[0]) }
     static let ambientLightMode = SensorMode(name: "AMBI", dataSetCount: 1) { values, _ in integer(values[0]) }
     static let componentsMode = SensorMode(name: "RGB I", dataSetCount: 3) { values, _ in

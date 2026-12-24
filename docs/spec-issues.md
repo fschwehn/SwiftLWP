@@ -118,8 +118,7 @@ motor as decided in D2 (`hw3-7d`).
 
 ### Results of HW-4
 
-2026-12-23 and 24, same hub and firmware as HW-1. Step 5 (distances and colours) has to be repeated: the script addressed
-the wrong port. Commands were answered within 90 ms.
+2026-12-23 and 24, same hub and firmware as HW-1. Commands were answered within 90 ms.
 
 | ID | Status | Evidence |
 |---|---|---|
@@ -127,8 +126,8 @@ the wrong port. Commands were answered within 90 ms.
 | A32 | confirmed | ORINT uses the spec's numbers. The "front" is the end with motors A and B, "left" is motor A's side, "right" motor B's. TILT: 9 = front lower, 3 = back, 5 = left, 7 = right; still 0 at 16 degrees, 5 at 26 degrees. **Resting on the left side (x = −90) or on its top, the hub reports TILT 0**, although it reports 7, 9 and 3 for the other three (`hw4-2`) |
 | A33 | confirmed, except the rest of the orientations | TiltImpactPreset works in mode 0 and does not change the mode. Orientation 6 makes ANGLE and TILT relative to the current position, but not ORINT; 0 undoes it. The impact settings start at threshold 127, holdoff 20 (200 ms), and are back at these values after the hub was off. Gentle taps were counted at threshold 5, none at 120. Orientations 1 to 5 were not tried, nor whether the orientation survives switching off (`hw4-3`, `hw4-4a` to `hw4-4d`) |
 | A23 | confirmed again | 0x02 follows each 0x01, in all presses (`hw4-7e`) |
-| C2 | open | The first value after switching to mode 8 can be wrong: distance 0, and 30 ms later 10. The fourth value is above 0 only at distances 0 to 2 (`hw4-7b`, `hw2-5`) |
-| C3 | partly | The light shows, as described by the user: 0 off, 1 pink, 2 more saturated pink, 3 blue, 4 cyan, 5 and 6 light green, 7 yellow, 8 orange, 9 red, 10 white or pale cyan, 11 off. The sensor's colours are still open (`hw4-1`) |
+| C2 | confirmed for mode 8 | **Distance** of a white brick held by hand: touching 2, 1 cm 1, 2 cm 0, 3 cm 1, 5 cm 2, 8 cm 4, 12 cm 6, 20 cm 8, nothing 10. A black brick at 1 cm reads 5, so it depends on the brightness. **Fourth value** = reflected light: replies to requests carry percent (78, 84, 10, 13, 79, 6 where mode REFLT gave 83, 80, 10, 13, 77, 6), notifications about a tenth of that. So it is not a fraction of the distance, as node-poweredup uses it. The first value after switching to mode 8 can be wrong: distance 0, and 30 ms later 10 (`hw4-5c`, `hw4-7b`) |
+| C3 | confirmed for this set of bricks | The sensor, at about 1 cm: white 10, green **5**, yellow 7, black 0, blue 3, red 9, orange **9**. A white brick gives 7 at 2 cm and 0 at 3 to 5 cm. BoostKit reports 5 as green (`hw4-5c`). The light shows, as described by the user: 0 off, 1 pink, 2 more saturated pink, 3 blue, 4 cyan, 5 and 6 light green, 7 yellow, 8 orange, 9 red, 10 white or pale cyan, 11 off. The names of the reference projects stay (`hw4-1`) |
 | C4 | open | Plausible, 3040 raw = 7.5 V, but not compared with a multimeter (`hw4-6`) |
 | C11 | confirmed | S follows changes at once, with peaks (current up to 509 raw at the start of the motor, 98 messages). L is smoothed (at most 260, 39 messages). At rest they agree (`hw4-6`) |
 
