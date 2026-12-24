@@ -54,7 +54,7 @@ extension Prompt {
         switch input {
         case .pause(let text): self.init(kind: .pause, text: text)
         case .ask(let text): self.init(kind: .question, text: text)
-        case .send, .wait, .note: return nil
+        case .send, .wait, .note, .device: return nil
         }
     }
 }

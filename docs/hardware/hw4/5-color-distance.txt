@@ -1,3 +1,4 @@
+device 25 02 Color & Distance Sensor
 # Distances in mode 8 (C2). Nothing moves.
 0A 00 41 02 08 01 00 00 00 01
 wait 0.4
