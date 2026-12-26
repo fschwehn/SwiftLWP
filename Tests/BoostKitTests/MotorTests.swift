@@ -46,7 +46,7 @@ import Testing
 
     @Test func findsNoMotorsWithoutAConnection() async throws {
         let moveHub = MoveHub(session: HubSession(link: hub))
-        await #expect(throws: HubError.motorNotFound) { try await moveHub.motorA }
+        await #expect(throws: HubError.notConnected) { try await moveHub.motorA }
         #expect(await moveHub.externalMotors.isEmpty)
     }
 

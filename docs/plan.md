@@ -1,6 +1,6 @@
 # Implementation plan, Phase 1 (Move Hub)
 
-Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented; M2 is implemented and works on hardware (HW 1, 2026-12-19; results in `spec-issues.md`). M3 is implemented and works on hardware (HW 2, 2026-12-20); combined mode in BoostKit is still to do. M4 is implemented and works on hardware (HW 3, 2026-12-22). M5 is implemented and works on hardware (HW 4, 2026-12-24). IDs such as A6 or C1 refer to `spec-issues.md`.
+Status: accepted 2026-12-18, including D1–D4. M0 and M1 are implemented; M2 is implemented and works on hardware (HW 1, 2026-12-19; results in `spec-issues.md`). M3 is implemented and works on hardware (HW 2, 2026-12-20); combined mode in BoostKit is still to do. M4 is implemented and works on hardware (HW 3, 2026-12-22). M5 is implemented and works on hardware (HW 4, 2026-12-24). M6 is implemented and works on hardware (HW 5, 2026-12-26), except that giving up after 60 s and restoring the stream of an external sensor have not been seen there; 0.1.0 is not tagged yet. IDs such as A6 or C1 refer to `spec-issues.md`.
 
 ## What shapes the order
 
@@ -95,8 +95,10 @@ A sensor has one mode at a time, so asking for another one ends the streams of t
 *Settles* A31–A33, C2–C4 and C11.
 
 ### M6 – Reconnect and release
+`ReconnectPolicy` in LWPTransport, `HubSession.restore`, `MoveHub.connectionStates`, `boostctl soak`.
 Backoff, restored subscriptions, clear errors for interrupted commands, API documentation, README, 0.1.0.
 **HW 5:** switch the hub off, go out of range, pull a sensor, all while motors and subscriptions are active. Then a 30-minute soak test.
+*Settles* A34–A36 and C9.
 
 M1 and M2 can overlap, since `raw` needs only the header. M3 to M5 depend on HW 1.
 
@@ -117,3 +119,4 @@ M1 and M2 can overlap, since `raw` needs only the header. M3 to M5 depend on HW 
 | D2 | What cancelling the task of a running motor command does | Brakes the motor. Otherwise it keeps turning with nobody waiting for it |
 | D3 | A stalled motor in `run(degrees:)` | Throws `MotorError.interrupted`, rather than returning as if the target had been reached |
 | D4 | Default `maxPower` | 100 %, as in the reference projects; hardware test scripts use 50 % |
+| D5 | A motor whose command was cut off by the loss of the connection | Braked after reconnecting, for the same reason as D2. HW 5: the hub stops motors itself on `disconnect()` (A34). Whether also when the signal is lost was not observed, so the brake stays as a precaution |

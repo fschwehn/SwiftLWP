@@ -3,6 +3,11 @@ import LWPCodec
 
 /// A connection to one hub, from scanning to disconnecting. Can be used once.
 ///
+/// With a `ReconnectPolicy` it survives the loss of the link: the streams go on, and `events()` tells when the link was
+/// lost and restored. The hub then announces its ports again, and everything else has to be set up again. Nothing is
+/// sent a second time except the greeting. A connection that ends on purpose is not restored, whether by `disconnect()`
+/// or because the hub was switched off.
+///
 /// The hub announces its ports as soon as it is connected, so call `messages()` *before* `connect()`:
 ///
 ///     let connection = HubConnection()
@@ -15,6 +20,8 @@ public actor HubConnection {
         case scanning
         case connecting
         case connected(maxWriteLength: Int)
+        case waitingToReconnect
+        case reconnecting
         case disconnecting
         case closed
     }
@@ -30,6 +37,7 @@ public actor HubConnection {
     private let queue = DispatchSerialQueue(label: "SwiftLWP.HubConnection")
     public nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
 
+    private let reconnectPolicy: ReconnectPolicy?
     private let makeDriver: BluetoothDriverFactory
     private let sleep: @Sendable (Duration) async throws -> Void
     private nonisolated let messageBroadcaster = Broadcaster<Message>()
@@ -46,13 +54,31 @@ public actor HubConnection {
     private var pendingWrites: [PendingWrite] = []
     private var nextWriteID = 0
 
-    public init() {
+    private var hub: DiscoveredHub?
+    private var greeting: Message?
+    /// The hub has said that it is about to disconnect. SPEC-A36
+    private var isEndAnnounced = false
+    /// Why the link was lost, for when it cannot be restored.
+    private var lossReason: String?
+    private var reconnectAttempt = 0
+    /// For the pause before an attempt, then for the attempt.
+    private var attemptTimer: Task<Void, any Error>?
+    /// For all attempts together.
+    private var reconnectTimer: Task<Void, any Error>?
+
+    /// - Parameter reconnect: Whether and how to restore a lost connection.
+    public init(reconnect: ReconnectPolicy? = nil) {
         self.init(
+            reconnect: reconnect,
             makeDriver: { CoreBluetoothDriver(queue: $0, onEvent: $1) },
             sleep: { try await Task.sleep(for: $0) })
     }
 
-    init(makeDriver: @escaping BluetoothDriverFactory, sleep: @escaping @Sendable (Duration) async throws -> Void) {
+    init(
+        reconnect: ReconnectPolicy? = nil, makeDriver: @escaping BluetoothDriverFactory,
+        sleep: @escaping @Sendable (Duration) async throws -> Void
+    ) {
+        reconnectPolicy = reconnect
         self.makeDriver = makeDriver
         self.sleep = sleep
     }
@@ -78,6 +104,7 @@ public actor HubConnection {
     ///   - id: The hub to connect to, or nil for the first Move Hub.
     ///   - timeout: For the whole process, including the search.
     ///   - greeting: Sent at once, because the hub switches itself off after about 9 s without any message. SPEC-A11
+    ///     Sent again after every reconnect, unless it is a motor command.
     public func connect(
         to id: UUID? = nil, timeout: Duration = .seconds(30),
         greeting: Message? = .hubProperties(.requestUpdate(.advertisingName))
@@ -85,6 +112,7 @@ public actor HubConnection {
         guard case .idle = phase else { throw HubConnectionError.alreadyUsed }
         phase = .waitingForBluetooth
         wantedHub = id
+        self.greeting = greeting
         driver = makeDriver(queue) { [weak self] event in
             self?.assumeIsolated { $0.handle(event) }
         }
@@ -132,7 +160,8 @@ public actor HubConnection {
         switch phase {
         case .closed:
             return
-        case .idle, .waitingForBluetooth, .scanning:
+        // CoreBluetooth does not confirm that it has given up an attempt.
+        case .idle, .waitingForBluetooth, .scanning, .waitingToReconnect, .reconnecting:
             close(.closed)
         case .connecting, .connected, .disconnecting:
             if case .disconnecting = phase {
@@ -154,7 +183,7 @@ public actor HubConnection {
         case .scanning: close(.hubNotFound)
         case .waitingForBluetooth, .connecting: close(.timedOut)
         case .disconnecting: close(.closed)
-        case .idle, .connected, .closed: break
+        case .idle, .connected, .waitingToReconnect, .reconnecting, .closed: break
         }
     }
 
@@ -165,8 +194,73 @@ public actor HubConnection {
         close(.closed)
     }
 
+    // MARK: Reconnecting
+
+    private func linkWasLost(_ reason: String?) {
+        guard !isEndAnnounced else { return close(.closedByHub) }
+        guard let reconnectPolicy else { return close(.connectionLost(reason: reason)) }
+        lossReason = reason
+        reconnectAttempt = 0
+        assembler = FrameAssembler()
+        // They were meant for the hub as it was. Motor commands in particular must not arrive late.
+        failPendingWrites(with: .connectionLost(reason: reason))
+        reconnectTimer = Task { [weak self, sleep] in
+            try await sleep(reconnectPolicy.timeout)
+            await self?.giveUpReconnecting()
+        }
+        waitForNextAttempt(reason, reconnectPolicy)
+    }
+
+    private func waitForNextAttempt(_ reason: String?, _ policy: ReconnectPolicy) {
+        attemptTimer?.cancel()
+        reconnectAttempt += 1
+        phase = .waitingToReconnect
+        emit(.stateChanged(.reconnecting(attempt: reconnectAttempt, reason: reason)))
+        attemptTimer = Task { [weak self, sleep, attempt = reconnectAttempt] in
+            try await sleep(policy.delay(beforeAttempt: attempt))
+            await self?.startAttempt(attempt, policy)
+        }
+    }
+
+    private func startAttempt(_ attempt: Int, _ policy: ReconnectPolicy) {
+        guard case .waitingToReconnect = phase, attempt == reconnectAttempt, let hub else { return }
+        phase = .reconnecting
+        emit(.stateChanged(.connecting(hub)))
+        attemptTimer = Task { [weak self, sleep] in
+            try await sleep(policy.attemptTimeout)
+            await self?.attemptFailed(attempt, "Timed out")
+        }
+        driver?.connect(to: hub.id)
+    }
+
+    private func attemptFailed(_ attempt: Int, _ reason: String?) {
+        guard case .reconnecting = phase, attempt == reconnectAttempt, let reconnectPolicy else { return }
+        // CoreBluetooth itself would keep trying forever.
+        driver?.cancelConnection()
+        waitForNextAttempt(reason, reconnectPolicy)
+    }
+
+    private func giveUpReconnecting() {
+        switch phase {
+        case .waitingToReconnect, .reconnecting: close(.connectionLost(reason: lossReason))
+        default: break
+        }
+    }
+
+    private func stopReconnectTimers() {
+        attemptTimer?.cancel()
+        reconnectTimer?.cancel()
+    }
+
+    private func greetAgain() {
+        guard let greeting, greeting.type != .portOutputCommand else { return }
+        // If this fails, the link is lost again, which is noticed anyway.
+        Task { [weak self] in try? await self?.send(greeting) }
+    }
+
     // MARK: Sending
 
+    /// Like `send(_: Data)`: does not wait for a reply.
     public func send(_ message: Message) async throws {
         try await send(message.encoded())
     }
@@ -258,6 +352,7 @@ public actor HubConnection {
 
         case (.discovered(let hub), .scanning) where isWanted(hub):
             phase = .connecting
+            self.hub = hub
             driver?.stopScanning()
             emit(.stateChanged(.connecting(hub)))
             driver?.connect(to: hub.id)
@@ -267,6 +362,16 @@ public actor HubConnection {
             emit(.stateChanged(.connected(maxWriteLength: maxWriteLength)))
             connectContinuation?.resume()
             connectContinuation = nil
+
+        case (.ready(let maxWriteLength), .reconnecting):
+            stopReconnectTimers()
+            phase = .connected(maxWriteLength: maxWriteLength)
+            emit(.stateChanged(.connected(maxWriteLength: maxWriteLength)))
+            greetAgain()
+
+        // Late events of a link or an attempt that has been given up.
+        case (.received, .waitingToReconnect), (.disconnected, .waitingToReconnect):
+            break
 
         // The first notifications may overtake `ready`.
         case (.received(let data), _):
@@ -279,6 +384,10 @@ public actor HubConnection {
             close(.closed)
         case (.disconnected(let reason), .connecting):
             close(.connectionFailed(reason: reason))
+        case (.disconnected(let reason), .connected):
+            linkWasLost(reason)
+        case (.disconnected(let reason), .reconnecting):
+            attemptFailed(reconnectAttempt, reason)
         case (.disconnected(let reason), _):
             close(.connectionLost(reason: reason))
 
@@ -295,21 +404,27 @@ public actor HubConnection {
     private func receive(_ frame: FrameAssembler.Output) {
         let result = Result { () throws(LWPDecodingError) in try Message(decoding: frame.data) }
         emit(.received(frame.data, result, notificationCount: frame.notificationCount))
-        if case .success(let message) = result { messageBroadcaster.send(message) }
+        guard case .success(let message) = result else { return }
+        switch message {
+        case .hubAction(.hubWillSwitchOff), .hubAction(.hubWillDisconnect), .hubAction(.hubWillGoIntoBootMode):
+            isEndAnnounced = true
+        default: break
+        }
+        messageBroadcaster.send(message)
     }
 
     private func close(_ error: HubConnectionError) {
         if case .closed = phase { return }
         phase = .closed
         closeError = error
+        stopReconnectTimers()
         // The driver itself stays until the connection is released: this may run inside one of its callbacks.
         driver?.stopScanning()
         driver?.cancelConnection()
 
         connectContinuation?.resume(throwing: error)
         connectContinuation = nil
-        for write in pendingWrites { write.continuation.resume(throwing: error) }
-        pendingWrites = []
+        failPendingWrites(with: error)
 
         emit(.stateChanged(.disconnected(error)))
         eventBroadcaster.finish()
@@ -317,6 +432,11 @@ public actor HubConnection {
 
         for continuation in disconnectContinuations { continuation.resume() }
         disconnectContinuations = []
+    }
+
+    private func failPendingWrites(with error: HubConnectionError) {
+        for write in pendingWrites { write.continuation.resume(throwing: error) }
+        pendingWrites = []
     }
 
     private func emit(_ kind: LinkEvent.Kind) {

@@ -10,9 +10,13 @@ final class FakeHub: HubLink, Sendable {
     private struct State {
         var sent: [Message] = []
         var isSilent = false
+        /// Replies that have to wait until all ports are announced, as with the real hub. SPEC-A10
+        var heldReplies: [Message]?
+        /// `send` fails with it.
+        var sendError: HubConnectionError?
     }
 
-    private let broadcaster = Broadcaster<Message>()
+    private let broadcaster = Broadcaster<LinkEvent>()
     private let state = Mutex(State())
     private let recording: Recording
 
@@ -22,28 +26,55 @@ final class FakeHub: HubLink, Sendable {
 
     /// From now on, replies have to be sent with `emit`.
     func stopAnswering() { state.withLock { $0.isSilent = true } }
-    func emit(_ message: Message) { broadcaster.send(message) }
+    func emit(_ message: Message) { emit(.received(Data(message.encoded()), .success(message), notificationCount: 1)) }
+    func emit(_ state: ConnectionState) { emit(.stateChanged(state)) }
+    private func emit(_ kind: LinkEvent.Kind) { broadcaster.send(LinkEvent(time: .now, kind: kind)) }
+
+    func failSending(with error: HubConnectionError?) { state.withLock { $0.sendError = error } }
+
+    func loseLink() { emit(.reconnecting(attempt: 1, reason: "Out of range")) }
+
+    /// Announces the ports as after the first connection, except the missing ones.
+    func restoreLink(without missing: Set<PortID> = []) {
+        state.withLock { $0.heldReplies = [] }
+        emit(.connected(maxWriteLength: 20))
+        for message in recording.startup {
+            if case .hubAttachedIO(.attached(let port, _, _, _)) = message, missing.contains(port) { continue }
+            emit(message)
+        }
+        let replies = state.withLock { state in
+            defer { state.heldReplies = nil }
+            return state.heldReplies ?? []
+        }
+        for reply in replies { emit(reply) }
+    }
 
     /// Returns once this many messages have been sent.
-    func waitForSent(_ count: Int) async { while sent.count < count { await Task.yield() } }
+    func waitForSent(_ count: Int) async { while sent.count < count, !Task.isCancelled { await Task.yield() } }
 
     /// Returns once this message has been sent, as often as given.
     func waitForSent(_ message: Message, times: Int = 1) async {
-        while sent.count(where: { $0 == message }) < times { await Task.yield() }
+        while sent.count(where: { $0 == message }) < times, !Task.isCancelled { await Task.yield() }
     }
 
-    func messages() -> AsyncStream<Message> { broadcaster.stream() }
+    func events() -> AsyncStream<LinkEvent> { broadcaster.stream() }
 
     func open(hub id: UUID?, timeout: Duration) async throws {
-        for message in recording.startup { broadcaster.send(message) }
+        restoreLink()
     }
 
     func send(_ message: Message) async throws {
-        let isSilent = state.withLock {
+        let isSilent = try state.withLock {
+            if let error = $0.sendError { throw error }
             $0.sent.append(message)
             return $0.isSilent
         }
-        if !isSilent, let reply = recording.replies[message] { broadcaster.send(reply) }
+        guard !isSilent, let reply = recording.replies[message] else { return }
+        let isHeld = state.withLock { state in
+            state.heldReplies?.append(reply)
+            return state.heldReplies != nil
+        }
+        if !isHeld { emit(reply) }
     }
 
     func disconnect() async { broadcaster.finish() }

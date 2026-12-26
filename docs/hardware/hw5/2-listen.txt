@@ -1,0 +1,3 @@
+# Nothing is set up. Does the tilt sensor still report? (C9)
+pause Tilt the hub in all directions for 5 seconds, right after pressing Return.
+wait 5

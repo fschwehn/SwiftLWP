@@ -2,9 +2,13 @@ import BoostKit
 import LWPTransport
 
 /// Connects, runs the body, and disconnects whatever happens. Records everything if a log was asked for.
-func withHub(_ options: ConnectionOptions, _ body: (MoveHub) async throws -> Void) async throws {
+///
+/// - Parameter reconnect: Most commands are short, and should fail rather than go on after a loss.
+func withHub(
+    _ options: ConnectionOptions, reconnect: ReconnectPolicy? = nil, _ body: (MoveHub) async throws -> Void
+) async throws {
     let transcript = try Transcript(logPath: options.log, redacts: !options.showIdentity, output: { _ in })
-    let connection = HubConnection()
+    let connection = HubConnection(reconnect: reconnect)
     let events = connection.events()
     let recorder = Task {
         for await event in events { try await transcript.record(event) }

@@ -6,7 +6,10 @@ public enum HubError: Error, Hashable, Sendable {
     case rejected(MessageType, ErrorCode)
     /// The hub did not answer a message of this type in time.
     case timedOut(MessageType)
+    /// There is no connection at the moment: not yet, not any more, or not until it has been restored.
     case notConnected
+    /// The connection was lost meanwhile. The hub may have received the message all the same.
+    case connectionLost
     case nothingAttached(PortID)
     /// The hub has not announced such a motor.
     case motorNotFound
@@ -14,6 +17,7 @@ public enum HubError: Error, Hashable, Sendable {
     case deviceNotFound(IOType)
 }
 
+/// Problems with a motor command. All except the first two are found before anything is sent.
 public enum MotorError: Error, Hashable, Sendable {
     /// Another command took over, or the motor was stalled. The hub does not say which. SPEC-A6
     case interrupted
@@ -26,6 +30,7 @@ public enum MotorError: Error, Hashable, Sendable {
     case durationOutOfRange(Duration)
 }
 
+/// Problems with a sensor or its settings. Those out of range are found before anything is sent.
 public enum SensorError: Error, Hashable, Sendable {
     /// Something else was requested from the same sensor. It can measure only one thing at a time.
     case interrupted

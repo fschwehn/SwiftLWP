@@ -4,8 +4,9 @@ import LWPTransport
 
 /// What BoostKit needs from a connection, so that tests can replace the hub.
 protocol HubLink: Sendable {
-    /// Starts with the next message. Ends when the connection does.
-    func messages() -> AsyncStream<Message>
+    /// Starts with the next event. Ends when the connection does. Losing and restoring the link are part of it, so that
+    /// messages can be told apart by the link that they came from.
+    func events() -> AsyncStream<LinkEvent>
     /// Sends nothing to the hub by itself.
     func open(hub id: UUID?, timeout: Duration) async throws
     func send(_ message: Message) async throws

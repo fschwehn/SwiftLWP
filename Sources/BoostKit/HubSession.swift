@@ -6,7 +6,19 @@ import LWPTransport
 ///
 /// Errors name only the type of the message that caused them (SPEC-A12), so only one request is sent at a time.
 /// Requests that timed out are remembered until the hub answers them, or answers a later request of the same type.
+///
+/// If the link is lost, everything in flight fails and is never repeated. Only what `restore` does happens by itself.
 actor HubSession {
+    private enum Phase {
+        case idle
+        case connecting
+        case open
+        case lost
+        /// The link is back, but not yet set up as before.
+        case restoring
+        case closed
+    }
+
     private struct Request {
         var id: Int
         var message: Message
@@ -27,6 +39,8 @@ actor HubSession {
         var milestone: Milestone
         /// Whether the motor has to be stopped if nobody waits for this command any more. Decision D2 in `plan.md`
         var needsBrake: Bool
+        /// Sent by the session itself, for a command that nobody waits for any more.
+        var isBrake = false
         /// Nil once the caller has been answered. The hub's feedback is still needed to follow the port.
         var continuation: CheckedContinuation<Void, any Error>?
         var isAbandoned = false
@@ -38,10 +52,17 @@ actor HubSession {
     private struct DeviceKey: Hashable {
         var type: IOType
         var kind: AttachedDevice.Kind
+
+        init(_ device: AttachedDevice) {
+            type = device.type
+            kind = device.kind
+        }
     }
 
     private struct Subscription {
         var port: PortID
+        /// Another device on this port would have other modes.
+        var device: DeviceKey
         var mode: UInt8
         /// Ends the stream if the value cannot be read.
         var deliver: @Sendable (Data) -> Void
@@ -58,8 +79,14 @@ actor HubSession {
     private let requestTimeout: Duration
     private let sleep: @Sendable (Duration) async throws -> Void
 
-    private var hasStarted = false
-    private var isOpen = false
+    private var phase = Phase.idle {
+        didSet { if connectionState != Self.connectionState(in: oldValue) { reportConnectionState() } }
+    }
+    private var stateContinuations: [Int: AsyncStream<MoveHub.ConnectionState>.Continuation] = [:]
+    /// Counts the links that have ended, so that work for an old one does not touch the next.
+    private var epoch = 0
+    /// What was attached where a command was cut off by the loss of the link.
+    private var motorsToBrake: [PortID: IOType] = [:]
     private var current: Request?
     /// Timed out, oldest first. Without continuations.
     private var late: [Request] = []
@@ -100,28 +127,41 @@ actor HubSession {
     /// Returns the hub's name once all ports have been announced.
     func connect(to id: UUID?, timeout: Duration) async throws -> String {
         // A second listener would handle every message twice.
-        guard !hasStarted else { throw HubConnectionError.alreadyUsed }
-        hasStarted = true
-        let messages = link.messages()
-        isOpen = true
+        guard case .idle = phase else { throw HubConnectionError.alreadyUsed }
+        let events = link.events()
+        phase = .connecting
         Task { [weak self] in
-            for await message in messages { await self?.handle(message) }
-            await self?.linkDidClose()
+            for await event in events { await self?.handle(event) }
+            await self?.linkDidClose(HubError.notConnected)
         }
         // One task sends all of them, so that they reach the hub in the order in which the trackers know them.
         Task { [weak self, outbox] in
             for await output in outbox { await self?.transmit(output.message, id: output.id) }
         }
-        try await link.open(hub: id, timeout: timeout)
         do {
-            // The hub switches off if it receives nothing (SPEC-A11), and it answers this only after announcing its
-            // ports (SPEC-A10).
-            guard case .advertisingName(let name) = try await property(.advertisingName) else { return "" }
+            try await link.open(hub: id, timeout: timeout)
+        } catch {
+            linkDidClose(HubError.notConnected)
+            throw error
+        }
+        do {
+            let name = try await greet()
+            // Unless the link has been lost again already.
+            if case .connecting = phase { phase = .open }
             return name
         } catch {
             await link.disconnect()
             throw error
         }
+    }
+
+    /// Returns the hub's name once all ports have been announced.
+    ///
+    /// The hub switches off if it receives nothing (SPEC-A11), and it answers this only after announcing its ports
+    /// (SPEC-A10).
+    private func greet() async throws -> String {
+        guard case .advertisingName(let name) = try await property(.advertisingName) else { return "" }
+        return name
     }
 
     /// Waits for the brakes of cancelled commands first. Without a connection nobody could stop those motors.
@@ -134,34 +174,188 @@ actor HubSession {
             try? await withCheckedThrowingContinuation { outputs[id]?.continuation = $0 }
         }
         await link.disconnect()
-        linkDidClose()
+        linkDidClose(HubError.notConnected)
     }
 
-    private func linkDidClose() {
-        guard isOpen else { return }
-        isOpen = false
+    private func handle(_ event: LinkEvent) {
+        switch event.kind {
+        case .received(_, .success(let message), _): handle(message)
+        case .stateChanged(.reconnecting): linkWasLost()
+        case .stateChanged(.connected):
+            guard case .lost = phase else { break }
+            phase = .restoring
+            Task { await restore() }
+        case .stateChanged(.disconnected(let error)):
+            linkDidClose(error == .closed ? HubError.notConnected : .connectionLost)
+        case .stateChanged(.scanning), .stateChanged(.connecting), .received(_, .failure, _), .sent: break
+        }
+    }
+
+    /// Reported again for every failed attempt to reconnect.
+    private func linkWasLost() {
+        switch phase {
+        case .connecting, .open, .restoring: break
+        case .idle, .lost, .closed: return
+        }
+        for output in outputs.values where output.needsBrake || output.isBrake {
+            motorsToBrake[output.port] = devices[output.port]?.type
+        }
+        failEverythingInFlight(HubError.connectionLost)
+        phase = .lost
+    }
+
+    private func linkDidClose(_ error: HubError) {
+        switch phase {
+        case .idle, .closed: return
+        case .connecting, .open, .lost, .restoring: break
+        }
+        failEverythingInFlight(error)
+        outboxContinuation.finish()
+        for subscription in subscriptions.values { subscription.fail(error) }
+        subscriptions = [:]
+        for continuation in buttonSubscriptions.values { continuation.finish(throwing: error) }
+        buttonSubscriptions = [:]
+        phase = .closed
+    }
+
+    private func failEverythingInFlight(_ error: HubError) {
+        epoch += 1
         timer?.cancel()
         let requests = (current.map { [$0] } ?? []) + waiting
         current = nil
         waiting = []
         late = []
-        for request in requests { request.continuation?.resume(throwing: HubError.notConnected) }
-        outboxContinuation.finish()
-        for id in outputs.keys.sorted() { finishOutput(id, with: .failure(HubError.notConnected)) }
+        for request in requests { request.continuation?.resume(throwing: error) }
+        for id in outputs.keys.sorted() { finishOutput(id, with: .failure(error)) }
         trackers = [:]
         devices = [:]
         inputFormats = [:]
-        for subscription in subscriptions.values { subscription.fail(HubError.notConnected) }
-        subscriptions = [:]
-        for continuation in buttonSubscriptions.values { continuation.finish(throwing: HubError.notConnected) }
-        buttonSubscriptions = [:]
+    }
+
+    /// Sets the hub up as it was before the link was lost. What it remembers by itself is not known. SPEC-C9
+    private func restore() async {
+        let epoch = epoch
+        do {
+            _ = try await greet()
+        } catch {
+            guard epoch == self.epoch, !Self.isAboutTheLink(error) else { return }
+            // Connected, but the hub does not talk to us.
+            linkDidClose(HubError.connectionLost)
+            await link.disconnect()
+            return
+        }
+        guard epoch == self.epoch else { return }
+        // Nobody waits for these motors any more, as if their commands had been cancelled. Decision D5 in
+        // `plan.md`, SPEC-A34
+        // Before anything else, so that a new command to the same motor is not affected.
+        for (port, type) in motorsToBrake where devices[port]?.type == type { brake(port) }
+        motorsToBrake = [:]
+
+        for port in Set(subscriptions.values.map(\.port)) { await restoreSubscriptions(on: port, epoch) }
+        await restoreButton(epoch)
+        guard epoch == self.epoch else { return }
+        phase = .open
+    }
+
+    private func restoreSubscriptions(on port: PortID, _ epoch: Int) async {
+        try? await exclusively(.port(port)) { session in
+            guard epoch == session.epoch else { return }
+            let device = session.devices[port].map(DeviceKey.init)
+            session.endSubscriptions(on: port, with: HubError.nothingAttached(port)) { $0.device != device }
+            // All of them have the same mode.
+            guard let mode = session.subscriptions.values.first(where: { $0.port == port })?.mode else { return }
+            do {
+                try await session.setInputFormat(
+                    PortInputFormat(port: port, mode: mode, deltaInterval: 1, notificationsEnabled: true))
+            } catch {
+                guard epoch == session.epoch, !Self.isAboutTheLink(error) else { return }
+                session.endSubscriptions(on: port, with: error) { _ in true }
+            }
+        }
+    }
+
+    private func restoreButton(_ epoch: Int) async {
+        try? await exclusively(.button) { session in
+            guard epoch == session.epoch, !session.buttonSubscriptions.isEmpty else { return }
+            do {
+                try await session.enableButtonUpdates()
+            } catch {
+                guard epoch == session.epoch, !Self.isAboutTheLink(error) else { return }
+                for continuation in session.buttonSubscriptions.values { continuation.finish(throwing: error) }
+                session.buttonSubscriptions = [:]
+            }
+        }
+    }
+
+    /// Such an error may arrive before the event that says so.
+    private static func isAboutTheLink(_ error: any Error) -> Bool {
+        error as? HubError == .connectionLost || error as? HubError == .notConnected
+    }
+
+    /// The link may be gone before this actor has heard of it.
+    private static func translated(_ error: any Error) -> any Error {
+        switch error as? HubConnectionError {
+        case .connectionLost, .closedByHub, .bluetoothUnavailable: HubError.connectionLost
+        case .notConnected, .closed: HubError.notConnected
+        default: error
+        }
+    }
+
+    // MARK: Connection state
+
+    private static func connectionState(in phase: Phase) -> MoveHub.ConnectionState {
+        switch phase {
+        case .idle, .closed: .disconnected
+        case .connecting: .connecting
+        case .open: .connected
+        case .lost, .restoring: .reconnecting
+        }
+    }
+
+    var connectionState: MoveHub.ConnectionState { Self.connectionState(in: phase) }
+
+    /// From the current one on.
+    func connectionStates() -> AsyncStream<MoveHub.ConnectionState> {
+        let (stream, continuation) = AsyncStream.makeStream(of: MoveHub.ConnectionState.self)
+        continuation.yield(connectionState)
+        if case .closed = phase {
+            continuation.finish()
+            return stream
+        }
+        let id = nextID
+        nextID += 1
+        stateContinuations[id] = continuation
+        continuation.onTermination = { [weak self] _ in Task { await self?.forgetStateContinuation(id) } }
+        return stream
+    }
+
+    private func forgetStateContinuation(_ id: Int) { stateContinuations[id] = nil }
+
+    private func reportConnectionState() {
+        for continuation in stateContinuations.values { continuation.yield(connectionState) }
+        guard case .closed = phase else { return }
+        for continuation in stateContinuations.values { continuation.finish() }
+        stateContinuations = [:]
+    }
+
+    /// For everything that callers ask for. While the link is being restored, the hub may not have announced its ports.
+    private func requireOpen() throws {
+        guard case .open = phase else { throw HubError.notConnected }
+    }
+
+    /// Why a device is missing.
+    func missing(_ error: HubError) -> HubError {
+        if case .open = phase { error } else { .notConnected }
     }
 
     // MARK: Requests
 
     /// Sends a message and waits for its reply. Further requests wait until this one is done.
     func request(_ message: Message, isReply: @escaping @Sendable (Message) -> Bool) async throws -> Message {
-        guard isOpen else { throw HubError.notConnected }
+        switch phase {
+        case .connecting, .open, .restoring: break
+        case .idle, .lost, .closed: throw HubError.notConnected
+        }
         let id = nextID
         nextID += 1
         return try await withTaskCancellationHandler {
@@ -180,11 +374,13 @@ actor HubSession {
         current = request
         timer = Task {
             do {
+                // Before a lost link is replaced by a new one.
+                try Task.checkCancellation()
                 try await link.send(request.message)
                 try await sleep(requestTimeout)
             } catch {
                 // After a reply this task is cancelled, and the request is no longer the current one.
-                finish(request.id, with: .failure(error))
+                finish(request.id, with: .failure(Self.translated(error)))
                 return
             }
             timeOut(request.id)
@@ -229,8 +425,9 @@ actor HubSession {
         case .genericError(let error) where error.command == .portOutputCommand && error.code != .ack:
             rejectOldestOutput(error.code)
         case .portValueSingle(let value):
-            // A hub starts in mode 0. Several ports in one message have never been seen. SPEC-A26
-            let mode = inputFormats[value.port]?.mode ?? 0
+            // Without a format, these are left over from before a reconnect. Several ports in one message have never
+            // been seen. SPEC-A26
+            guard let mode = inputFormats[value.port]?.mode else { break }
             // Values that arrive before the hub confirms a new mode still belong to the old one. SPEC-A21
             for subscription in subscriptions.values
             where subscription.port == value.port && subscription.mode == mode {
@@ -300,7 +497,7 @@ actor HubSession {
         needsBrake: Bool
     ) async throws {
         try Task.checkCancellation()
-        guard isOpen else { throw HubError.notConnected }
+        try requireOpen()
         guard devices[port] != nil else { throw HubError.nothingAttached(port) }
         // The hub has room for one more command than the one in progress. Counting those it has not answered yet is
         // cautious: some of them may be over by the time this one arrives.
@@ -331,11 +528,13 @@ actor HubSession {
     }
 
     private func transmit(_ message: Message, id: Int) async {
+        // It may have failed while it was waiting here, for example with the link. It must not reach the next one.
+        guard outputs[id] != nil else { return }
         do {
             try await link.send(message)
         } catch {
             if let port = outputs[id]?.port { trackers[port]?.remove(id) }
-            finishOutput(id, with: .failure(error))
+            finishOutput(id, with: .failure(Self.translated(error)))
             return
         }
         // The feedback may have been faster.
@@ -414,7 +613,8 @@ actor HubSession {
         let id = nextID
         nextID += 1
         enqueue(
-            .startPower(.brake), id: id, immediately: true, Output(port: port, milestone: .accepted, needsBrake: false))
+            .startPower(.brake), id: id, immediately: true,
+            Output(port: port, milestone: .accepted, needsBrake: false, isBrake: true))
     }
 
     // MARK: Hub properties
@@ -429,22 +629,25 @@ actor HubSession {
 
     // MARK: Input
 
-    /// Values of a sensor, from the current one on. If they are not consumed in time, only the latest is kept.
+    /// Values of a sensor, from the current one on. If they are not consumed in time, only the latest is kept. The
+    /// stream goes on after a reconnect.
     ///
     /// A port has one mode at a time, so this ends the streams of its other modes with `SensorError.interrupted`.
     func values<Value>(
         of mode: SensorMode<Value>, on port: PortID
     ) async throws -> AsyncThrowingStream<Value, any Error> {
         try await exclusively(.port(port)) { session in
+            try session.requireOpen()
             let description = try await session.mode(named: mode.name, of: port)
-            session.endSubscriptions(on: port, with: SensorError.interrupted) { $0 != description.number }
+            guard let device = session.devices[port] else { throw HubError.nothingAttached(port) }
+            session.endSubscriptions(on: port, with: SensorError.interrupted) { $0.mode != description.number }
 
             let (stream, continuation) = AsyncThrowingStream.makeStream(
                 of: Value.self, throwing: (any Error).self, bufferingPolicy: .bufferingNewest(1))
             // Before the setup, because the current value follows the hub's confirmation immediately.
             let id = session.add(
                 Subscription(
-                    port: port, mode: description.number,
+                    port: port, device: DeviceKey(device), mode: description.number,
                     deliver: { data in
                         do {
                             continuation.yield(try mode.value(from: data, description))
@@ -470,6 +673,7 @@ actor HubSession {
     /// Asks for the current value. Ends the streams of other modes, like `values`.
     func value<Value>(of mode: SensorMode<Value>, on port: PortID) async throws -> Value {
         try await exclusively(.port(port)) { session in
+            try session.requireOpen()
             let description = try await session.mode(named: mode.name, of: port)
             try await session.select(description.number, on: port)
             let reply = try await session.request(
@@ -488,6 +692,7 @@ actor HubSession {
     /// Ends the streams of other modes, like `values`.
     func write(_ command: PortOutputCommand.Command, on port: PortID) async throws {
         try await exclusively(.port(port)) { session in
+            try session.requireOpen()
             if case .writeDirectModeData(let mode, _) = command { try await session.select(mode, on: port) }
             try await session.perform(command, on: port, immediately: true, until: .accepted, needsBrake: false)
         }
@@ -496,7 +701,7 @@ actor HubSession {
     /// Whether the button is pressed, from the current state on.
     func buttonStates() async throws -> AsyncThrowingStream<Bool, any Error> {
         try await exclusively(.button) { session in
-            guard session.isOpen else { throw HubError.notConnected }
+            try session.requireOpen()
             // Unlike with sensors every change matters, and there are few of them.
             let (stream, continuation) = AsyncThrowingStream.makeStream(of: Bool.self, throwing: (any Error).self)
             let id = session.nextID
@@ -508,15 +713,19 @@ actor HubSession {
                 return stream
             }
             do {
-                // Answered with the current state. SPEC-A20
-                _ = try await session.request(.hubProperties(.enableUpdates(.button))) {
-                    if case .hubProperties(.update(.button)) = $0 { true } else { false }
-                }
+                try await session.enableButtonUpdates()
             } catch {
                 session.buttonSubscriptions[id] = nil
                 throw error
             }
             return stream
+        }
+    }
+
+    /// Answered with the current state. SPEC-A20
+    private func enableButtonUpdates() async throws {
+        _ = try await request(.hubProperties(.enableUpdates(.button))) {
+            if case .hubProperties(.update(.button)) = $0 { true } else { false }
         }
     }
 
@@ -545,8 +754,8 @@ actor HubSession {
         return id
     }
 
-    private func endSubscriptions(on port: PortID, with error: any Error, where isAffected: (UInt8) -> Bool) {
-        for (id, subscription) in subscriptions where subscription.port == port && isAffected(subscription.mode) {
+    private func endSubscriptions(on port: PortID, with error: any Error, where isAffected: (Subscription) -> Bool) {
+        for (id, subscription) in subscriptions where subscription.port == port && isAffected(subscription) {
             subscriptions[id] = nil
             subscription.fail(error)
         }
@@ -567,7 +776,7 @@ actor HubSession {
     private func unsubscribeFromButton(_ id: Int) async {
         guard buttonSubscriptions.removeValue(forKey: id) != nil else { return }
         try? await exclusively(.button) { session in
-            guard session.buttonSubscriptions.isEmpty, session.isOpen else { return }
+            guard session.buttonSubscriptions.isEmpty else { return }
             session.isButtonPressed = nil
             // Not answered.
             try await session.link.send(.hubProperties(.disableUpdates(.button)))
@@ -587,7 +796,7 @@ actor HubSession {
     private func select(_ mode: UInt8, on port: PortID) async throws {
         guard devices[port] != nil else { throw HubError.nothingAttached(port) }
         guard inputFormats[port]?.mode != mode else { return }
-        endSubscriptions(on: port, with: SensorError.interrupted) { $0 != mode }
+        endSubscriptions(on: port, with: SensorError.interrupted) { $0.mode != mode }
         try await setInputFormat(
             PortInputFormat(port: port, mode: mode, deltaInterval: 1, notificationsEnabled: false))
     }
@@ -607,6 +816,7 @@ actor HubSession {
 
     /// Asks the hub for everything it knows about a port. Modes are remembered for other devices of the same kind.
     func describe(_ port: PortID) async throws -> PortDescription {
+        try requireOpen()
         guard let device = devices[port] else { throw HubError.nothingAttached(port) }
         let info = try await modeInfo(of: port)
 
@@ -627,7 +837,7 @@ actor HubSession {
     /// Asks only for as much as is needed to find the mode, because a sensor may have many.
     private func mode(named name: String, of port: PortID) async throws -> ModeDescription {
         guard let device = devices[port] else { throw HubError.nothingAttached(port) }
-        let key = DeviceKey(type: device.type, kind: device.kind)
+        let key = DeviceKey(device)
         if let known = knownModes[key]?.values.first(where: { $0.name == name }) { return known }
 
         let info = try await modeInfo(of: port)
@@ -684,7 +894,7 @@ actor HubSession {
     private func describe(
         _ mode: UInt8, of device: AttachedDevice, _ info: ModeInfo
     ) async throws -> ModeDescription {
-        let key = DeviceKey(type: device.type, kind: device.kind)
+        let key = DeviceKey(device)
         if let known = knownModes[key]?[mode] { return known }
         var description = ModeDescription(
             number: mode, isInput: info.inputModes.contains(mode), isOutput: info.outputModes.contains(mode), name: "",

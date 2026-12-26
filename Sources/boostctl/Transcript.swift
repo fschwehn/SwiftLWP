@@ -100,6 +100,8 @@ actor Transcript {
         // Without name and identifier, which identify the hub.
         case .connecting(let hub): "connecting, \(hub.rssi) dBm"
         case .connected(let maxWriteLength): "connected, writes up to \(maxWriteLength) bytes"
+        case .reconnecting(let attempt, let reason):
+            "link down (\(reason ?? "no reason given")), attempt \(attempt) to reconnect follows"
         case .disconnected(let error): "disconnected: \(error)"
         }
     }

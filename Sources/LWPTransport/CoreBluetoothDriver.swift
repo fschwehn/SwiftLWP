@@ -39,6 +39,9 @@ final class CoreBluetoothDriver: NSObject, BluetoothDriver {
             return
         }
         self.peripheral = peripheral
+        // After a reconnect the characteristic has to be found and subscribed to again.
+        characteristic = nil
+        hasWritten = false
         peripheral.delegate = self
         manager.connect(peripheral)
     }

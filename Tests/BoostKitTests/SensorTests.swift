@@ -59,9 +59,15 @@ import Testing
     }
 
     @Test func reportsMissingDevices() async throws {
-        let moveHub = MoveHub(session: HubSession(link: hub))
-        await #expect(throws: HubError.deviceNotFound(.rgbLight)) { try await moveHub.led }
+        let session = HubSession(link: hub, sleep: Timeouts(expiring: []).sleep)
+        let moveHub = MoveHub(session: session)
+        await #expect(throws: HubError.notConnected) { try await moveHub.led }
         #expect(await moveHub.colorDistanceSensors.isEmpty)
+        try await moveHub.connect()
+        hub.emit(.hubAttachedIO(.detached(port: 0x32)))
+        // The reply to a request comes after the event, so this waits for it.
+        _ = try await session.property(.firmwareVersion)
+        await #expect(throws: HubError.deviceNotFound(.rgbLight)) { try await moveHub.led }
     }
 
     // MARK: Streams
