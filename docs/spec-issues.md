@@ -46,6 +46,10 @@ right · `confirmed` = settled by a capture (link it). Code that relies on an en
 | A31 | 6.1, 3.32.21 | Whether the light has to be in the mode of a colour command. Note [M] says so for RGB, but the command names the mode itself. Also unknown: whether a port that is only an output confirms 0x41, and whether lights and tilt sensor send feedback at all. | node-poweredup and pylgbst select the mode first | Select the mode with 0x41, wait for 0x47, write, wait for feedback | HW-4 step 1: colours with and without the mode |
 | A32 | 3.32.17 | What the tilt modes report. The spec lists sides only for the setting (0 bottom … 5 top). Seen in mode TILT: 0, 3, 5, 7, 9 (`hw2-2`): 3 = y positive, 5 = x negative, 7 = x positive, 9 = y negative. | pylgbst calls them horizontal, down, left, right, up. For ORINT it has two contradicting lists | Names of pylgbst for TILT, the spec's list for ORINT | HW-4 step 2: all sides of the hub |
 | A33 | 6.1, 3.32.16–18 | "Set the Tilt into … mode and change the value" can mean that the command switches the mode by itself. Unknown as well: whether the settings survive switching the hub off, and the hub's default for impacts. | Not checked for this | Select the mode first, as in A31; this ends the streams of other modes, so nothing is misread either way | HW-4 steps 3 and 4 |
+| A34 | – | What a motor does when the connection ends during a movement. | Not checked for this | It may go on, so BoostKit brakes it after reconnecting (D5 in `plan.md`) | HW-5 step 1: disconnect after 1 s of a 5 s movement |
+| A35 | – | Whether and for how long the hub advertises itself after losing the connection. | Not checked for this | Long enough to try for 60 s, with pauses of 0.5 to 8 s | HW-5 steps 1, 3 and 4 |
+| A36 | 3.5.2 | Whether the hub announces every intended end with 0x30 or 0x31. Seen only when it switched itself off (`hw1-5`), not with the button. | Not checked for this | After 0x30, 0x31 or 0x32 never reconnect; without one of them always | HW-5 step 5: hold the button |
+| A37 | – | Whether every request is answered as long as the connection holds. | Not checked for this | No, so every request has a timeout | Seen in HW-5 with a weak signal |
 
 ### Results of HW-1
 
@@ -130,6 +134,23 @@ motor as decided in D2 (`hw3-7d`).
 | C3 | confirmed for this set of bricks | The sensor, at about 1 cm: white 10, green **5**, yellow 7, black 0, blue 3, red 9, orange **9**. A white brick gives 7 at 2 cm and 0 at 3 to 5 cm. BoostKit reports 5 as green (`hw4-5c`). The light shows, as described by the user: 0 off, 1 pink, 2 more saturated pink, 3 blue, 4 cyan, 5 and 6 light green, 7 yellow, 8 orange, 9 red, 10 white or pale cyan, 11 off. The names of the reference projects stay (`hw4-1`) |
 | C4 | open | Plausible, 3040 raw = 7.5 V, but not compared with a multimeter (`hw4-6`) |
 | C11 | confirmed | S follows changes at once, with peaks (current up to 509 raw at the start of the motor, 98 messages). L is smoothed (at most 260, 39 messages). At rest they agree (`hw4-6`) |
+
+### Results of HW-5
+
+2026-12-26, same hub and firmware as HW-1. Four losses out of range (`hw5-3`), two by taking the batteries out (`hw5-4`), and 30 minutes
+without a loss (`hw5-6`). The Color & Distance Sensor was not plugged in for steps 1 to 4, so restoring the stream of an
+external sensor is untested on hardware.
+
+| ID | Status | Evidence |
+|---|---|---|
+| A34 | confirmed for `disconnect()` | The motor stopped when the connection ended, 1 s into a movement of 5 s (seen by the user, `hw5-1`). What it does when the signal is lost was not observed, so BoostKit still brakes after reconnecting; the hub answered with 0x0A, so nothing was running by then (`hw5-3`, `hw5-4`) |
+| A35 | confirmed | The hub stays on for about 10 s without a connection, then turns itself off (seen by the user). Back in range within that time it was found without pressing the button; later, pressing the button was enough. The system reports a loss 0.7 to 1.2 s after the last message. Not seen: SwiftLWP giving up after 60 s (`hw5-3`, `hw5-4`) |
+| A36 | confirmed for the button | Holding it for 7.9 s: 0x30, 0.33 s later 0x31, 0.5 s later the end of the connection. Commands are still executed after 0x30. SwiftLWP did not reconnect (`hw5-4`, `hw5-5`) |
+| A37 | new | With a weak signal, answers took up to 1.4 s. One value request and one colour command got none within 2 s, although later commands on the same connection were answered. So a timeout does not mean that the link is gone (`hw5-3` at 129.2 s and 144.9 s) |
+| C9 | confirmed | **Input formats are not kept**, even if the hub stays on: after the losses in step 3 the tilt sensor sent nothing until it was set up again. Step 2 proves nothing, because the hub had turned itself off in between. The ports are announced again every time. Everything was restored within 0.25 to 0.7 s (`hw5-3`). For motors see A34, for positions HW-3 |
+
+Also seen: unplugging a sensor is reported as detached at once, and plugging it in again as attached (`hw5-5`). In the
+soak test all 136 motor commands, 971 colour commands and 972 voltage requests were answered, none later than 0.1 s.
 
 ## B. Contradictions where one reading is clearly right
 
