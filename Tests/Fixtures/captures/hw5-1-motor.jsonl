@@ -1,0 +1,20 @@
+{"kind":"start","text":"boostctl transcript, 2026-12-26T12:27:50Z","time":0}
+{"kind":"state","text":"scanning","time":0.035}
+{"kind":"state","text":"connecting, -68 dBm","time":7.348}
+{"kind":"state","text":"connected, writes up to 20 bytes","time":8.109}
+{"hex":"05 00 01 01 05","kind":"sent","text":"hubProperties(HubProperties.requestUpdate(HubProperty.advertisingName))","time":8.11}
+{"kind":"note","text":"MOTOR A WILL TURN FOR 5 SECONDS at 20 % speed. Wheels off the ground.|The connection ends after 1 second. Watch: does the motor stop then, or does it turn for the full 5 seconds?|Watch the light too, and note how long it takes until the hub turns itself off.","time":8.112}
+{"hex":"0F 00 04 00 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x00, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":8.112}
+{"hex":"0F 00 04 01 01 27 00 00 00 00 10 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x01, type: IOType.internalMotorWithTacho, hardwareRevision: 1.0.00.0000, softwareRevision: 1.0.00.0000))","time":8.112}
+{"hex":"09 00 04 10 02 27 00 00 01","kind":"received","text":"hubAttachedIO(HubAttachedIO.attachedVirtual(port: 0x10, type: IOType.internalMotorWithTacho, portA: 0x00, portB: 0x01))","time":8.141}
+{"hex":"0F 00 04 32 01 17 00 00 00 00 01 06 00 00 20","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x32, type: IOType.rgbLight, hardwareRevision: 0.1.00.0000, softwareRevision: 2.0.00.0006))","time":8.141}
+{"hex":"0F 00 04 3A 01 28 00 00 00 00 10 00 00 01 02","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3A, type: IOType.internalTilt, hardwareRevision: 1.0.00.0000, softwareRevision: 0.2.01.0000))","time":8.141}
+{"hex":"0F 00 04 3B 01 15 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3B, type: IOType.current, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":8.143}
+{"hex":"0F 00 04 3C 01 14 00 02 00 00 00 00 00 01 00","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x3C, type: IOType.voltage, hardwareRevision: 0.0.00.0002, softwareRevision: 0.0.01.0000))","time":8.143}
+{"hex":"0F 00 04 46 01 42 00 01 00 00 00 00 00 00 10","kind":"received","text":"hubAttachedIO(HubAttachedIO.attached(port: 0x46, type: IOType.unknown(66), hardwareRevision: 0.0.00.0001, softwareRevision: 1.0.00.0000))","time":8.144}
+{"hex":"0D 00 01 01 06 4D 6F 76 65 20 48 75 62","kind":"received","text":"hubProperties(HubProperties.update(HubPropertyValue.advertisingName(\"Move Hub\")))","time":8.172}
+{"kind":"note","text":"continued","time":33.403}
+{"kind":"note","text":"StartSpeedForTime, 5 s (A34)","time":33.404}
+{"hex":"0C 00 81 00 11 09 88 13 14 1E 7F 00","kind":"sent","text":"portOutputCommand(PortOutputCommand(port: 0x00, execution: PortOutputCommand.Execution(rawValue: 17), command: PortOutputCommand.Command.startSpeedForTime(milliseconds: 5000, speed: 20, maxPower: 30, endState: MotorEndState.brake, profiles: MotorProfiles(rawValue: 0))))","time":33.404}
+{"hex":"05 00 82 00 01","kind":"received","text":"portOutputCommandFeedback(PortOutputCommandFeedback(ports: [PortOutputCommandFeedback.Port(port: 0x00, status: [inProgress])]))","time":33.461}
+{"kind":"state","text":"disconnected: closed","time":34.619}
