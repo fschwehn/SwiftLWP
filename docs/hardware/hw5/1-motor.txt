@@ -1,0 +1,3 @@
+pause MOTOR A WILL TURN FOR 5 SECONDS at 20 % speed. Wheels off the ground.|The connection ends after 1 second. Watch: does the motor stop then, or does it turn for the full 5 seconds?|Watch the light too, and note how long it takes until the hub turns itself off.
+# StartSpeedForTime, 5 s (A34)
+0C 00 81 00 11 09 88 13 14 1E 7F 00

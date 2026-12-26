@@ -56,7 +56,7 @@ hold the motor command parameters. Check the HTML itself when a parameter list l
 ## Hardware tests
 
 Only the user can run them. Claude must not run `boostctl` subcommands that use Bluetooth (`scan`, `info`,
-`motor`, `led`, `sensor-stream`, `raw`). `--help` and `decode` are fine.
+`motor`, `led`, `sensor-stream`, `soak`, `raw`). `--help` and `decode` are fine.
 
 1. Claude writes `docs/hardware/HW-<n>.md`: purpose, setup, firmware needed, and numbered steps. Each step has the exact
    command, what to watch for, and the issue IDs it settles.
