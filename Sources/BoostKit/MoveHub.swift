@@ -3,7 +3,29 @@ import LWPCodec
 import LWPTransport
 
 /// LEGO BOOST Move Hub (17101). Can be connected once; create a new one to connect again.
+///
+/// If the connection is lost by accident, it is restored by itself, for up to a minute. The hub turns itself off after
+/// about 10 seconds without a connection; pressing its button within the minute is enough then. SPEC-A35
+///
+/// - Calls that were waiting for the hub throw `HubError.connectionLost`. New ones throw `HubError.notConnected` until
+///   the connection is back. **No command is repeated.**
+/// - The hub stops a motor when the connection ends. To be safe, motors whose commands were cut off are also braked
+///   after reconnecting. SPEC-A34
+/// - Streams of sensors and of the button pause and go on with the current value. If that sensor has been unplugged
+///   meanwhile, its streams end with `HubError.nothingAttached`.
+///
+/// If the hub was switched off, or does not come back in time, everything ends with `HubError.connectionLost`.
 public final class MoveHub: Sendable {
+    /// The connection as far as callers are concerned. For details, see the events of `HubConnection`.
+    public enum ConnectionState: Hashable, Sendable {
+        /// Not connected yet, or not any more.
+        case disconnected
+        case connecting
+        case connected
+        /// The connection was lost and is being restored.
+        case reconnecting
+    }
+
     /// What the hub tells about itself. LWP 3.4
     public struct Information: Hashable, Sendable {
         public var name: String
@@ -19,11 +41,13 @@ public final class MoveHub: Sendable {
 
     private let session: HubSession
 
-    public convenience init() {
-        self.init(connection: HubConnection())
+    /// - Parameter reconnect: How to restore a lost connection. Nil to end everything instead.
+    public convenience init(reconnect: ReconnectPolicy? = ReconnectPolicy()) {
+        self.init(connection: HubConnection(reconnect: reconnect))
     }
 
-    /// For access to the connection's events. Do not connect it yourself.
+    /// For access to the connection's events. Do not connect it yourself. Lost connections are restored only if the
+    /// connection was created with a `ReconnectPolicy`.
     public init(connection: HubConnection) {
         session = HubSession(link: connection)
     }
@@ -41,11 +65,22 @@ public final class MoveHub: Sendable {
         _ = try await session.connect(to: id, timeout: timeout)
     }
 
+    /// Waits until motors whose commands were cancelled have been braked. The hub stops a motor that is still turning
+    /// when the connection ends (SPEC-A34), and turns itself off about 10 seconds later.
     public func disconnect() async {
         await session.disconnect()
     }
 
-    /// Ordered by port. Changes when something is plugged in or out.
+    public var connectionState: ConnectionState {
+        get async { await session.connectionState }
+    }
+
+    /// From the current state on. Ends after the final `disconnected`.
+    public func connectionStates() async -> AsyncStream<ConnectionState> {
+        await session.connectionStates()
+    }
+
+    /// Ordered by port. Changes when something is plugged in or out. Empty without a connection.
     public var attachedDevices: [AttachedDevice] {
         get async { await session.devices.values.sorted { $0.port.rawValue < $1.port.rawValue } }
     }
@@ -101,7 +136,7 @@ public final class MoveHub: Sendable {
                     return MotorPair(port: device.port, portA: portA, portB: portB, session: session)
                 }
             }
-            throw HubError.motorNotFound
+            throw await session.missing(.motorNotFound)
         }
     }
 
@@ -153,7 +188,7 @@ public final class MoveHub: Sendable {
     /// For devices that are built in once. Port numbers differ between firmwares. SPEC-A9
     private func port(of type: IOType) async throws -> PortID {
         guard let device = await attachedDevices.first(where: { $0.type == type }) else {
-            throw HubError.deviceNotFound(type)
+            throw await session.missing(.deviceNotFound(type))
         }
         return device.port
     }

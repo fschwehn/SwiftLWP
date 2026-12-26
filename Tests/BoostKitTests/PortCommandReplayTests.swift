@@ -3,7 +3,7 @@ import Testing
 
 @testable import BoostKit
 
-/// Follows the commands and feedback recorded in HW-3. The expected fates were read off the logs by hand, from what the
+/// Follows the commands and feedback recorded in HW-3 and HW-5. The expected fates were read off the logs by hand, from what the
 /// script intended and how the positions changed.
 @Suite struct PortCommandReplayTests {
     struct Session: Sendable, CustomTestStringConvertible {
@@ -32,6 +32,13 @@ import Testing
         Session(capture: "hw3-7b-position", fates: [0x00: "C"]),
         Session(capture: "hw3-7c-pair", fates: [0x10: "C"]),
         Session(capture: "hw3-7d-cancelled", fates: [0x00: "DC"]),
+        Session(
+            capture: "hw5-5-off",
+            fates: [0x00: String(repeating: "C", count: 16), 0x32: String(repeating: "C", count: 36)]),
+        // 30 minutes. The time was up during the last movement, which was braked.
+        Session(
+            capture: "hw5-6-soak",
+            fates: [0x00: String(repeating: "C", count: 134) + "DC", 0x32: String(repeating: "C", count: 971)]),
     ])
     func findsOutWhatBecameOfEveryCommand(session: Session) throws {
         var trackers: [PortID: PortCommandTracker] = [:]

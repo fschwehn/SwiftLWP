@@ -28,6 +28,7 @@ public struct MotorPair: Sendable {
             needsBrake: true)
     }
 
+    /// Ends whatever is in progress, whose caller gets `MotorError.interrupted`.
     public func stop(_ endState: MotorEndState = .brake) async throws {
         switch endState {
         case .float: try await perform(.startPower(.float))

@@ -14,7 +14,8 @@ struct CommandFailure: Error, CustomStringConvertible {
             switch error {
             case .rejected(let type, let code): "The hub rejected \(type): \(code)."
             case .timedOut(let type): "The hub did not answer \(type)."
-            case .notConnected: "The connection to the hub was lost."
+            case .notConnected: "The hub is not connected."
+            case .connectionLost: "The connection to the hub was lost."
             case .nothingAttached(let port): "Nothing is attached to port \(port)."
             case .motorNotFound: "The hub has no such motor."
             case .deviceNotFound(let type): "The hub has no device of type \(type)."
@@ -58,6 +59,7 @@ struct CommandFailure: Error, CustomStringConvertible {
             case .timedOut: "Timed out while connecting."
             case .connectionFailed(let reason): "Connecting failed: \(reason ?? "no reason given")"
             case .connectionLost(let reason): "Connection lost: \(reason ?? "no reason given")"
+            case .closedByHub: "The hub ended the connection. It was probably switched off."
             case .closed: "Disconnected."
             case .notConnected: "Not connected."
             case .alreadyUsed: "This connection has already been used."

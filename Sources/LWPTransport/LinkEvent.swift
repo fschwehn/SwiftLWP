@@ -1,10 +1,14 @@
 import Foundation
 import LWPCodec
 
+/// The state of a `HubConnection`.
 public enum ConnectionState: Hashable, Sendable {
     case scanning
     case connecting(DiscoveredHub)
     case connected(maxWriteLength: Int)
+    /// The connection was lost, or an attempt to restore it has failed. `connecting` follows when the attempt with this
+    /// number, counted from 1, begins. Only with a `ReconnectPolicy`.
+    case reconnecting(attempt: Int, reason: String?)
     /// Final. `closed` after `disconnect()`.
     case disconnected(HubConnectionError)
 }
