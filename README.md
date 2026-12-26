@@ -14,7 +14,7 @@ Requires macOS 15 or iOS 18, and Swift 6.2. iOS is built but has not been tested
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/fschwehn/SwiftLWP.git", branch: "main")
+    .package(url: "https://github.com/fschwehn/SwiftLWP.git", from: "0.1.0")
 ]
 ```
 
